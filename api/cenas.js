@@ -11,6 +11,22 @@ const { biblioteca } = require('./_pecas.js');
 const CAT = require('./_catalogo.js');
 const CATALOGO = '\n\nOBJECT CATALOG (' + CAT.total + ' ready-made objects). Instead of drawing an object, insert it with ONE self-closing tag: <peca n="name" x="360" y="980" s="1.6"/>.\n- n = exact name from the list below (lowercase, never invent names). x,y = where the BOTTOM-CENTER (the ground contact point) of the object goes, in the 720x1280 canvas. s = scale (1 = about 150-250 px tall; hero object 1.8-2.6, background object 0.7-1.2). Optional: r=rotation degrees, f="1" to flip horizontally, o=opacity 0-1, c1/c2 = override main/secondary color as #hex.\n- Place the tag inside the correct group (fundo/meio/personagem/frente). Objects overlap in document order (later = in front). Keep pieces from overlapping the person unless it is held/used.\n- ALWAYS prefer a catalog object over hand-drawing. Combine several (e.g. casa_azul + arvore_redonda + nuvem_branca + sol) to build a scene. Pick the object that matches the narration noun literally (cao, aviao_comercial, bolo, cofre...).\n- Many names have a color suffix (carro_vermelho, flor_*, camisola_azul...): choose the color that fits the story.\n\n' + CAT.texto;
 
+let A_; try { A_ = require('../pecas.js'); } catch (e) { A_ = { list: () => [] }; }
+const RECEITAS = '\n\nSCENE RECIPES (examples of good compositions made only with catalog objects; copy the idea, adapt objects, colors and positions to the narration line; the canvas is 720x1280 and ground level is about y=1000):\n' + require('./_receitas.js').receitas(new Set(A_.list())).join('\n');
+const EXTRA = `
+
+COMPOSITION RULES (apply to every scene):
+1. SAFE ZONES: captions are drawn over the bottom (y 960-1200) or top (y 150-260). Keep the key subject between y 280 and y 940 and horizontally between x 90 and x 630. Decorations may go outside.
+2. SCALE GUIDE for the <peca> tag: hero object s 1.8-2.6, support objects 0.9-1.4, far background 0.5-0.9. Never use s below 0.4. A person piece is about 1.0-1.3.
+3. LAYERS: fundo = sky, ground, far scenery (usually 1 gradient rect + sun/moon + mountains/buildings); meio = main objects; personagem = the person; frente = small foreground objects and effects (leaves, coins, sparkles). Never put the hero in fundo.
+4. ONE IDEA PER SCENE: one hero object that matches the key noun of the narration line, plus 2 to 4 supporting objects. Do not fill the canvas: empty space is good.
+5. COLOR MOOD: money/success = green and gold; danger/loss = red and dark gray; calm/health = soft blue and green; night/mystery = navy and purple; love = pink and red; tech = blue, cyan and dark gray. Use the same palette across all scenes of a video.
+6. CONTINUITY: reuse the same person colors, the same sky/background family and the same ground height in every scene of the video, so the video looks like one story.
+7. MOTION HINT: place objects slightly off-center and at different heights; leave a diagonal reading line from top-left to bottom-right.
+8. TEXT: avoid words inside the drawing except one or two short symbols (such as $ or ?). The studio draws captions itself.
+9. IF NO CATALOG NAME FITS the noun, choose the closest category object or a symbol (estrela, coracao, seta, pergunta, exclamacao) instead of drawing a complex shape by hand.
+10. FINAL CHECK before answering: valid tags only, names exactly as in the catalog, no unknown attributes, inside the viewBox, hero visible and not covered by another object.`;
+
 function erro(res, status, msg) {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -157,7 +173,7 @@ async function cena(b, res) {
     ref ? 'REFERENCE CHARACTER GROUP from scene 1. Reuse its exact shapes, proportions and colors for the character (only change pose, expression, position and scale to fit this shot):\n' + ref : ''
   ].filter(Boolean).join('\n\n');
   const payload = {
-    systemInstruction: { parts: [{ text: estilo === 'p' ? SISTEMA_CENA : SISTEMA_CENA + '\n\n' + CEREBRO + biblioteca() + CATALOGO }] },
+    systemInstruction: { parts: [{ text: estilo === 'p' ? SISTEMA_CENA : SISTEMA_CENA + '\n\n' + CEREBRO + EXTRA + biblioteca() + CATALOGO + RECEITAS }] },
     contents: [{ role: 'user', parts: [{ text: user }] }],
     generationConfig: { temperature: estilo === 'p' ? 0.7 : 0.45, maxOutputTokens: 12000 }
   };
