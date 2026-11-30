@@ -194,3 +194,29 @@ ESTÚDIO ANDALA · PWA instalável e offline (com Andala estúdio.AI)
 - Legendas: 9 estilos (Padrão, Ativo, Karaokê, Retrô 80s, Neon, Quadrinhos, Tarja, Gradiente, Minimalista) na aba Roteiro (Estilo das legendas) e no Ilustrado. No prompt: legenda_estilo: retro.
 - Roupas do canal Idiomas: Camisa com bandeira (EUA, Nova Iorque, Reino Unido, Inglaterra, França, Espanha, China, Japão, Coreia, Brasil, Portugal, Alemanha, Itália), com ou sem boné.
 - sw.js agora é andala-v22.
+
+20. CÉREBRO DA ILUSTRAÇÃO (v22b)
+- api/_receitas.js: 38 receitas de cena (dinheiro, saúde, tecnologia, viagem, natureza, amor, festa, ciência, etc.) feitas só com objetos do catálogo. São exemplos que a IA imita.
+- api/cenas.js: 10 regras de composição (zonas seguras para legendas, escala, camadas, humor de cor, continuidade, o que fazer se não houver objeto).
+- api/cenas.js agora lê ../pecas.js (raiz). Se o pecas.js não estiver na raiz, a IA continua a funcionar, só sem as receitas.
+
+21. NOVIDADES v22d
+- Aba Ilustrado > "Colar cenas de outra IA": novo botão "Abrir ficheiro com as cenas (.txt)". Guarde a resposta da IA num .txt (ou vários, ou .svg soltos) e abra aqui: o app lê o ficheiro inteiro e carrega as cenas sozinho, sem passar pela área de transferência (que corta textos longos). Aceita até 30 MB por ficheiro; vários ficheiros são juntados por ordem de nome.
+- Aba Avatar > Segundo avatar: novo seletor "Figurino do 2º avatar". Deixe em "Igual ao 1º avatar" ou escolha outro (ex.: Camisa EUA e boné + Camisa França). No prompt: chave figurino2.
+- Manual interno e prompts de canal atualizados (figurino2, avatares Léo e Lívia, 10 cenários de Idiomas).
+
+22. NOVIDADES v22e · FICHEIROS E FILA AUTOMÁTICA
+- Abrir ficheiro (.txt, .md, .html, .pdf) em 3 sítios: Prompt (botão sob a caixa), Fila em lote e Ilustrado (cenas). O PDF é lido pelo leitor guardado em /vendor (funciona offline). Texto copiado de PDF: confira sempre; .txt é o mais seguro.
+- Um ficheiro com vários prompts: o app separa cada "#ANDALA v1 ... @fim" sozinho (com ou sem ---) e ignora a conversa solta entre eles.
+- Fila em lote, dois modos:
+  * Automático: gera cada vídeo, baixa e segue até ao fim; no fim mostra "Terminei!", toca um aviso e notifica.
+  * Passo a passo: termina um vídeo e pergunta "Posso gerar o próximo?".
+- Voz com IA em cada vídeo da fila (caixa marcada por defeito): usa o código e as vozes da aba Voz. Sem o código de acesso, o vídeo falha com a mensagem do servidor.
+- Limite das chaves (erro 429): o vídeo fica "Aguardando limite" e tenta de novo a cada 3 min, até 100 vezes; a fila inteira espera junto. Erros temporários da IA: 6 tentativas de 45 s. Botão "Tentar agora" em cada vídeo.
+- Para gerar de madrugada: deixe o app aberto no ecrã, aparelho no carregador e sem poupança de energia. O app pede ao sistema para manter o ecrã ligado. Se o telemóvel bloquear ou fechar o navegador, a fila pausa e retoma ao reabrir (o vídeo em curso recomeça).
+
+23. NOVIDADES v22f · FILA DE ILUSTRADOS E LOTES GRANDES
+- Aba Ilustrado > "Fila de Ilustrados": abra um .txt/.html/.pdf com vários vídeos. Formato: blocos "#ILUSTRADO v1 ... [roteiro] ... [cenas] ... @fim"; também aceita ficheiros só com "=== SCENE 1 ===" (cada volta ao SCENE 1 começa um vídeo novo). O que faltar (roteiro, cenas) a IA cria.
+- Modos Automático e Passo a passo, voz com IA, retentativa a cada 3 min no limite das chaves, "Terminei!" com aviso sonoro e notificação, ecrã sempre ligado, lista de estados. A fila fica guardada: ao reabrir aparece "Retomar fila".
+- Cada vídeo é gravado em tempo real: dura o tempo do vídeo. Mantenha o ecrã ligado e a aba visível.
+- Fila de avatares sem teto de 60: um ficheiro com 100 ou mais prompts corre até ao fim, enviando 6 de cada vez. Os que esperam ficam guardados e voltam após recarregar.
