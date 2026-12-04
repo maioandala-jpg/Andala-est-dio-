@@ -220,3 +220,21 @@ ESTÚDIO ANDALA · PWA instalável e offline (com Andala estúdio.AI)
 - Modos Automático e Passo a passo, voz com IA, retentativa a cada 3 min no limite das chaves, "Terminei!" com aviso sonoro e notificação, ecrã sempre ligado, lista de estados. A fila fica guardada: ao reabrir aparece "Retomar fila".
 - Cada vídeo é gravado em tempo real: dura o tempo do vídeo. Mantenha o ecrã ligado e a aba visível.
 - Fila de avatares sem teto de 60: um ficheiro com 100 ou mais prompts corre até ao fim, enviando 6 de cada vez. Os que esperam ficam guardados e voltam após recarregar.
+
+24. NOVIDADES v22g/v22h · ITALIANO E PACOTE NATAL E FIM DE ANO
+- Aba Idiomas: italiano (it-IT) com palavras de exemplo, voz e deteção no prompt (idioma_aula: it).
+- 6 figurinos novos em TODOS os canais: Papai Noel, Gorro de Natal, Camisola de Natal, Elfo de Natal, Réveillon branco, Festa de Ano Novo (com chapéu). Funcionam também no 2º avatar (figurino2).
+- 8 cenários novos animados (marca ~ no roteiro ou lista "Cenário especial"): ~natal-janela-neve (janela de vidro com bonecos de neve, pinheiros e trenó), ~natal-janela-praia (Natal de verão), ~natal-janela-cidade, ~anonovo-janela-fogos, ~anonovo-janela-praia, ~natal-sala, ~natal-ceia, ~reveillon-festa.
+- Os prompts mestres dos canais (PROMPT-canal-*.txt) ganharam a seção "Pacote Natal e Fim de Ano". Para atualizar no app: substitua index.html, api/_manual.js e sw.js.
+
+
+14) CORREÇÕES v22i
+   a) Aba ILUSTRADO · exportar: agora gera um MP4 de verdade (H.264 + AAC, com duração e "moov" no início), pelo mesmo
+      empacotador da aba Prompt. Antes gravava em tempo real (MediaRecorder) e o ficheiro saía sem duração: o leitor mostrava
+      o vídeo como "já assistido" e o TikTok recusava o upload. Agora a exportação é offline (mais rápida que o vídeo) e o
+      botão mostra "Gerando MP4… %". Se o navegador não tiver WebCodecs, usa a gravação antiga como reserva.
+   b) Aba PROMPT · voz com IA: a voz é gerada fala a fala; a duração real de cada fala é medida no áudio e os tempos das
+      legendas (e do SRT/VTT) seguem essa medição, em vez de uma estimativa por número de letras. As legendas deixam de correr
+      à frente da voz. Cada vídeo da fila passa por: roteiro > voz por fala > medição/ajuste > render. Se o Google limitar a
+      voz (cota), tenta de novo; se continuar, usa uma só chamada e acha as pausas no áudio para alinhar.
+   c) Mude VERSION no sw.js (agora andala-v22i) e abra reset.html > Atualizar agora se aparecer versão antiga.

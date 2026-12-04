@@ -943,6 +943,21 @@ function vNY(q,sx,py){q.save();const g1='#4fc59a',g2='#2a8a66';
  q.lineWidth=7;q.beginPath();q.moveTo(sx+10,py+156);q.lineTo(sx+30,py+120);q.stroke();q.fillStyle='#ffd54a';q.beginPath();q.moveTo(sx+30,py+120);q.lineTo(sx+22,py+100);q.lineTo(sx+38,py+104);q.closePath();q.fill();q.fillStyle='#8a8a92';q.fillRect(sx-36,py+206,72,10);
  q.fillStyle='#e63946';q.beginPath();q.moveTo(sx,py+236);q.bezierCurveTo(sx-28,py+218,sx-20,py+200,sx,py+214);q.bezierCurveTo(sx+20,py+200,sx+28,py+218,sx,py+236);q.fill();q.restore()}
 function vFlagPanel(q,sx,py){const c=UK.slice(3,5);if(c==='ny'){vNY(q,sx,py);return}vFlagArt(q,c,sx-44,py+124,88,56,UK)}
+function ntCloth(q,sx,py,U,sd,gold){
+ q.fillStyle=sd;q.beginPath();q.ellipse(sx,py+94,36,24,0,0,Math.PI);q.fill();
+ const W='#f4f4f4';
+ if(UK==='nt_noel'){q.fillStyle=W;vR(q,sx-14,py+100,28,160,10);q.fill();q.beginPath();q.ellipse(sx,py+96,46,26,0,0,Math.PI);q.fill();q.fillStyle='#1a1a1a';vR(q,sx-112,py+196,224,28,6);q.fill();q.fillStyle=gold;vR(q,sx-19,py+190,38,40,6);q.fill();q.fillStyle='#1a1a1a';vR(q,sx-10,py+200,20,20,3);q.fill();q.fillStyle=W;for(let i=0;i<3;i++){q.beginPath();q.arc(sx+34,py+118+i*28,4,0,7);q.fill()}}
+ else if(UK==='nt_gorro'){q.strokeStyle='#c8202f';q.lineWidth=20;q.beginPath();q.ellipse(sx,py+94,40,28,0,.05,Math.PI-.05);q.stroke();q.fillStyle='#c8202f';vR(q,sx+18,py+108,28,84,8);q.fill();q.fillStyle=W;for(let i=0;i<4;i++)q.fillRect(sx+18,py+118+i*20,28,6)}
+ else if(UK==='nt_camisola'){q.strokeStyle=W;q.lineWidth=14;q.beginPath();q.ellipse(sx,py+94,40,28,0,.05,Math.PI-.05);q.stroke();q.fillStyle=W;vR(q,sx-104,py+140,208,36,4);q.fill();q.fillStyle=U.s;for(let i=0;i<5;i++){const X=sx-84+i*42;q.fillRect(X-11,py+156,22,5);q.fillRect(X-2.5,py+148,5,22)}q.fillStyle=W;q.fillRect(sx-104,py+232,208,8)}
+ else if(UK==='nt_elfo'){q.strokeStyle='#c8202f';q.lineWidth=16;q.beginPath();q.ellipse(sx,py+94,40,28,0,.05,Math.PI-.05);q.stroke();q.fillStyle='#8a5a2a';vR(q,sx-108,py+190,216,22,4);q.fill();q.fillStyle=gold;vR(q,sx-18,py+184,36,34,5);q.fill();q.fillStyle='#8a5a2a';vR(q,sx-9,py+192,18,18,3);q.fill();q.fillStyle=gold;for(let i=0;i<3;i++){q.beginPath();q.arc(sx,py+120+i*20,5,0,7);q.fill()}}
+ else if(UK==='nt_reveillon'){q.strokeStyle=gold;q.lineWidth=8;q.beginPath();q.moveTo(sx-34,py+92);q.lineTo(sx-6,py+190);q.moveTo(sx+34,py+92);q.lineTo(sx+6,py+190);q.stroke();q.fillStyle=gold;vR(q,sx-9,py+104,18,100,6);q.fill();q.beginPath();q.arc(sx-100,py+222,6,0,7);q.arc(sx+100,py+222,6,0,7);q.fill()}
+ else if(UK==='nt_festa'){q.fillStyle=gold;for(let i=0;i<44;i++){q.beginPath();q.arc(sx-92+((i*53)%184),py+112+((i*37)%130),i%4?3:4.5,0,7);q.fill()}q.beginPath();q.moveTo(sx,py+104);q.lineTo(sx-30,py+88);q.lineTo(sx-30,py+120);q.closePath();q.fill();q.beginPath();q.moveTo(sx,py+104);q.lineTo(sx+30,py+88);q.lineTo(sx+30,py+120);q.closePath();q.fill();q.fillStyle='#111';q.beginPath();q.arc(sx,py+104,7,0,7);q.fill()}}
+function ntHat(q,st,ox,oy){if(!/^nt_(noel|gorro|elfo|festa)$/.test(UK||''))return;
+ const px=ox+st.hx*8,py=oy+st.hy*8,tilt=st.ACT?Math.sin(st.t/900)*.025:0;q.save();q.translate(px,py);q.rotate(tilt);q.lineJoin='round';const W='#f4f4f4';
+ if(UK==='nt_elfo'){q.fillStyle='#2e8a4a';q.beginPath();q.moveTo(-92,-26);q.bezierCurveTo(-96,-110,-30,-150,16,-232);q.bezierCurveTo(40,-150,98,-110,92,-26);q.quadraticCurveTo(0,-42,-92,-26);q.closePath();q.fill();q.fillStyle='#c8202f';vR(q,-98,-48,196,26,10);q.fill();q.fillStyle='#d9b25a';q.beginPath();q.arc(16,-238,13,0,7);q.fill()}
+ else if(UK==='nt_festa'){q.fillStyle='#d9b25a';q.beginPath();q.moveTo(-62,-34);q.lineTo(62,-34);q.lineTo(0,-210);q.closePath();q.fill();q.fillStyle='#e63946';for(let i=0;i<3;i++){q.beginPath();q.moveTo(-50+i*8,-60-i*44);q.lineTo(50-i*8,-60-i*44);q.lineTo(46-i*8,-78-i*44);q.lineTo(-46+i*8,-78-i*44);q.closePath();q.fill()}q.fillStyle=W;q.beginPath();q.arc(0,-214,17,0,7);q.fill()}
+ else{q.fillStyle='#c8202f';q.beginPath();q.moveTo(-92,-26);q.bezierCurveTo(-98,-124,98,-124,92,-26);q.quadraticCurveTo(0,-42,-92,-26);q.closePath();q.fill();q.beginPath();q.moveTo(20,-112);q.bezierCurveTo(70,-150,126,-110,140,-52);q.lineTo(100,-62);q.bezierCurveTo(92,-96,56,-100,20,-80);q.closePath();q.fill();q.fillStyle=W;vR(q,-102,-46,204,36,16);q.fill();q.beginPath();q.arc(142,-44,21,0,7);q.fill()}
+ q.restore()}
 function flagCap(q,st,ox,oy){if(!/^fl_(us|ny|gb|en|fr|es|cn|jp|kr|br|pt|de|it)c$/.test(UK||''))return;const c=UK.slice(3,5),cap=FLCAP[c]||'#c8202f',vz=mx(cap,'#000000',.3);
  const px=ox+st.hx*8,py=oy+st.hy*8,tilt=st.ACT?Math.sin(st.t/900)*.025:0;
  q.save();q.translate(px,py);q.rotate(tilt);q.lineJoin='round';
@@ -980,6 +995,7 @@ function vCloth0(q,sx,py,U,A,sd){const gold='#f2c15a';
  else if(UK==='casaco'){q.fillStyle=U.d;[-1,1].forEach(k=>{q.beginPath();q.moveTo(sx+k*30,py+92);q.lineTo(sx+k*2,py+212);q.lineTo(sx+k*74,py+190);q.closePath();q.fill()});q.fillStyle='#b8412e';vR(q,sx-50,py+84,100,28,13);q.fill();vR(q,sx+12,py+98,26,72,10);q.fill()}
  else if(UK==='gala'||UK==='noite'||UK==='social'){glamCloth(q,sx,py,U,A,sd,st)}
   else if(UK==='vestido'){q.fillStyle=sd;q.beginPath();q.ellipse(sx,py+92,54,32,0,0,Math.PI);q.fill();q.strokeStyle=U.l;q.lineWidth=6;q.beginPath();q.ellipse(sx,py+92,58,36,0,.05,Math.PI-.05);q.stroke()}
+ else if(/^nt_/.test(UK)){ntCloth(q,sx,py,U,sd,gold)}
  else if(/^fl_/.test(UK)){q.fillStyle=sd;q.beginPath();q.ellipse(sx,py+94,36,24,0,0,Math.PI);q.fill();q.strokeStyle=U.l;q.lineWidth=7;q.beginPath();q.ellipse(sx,py+94,40,28,0,.05,Math.PI-.05);q.stroke();vFlagPanel(q,sx,py)}
  else{q.fillStyle=sd;q.beginPath();q.ellipse(sx,py+94,36,24,0,0,Math.PI);q.fill();q.strokeStyle=U.l;q.lineWidth=7;q.beginPath();q.ellipse(sx,py+94,40,28,0,.05,Math.PI-.05);q.stroke()}}
 // ===== ANIME (romântico e sério): mesmo motor, rosto mais fino, olhos com íris e brilho, franja em mechas =====
@@ -1160,7 +1176,7 @@ function vecDraw(ox,oy){if(!VEC||!VST.length)return;const SY=AVATAR_STYLES[estAt
   const bg=q.createLinearGradient(0,y0+hh*.45,0,y0+hh);bg.addColorStop(0,'rgba(0,0,0,0)');bg.addColorStop(1,'rgba(0,0,0,.28)');q.globalAlpha=1;q.fillStyle=bg;q.fillRect(0,y0,W,hh);q.restore();
   g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(AVC,0,y0,W,hh,0,y0,W,hh);g.restore()};
  const wu=(st,fn)=>{const k=UK,u=UF;UK=st.UK;UF=st.UF;try{fn()}finally{UK=k;UF=u}};
- lit(q=>VST.forEach(st=>{dim(q,st);wu(st,()=>{SY.body(q,st,ox,oy);try{flagCap(q,st,ox,oy)}catch(e){}});q.restore()}));
+ lit(q=>VST.forEach(st=>{dim(q,st);wu(st,()=>{SY.body(q,st,ox,oy);try{flagCap(q,st,ox,oy)}catch(e){}try{ntHat(q,st,ox,oy)}catch(e){}});q.restore()}));
  if(mccurDesk())curDrawDesk(g,ox,oy);else g.drawImage(pc,0,124,90,36,ox,oy+992,720,288);
  VST.forEach(st=>{const sx=ox+st.cx*8,r=g.createRadialGradient(sx,oy+1006,10,sx,oy+1006,170);r.addColorStop(0,'rgba(0,0,0,'+(st.ACT||VST.length<2?.3:.16)+')');r.addColorStop(1,'rgba(0,0,0,0)');g.save();g.translate(0,oy+1006);g.scale(1,.12);g.translate(0,-(oy+1006));g.fillStyle=r;g.fillRect(sx-175,oy+836,350,340);g.restore()});
  lit(q=>VST.forEach(st=>{dim(q,st);wu(st,()=>SY.arms(q,st,ox,oy));q.restore()}))}
@@ -1264,7 +1280,7 @@ function setScript(txt){const n=IMGS.length||1,fx=+$('sfix').value||0;S=[];SND=[
   const p=q.indexOf('||');if(p>=0){tr=q.slice(p+2).trim();q=q.slice(0,p).trim()}
   if(sc>0){cur=((sc-1)%n+n)%n;cnt=0}else if(AUTO&&cnt>=ev()){cur=(cur+1)%n;cnt=0}cnt++;if(spk)csp=spk;if(cd&&/^(quiz|resposta|selo)$/.test(cd.k))csp=1;SP.push(csp);SND.push(sn);S.push(q);IM.push(cur);CXK.push(ccx);IMP.push(imp);CRD.push(cd);LG.push(lg);TR.push(tr)});
  const M0=CH&&MODES[CHID];DUP=S.map((q,i)=>{const c=CRD[i];if(!c||!M0||['quiz','resposta','selo','mapa','linha'].includes(c.k))return false;const d=M0.card(c.k,c.i,q.replace(/\*/g,''));return!!d&&!!d.main&&nrm(d.main)===nrm(q)});
- const L=S.map(q=>q.replace(/\*/g,'').length+14),tot=L.reduce((a,b)=>a+b,0);let acc=0;ST=L.map(l=>{const a=acc/tot;acc+=l;return a});TD=Math.max(10,S.join(' ').replace(/\*/g,'').length/14);
+ const L=S.map(q=>q.replace(/\*/g,'').length+14),tot=L.reduce((a,b)=>a+b,0);let acc=0;ST=L.map(l=>{const a=acc/tot;acc+=l;return a});TD=Math.max(10,S.join(' ').replace(/\*/g,'').length/14);VMID=0;VMOK=false;
  KW=S.map(q=>{const m=q.match(/\*(.+?)\*/);return m?m[1]:''});last=-2;try{qualUpdate()}catch(e){}}
 function layout(k){g.font=FONT;const ws=[];let inH=false;
  S[k].split(/\s+/).filter(Boolean).forEach(tok=>{const st=tok.startsWith('*');if(st)inH=true;ws.push({w:tok.replace(/\*/g,''),h:inH});if(tok.slice(st?1:0).includes('*'))inH=false});
@@ -1288,7 +1304,7 @@ function digPlan(k){const key=k+'|'+S[k]+'|'+DSEED;let P=DIGC.get(key);if(P)retu
   if(i>2&&/[a-z]/i.test(ch)&&R()<.035){t+=d;ev.push({t,n:i,bad:NEAR(ch,R)});t+=.14+R()*.18;ev.push({t,n:i,bad:''});t+=.08+R()*.1;d=.05}
   t+=d;ev.push({t,n:i+1,bad:''})}
  ev.forEach(e=>e.t/=t||1);P={lines,cw,N,ev};DIGC.set(key,P);return P}
-function captionPC(T,fs,cd,k,L){const P=digPlan(k),u=Math.min(1,Math.max(0,(T-fs)/(cd*.78)));
+function captionPC(T,fs,cd,k,L){const P=digPlan(k),u=Math.min(1,Math.max(0,(T-fs)/(RVW(k,cd))));
  let lo=0,hi=P.ev.length-1,e=null;while(lo<=hi){const m=(lo+hi)>>1;if(P.ev[m].t<=u){e=P.ev[m];lo=m+1}else hi=m-1}
  const ei=lo-1,n=e?e.n:0,bad=e?e.bad:'',cw=P.cw,lh=54,x0=45,y0=88,pw=W-90,ph=84+P.lines.length*lh+10,tx=x0+28+cw*3;
  if(k!==KLAST){KLAST=k;KLK=-1}if(ei>KLK){if(ei>=0&&$('tsom').checked)sfx('t');KLK=ei}
@@ -1502,7 +1518,7 @@ function drawScene(k,T,fs,t,pl,dur){CURSC=IM[k]||0;CXCUR=(CXK[k]>=0&&CENX[CXK[k]
  let q=g.createLinearGradient(0,0,0,420);q.addColorStop(0,'rgba(0,0,0,.6)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,W,420);
  if(mk0||mp){q=g.createLinearGradient(0,H-300,0,H);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=q;g.fillRect(0,H-300,W,300)}
  if(SALE())drawBook(T,dur,t,pl)}
-function caption(T,fs,cd,k){const L=LAY;if(!L||SPEC(k)||DUP[k])return;if($('dig').value==='pc'){captionPC(T,fs,cd,k,L);return}const q=Math.min(1,(T-fs)/(cd*.78))*L.N;g.font=FONT;g.textAlign='left';g.shadowColor='rgba(0,0,0,.9)';g.shadowBlur=16;
+function caption(T,fs,cd,k){const L=LAY;if(!L||SPEC(k)||DUP[k])return;if($('dig').value==='pc'){captionPC(T,fs,cd,k,L);return}const q=Math.min(1,(T-fs)/(RVW(k,cd)))*L.N;g.font=FONT;g.textAlign='left';g.shadowColor='rgba(0,0,0,.9)';g.shadowBlur=16;
  if(DU){const s2=SP[k]===2;g.save();g.shadowBlur=0;g.font='800 20px Montserrat,sans-serif';g.fillStyle=s2?ACC2:GOLD;g.fillText((s2?NM[+$('ch2').value]:($('nm').value||NM[+$('ch').value||0])).toUpperCase(),45,58);g.restore()}
  const CS=capSty(),kar=CS==='karaoke';
  L.lines.forEach((ln,li)=>{
@@ -1522,7 +1538,7 @@ function frame(t){
  let el=0;if(pre){el=(t-pre)/1000;if(el>=IN){pre=0;const f=preFn;preFn=null;f&&f()}}
  const pl=tts||demo||!au.paused||!!hold||pre>0;let dur,T;
  if(tts){dur=TD;const sg=((tk+1<S.length?ST[tk+1]:1)-ST[tk])*dur;T=ST[tk]*dur+(hold?0:Math.min((performance.now()-tT0)/1000,sg*.97))}
- else if(demo){dur=60;T=hold?hold.T:((t-d0)/1000)%60}else{dur=au.duration||60;T=au.currentTime}
+ else if(demo){dur=60;T=hold?hold.T:((t-d0)/1000)%60}else{vmCheck();dur=au.duration||60;T=au.currentTime}
  curT=T;lvl=0;if(an&&au.src&&!au.paused){an.getByteTimeDomainData(td);let m=0;for(const v of td)m=Math.max(m,Math.abs(v-128));lvl=m/128;if(rec&&lvl>(window.recPk||0))window.recPk=lvl}
  if(ctx){if(mu.src){if(pl&&mu.paused)mu.play().catch(()=>{});else if(!pl&&!mu.paused)mu.pause()}
   const duck=(tts?(MODOVOZ==='navegador'&&window.speechSynthesis&&speechSynthesis.speaking&&!hold):lvl>.06)?.55:1;mg.gain.setTargetAtTime($('mv').value/100*duck,ctx.currentTime,.15)}
@@ -2218,6 +2234,142 @@ SCN.plantao=t=>{band(0,124,'#150608','#2a0a10');const p=.5+.5*Math.sin(t/260);
  R(0,98,90,26,'#1a0608');for(let i=0;i<30;i++)R(i*3,98,2,2,i%2?'#ffcf5a':'#1a0608');
  x.globalAlpha=.05+.07*p;R(0,0,90,124,'#ff1a1a');x.globalAlpha=1};
 })();
+/* ===== PACOTE NATAL E FIM DE ANO: cenários ===== */
+(function(){
+const COL=['#ff3b3b','#ffd54a','#3bd16f','#4fc3ff'];
+const rr=Math.round;
+function nfr(t,gar){const w0='#2a2236',w1='#16121f';
+ R(0,0,90,6,w0);R(0,0,5,98,w0);R(85,0,5,98,w0);R(0,95,90,3,'#0a0c12');
+ R(4,5,1,91,'#0c0f16');R(85,5,1,91,'#0c0f16');R(4,5,82,1,'#0c0f16');R(4,95,82,1,'#0c0f16');
+ R(30,6,2,89,'#0c0f16');R(59,6,2,89,'#0c0f16');R(31,6,1,89,'rgba(255,255,255,.08)');R(60,6,1,89,'rgba(255,255,255,.08)');
+ x.globalAlpha=.07;ln(8,94,34,7,5,'#ffffff');ln(40,94,62,7,3,'#ffffff');x.globalAlpha=1;
+ band(98,124,w0,w1);
+ if(gar!==0){for(let i=0;i<30;i++){const X=4+rr(i*2.75),Y=7+(i%2?1:0)+rr(Math.sin(i*.55)*1.5);R(X,Y,2,2,'#1f6a3a');
+  const on=Math.sin(t/260+i*1.7)>-.2;R(X,Y+2,1,1,on?COL[i%4]:mx(COL[i%4],'#000000',.6))}}
+ glow(45,2,34,'#ffe6b8',.025)}
+function snow(t,n,y0,y1){x.globalAlpha=.9;for(let i=0;i<n;i++){const X=4+((i*37)%80)+rr(Math.sin(t/900+i)*2),Y=y0+((t/(40+(i%4)*12)+i*23)%(y1-y0));R(X,rr(Y),i%5===0?2:1,i%5===0?2:1,'#ffffff')}x.globalAlpha=1}
+function snowman(cx,base,s,t){const w=mx('#f4f8ff','#bcd0e8',.15);
+ disc(cx,base-4*s,4*s,w);disc(cx,base-10*s,3*s,w);const hy=base-15*s;disc(cx,hy,2*s+1,w);
+ R(cx-2*s+1,hy-1,1,1,'#111');R(cx+s,hy-1,1,1,'#111');R(cx+1,hy,s+1,1,'#ff8c1a');
+ R(cx-2*s,hy-2*s-1,4*s+1,1,'#111');R(cx-s-1,hy-2*s-4,2*s+3,3,'#111');R(cx-s-1,hy-2*s-2,2*s+3,1,'#c8202f');
+ R(cx-2*s,hy+2*s,4*s+1,1,'#c8202f');R(cx+s,hy+2*s,1,3,'#c8202f');
+ for(let i=0;i<3;i++)R(cx,base-11*s+i*3,1,1,'#222');
+ ln(cx-3*s,base-10*s,cx-6*s,base-13*s,1,'#6a4a2a');ln(cx+3*s,base-10*s,cx+6*s,base-12*s+rr(Math.sin(t/500)),1,'#6a4a2a')}
+function pine(cx,base,h,t,lit){for(let j=0;j<h;j++){const w=rr(j*.55)+1;R(cx-w,base-h+j,w*2+1,1,mx('#0f4a2a','#2a8a4a',(j%4)/4));if(j%4===3)R(cx-w,base-h+j,w*2+1,1,'rgba(255,255,255,.35)')}
+ R(cx,base,1,2,'#5a3a1e');
+ if(lit)for(let k=0;k<Math.max(5,h>>1);k++){const j=(k*7)%h,w=rr(j*.55)+1,X=cx-w+((k*11)%(w*2+1)),on=Math.sin(t/300+k*2.1)>-.3;R(X,base-h+j,1,1,on?COL[k%4]:mx(COL[k%4],'#000000',.6))}
+ const on=Math.sin(t/200)>0;R(cx,base-h-1,1,1,'#ffd54a');if(on){R(cx-1,base-h-1,1,1,'#fff2a0');R(cx+1,base-h-1,1,1,'#fff2a0');R(cx,base-h-2,1,1,'#fff2a0')}}
+function house(x0,base,w,h,t,k){R(x0,base-h,w,h,'#5a3a3a');R(x0,base-h,w,1,'#7a5a5a');
+ for(let i=0;i<w/2+1;i++)R(x0-1+i,base-h-1-i,w+2-2*i,1,'#f4f8ff');
+ const lit=Math.sin(t/1300+k)>-.7;R(x0+2,base-h+3,3,3,lit?'#ffd27a':'#3a2a2a');if(w>8)R(x0+w-5,base-h+3,3,3,lit?'#ffd27a':'#3a2a2a');R(x0+w/2-1,base-4,2,4,'#3a2216')}
+function sleigh(t){const ph=(t/1000)%30;if(ph>14)return;const px=rr(-16+ph*7.5),py=18+rr(Math.sin(ph*.8)*2);
+ for(let k=1;k<=9;k++){x.globalAlpha=Math.max(0,.8-k*.08);R(px-k*2,py+1+(k%2),1,1,k%2?'#ffd54a':'#ffffff')}x.globalAlpha=1;
+ R(px,py,8,2,'#c8202f');R(px-1,py+2,10,1,'#d9b25a');R(px+1,py-3,3,3,'#c8202f');R(px+2,py-4,1,1,'#ffffff');R(px+4,py-2,2,2,'#f2c9a0');R(px+7,py-2,1,2,'#8a5a2a');
+ ln(px+8,py+1,px+14,py+1,1,'#d9b25a');R(px+14,py,3,2,'#8a5a2a');R(px+17,py-1,1,1,'#8a5a2a');R(px+17,py-2,1,1,'#5a3a1e');R(px+16,py-1,1,1,'#ff3b3b');
+ R(px+20,py,3,2,'#8a5a2a');R(px+23,py-1,1,1,'#8a5a2a')}
+function burst(cx,cy,t,seed,period,c1,c2){const ph=((t/1000)+seed)%period;if(ph>1.7)return;const r=ph*13,al=Math.max(0,1-ph/1.7);
+ if(ph<.25){x.globalAlpha=.25;disc(cx,cy,5,'#ffffff');x.globalAlpha=1}
+ for(let k=0;k<16;k++){const a=k*Math.PI/8,X=rr(cx+Math.cos(a)*r),Y=rr(cy+Math.sin(a)*r+ph*ph*3);x.globalAlpha=al;R(X,Y,1,1,k%2?c1:c2);
+  if(r>5){x.globalAlpha=al*.6;R(rr(cx+Math.cos(a)*r*.62),rr(cy+Math.sin(a)*r*.62+ph*ph*2),1,1,c1)}}x.globalAlpha=1}
+function fireworks(t){burst(22,24,t,0,3.1,'#ffd54a','#ff7a30');burst(62,16,t,1.1,3.7,'#ff4fa8','#ffffff');burst(44,34,t,2.2,4.1,'#4fc3ff','#7affc8');burst(74,40,t,.6,3.3,'#ffd54a','#ff3b3b');burst(12,44,t,1.7,3.9,'#a78bfa','#ffffff')}
+function sky(a,b,c,t,stars){band(6,95,a,b);if(stars)twink(stars,5,t,50,'#ffffff')}
+function skyline(base,minH,maxH,w0,w1,col,lit,seed,t){let xx=4,i=seed;while(xx<86){const w=w0+(i*7%(w1-w0+1)),h=minH+(i*13%(maxH-minH+1));R(xx,base-h,w,h,col);
+ if(lit)for(let yy=base-h+2;yy<base-1;yy+=3)for(let q=xx+1;q<xx+w-1;q+=2)if(((q*7+yy*3+i)%5)<2&&Math.sin(t/2500+q*1.3+yy)>-.92)R(q,yy,1,1,lit);xx+=w;i++}}
+function lights(y,t,n){for(let i=0;i<n;i++){const X=6+rr(i*(78/(n-1))),Y=y+rr(Math.sin(i/(n-1)*Math.PI)*5),on=Math.sin(t/300+i*1.9)>-.3;R(X,Y,1,1,on?COL[i%4]:mx(COL[i%4],'#000000',.6))}}
+function gift(x0,y0,w,h,c,rb){R(x0,y0,w,h,c);R(x0+rr(w/2),y0,1,h,rb);R(x0,y0+rr(h/2),w,1,rb);R(x0+rr(w/2)-1,y0-1,3,1,rb)}
+const S={};
+S.natal_neve=t=>{sky('#04081a','#1d2b5c','',t,40);glow(68,18,12,'#cfd8ff',.05);disc(68,18,4,'#eef3ff');disc(70,17,3,'#0a1230');
+ skyline(70,6,16,5,8,'#10192e',null,5,t);
+ R(4,76,82,19,'#e8f0fa');for(let i=0;i<30;i++)R(5+(i*29)%80,77+(i*11)%17,2,1,'#ffffff');R(4,74,82,2,'#f4f8ff');
+ house(8,76,12,9,t,1);house(66,76,14,10,t,4);pine(34,78,22,t,true);pine(54,80,28,t,true);pine(76,86,14,t,true);pine(15,90,16,t,true);
+ snowman(24,93,2,t);snowman(70,93,1,t);
+ for(let i=0;i<6;i++){R(40+i*3,92,2,1,'#c8d8ea')}
+ lights(63,t,14);sleigh(t);snow(t,52,6,95);nfr(t)};
+S.natal_praia=t=>{band(6,52,'#4a3a8a','#ff9a60');twink(8,3,t,20,'#ffffff');glow(56,48,24,'#ffb060',.07);disc(56,46,6,'#ffd27a');
+ band(52,81,'#e08a5a','#4a3a7a');for(let r=0;r<8;r++){const y=54+r*3;for(let X=5;X<85;X++)if(Math.sin(X*.45+t/650*(1+r*.08)+r*2.1)>.8)R(X,y,2,1,'#ffd0a0')}
+ for(let r=0;r<9;r++)if(Math.sin(t/180+r*2.3)>-.2)R(53+rr(Math.sin(t/300+r)*2),54+r*2,3+(r>>1),1,'#fff2c0');
+ const bx=rr(((t/480)%110)-15);R(bx,50,9,2,'#f4ecd8');R(bx+1,52,7,1,'#8a5a3a');R(bx+4,41,1,9,'#d8d0c0');for(let i=0;i<7;i++)R(bx+5,42+i,1+Math.floor(i/2),1,'#ffffff');
+ for(let i=0;i<5;i++){const on=Math.sin(t/260+i*1.8)>-.1;R(bx+i*2,51,1,1,on?COL[i%4]:'#331')}
+ band(81,95,'#e8d29a','#c9b078');for(let X=5;X<85;X++){const o=rr(Math.sin(X*.28+t/700));x.globalAlpha=.8;R(X,80+o,1,1,'#ffffff');x.globalAlpha=1}
+ const sw=rr(Math.sin(t/900)*1.5);ln(14,95,16,50,3,'#5b3f24');[[-14,5],[-10,-4],[12,5],[14,-4],[0,-7]].forEach(f=>ln(16,50,16+f[0]+sw,50+f[1],1,'#1f6a3a'));[[-8,3],[8,3]].forEach(f=>ln(16,50,16+f[0]+sw,50+f[1],2,'#2f8a4a'));
+ for(let i=0;i<12;i++){const j=(i*9)%40,X=16+rr(Math.sin(i*2.3)*9),Y=52+(j>>1),on=Math.sin(t/280+i*1.7)>-.3;R(X+sw,Y,1,1,on?COL[i%4]:mx(COL[i%4],'#000000',.6))}
+ R(16+sw-1,47,3,3,'#ffd54a');
+ disc(60,88,4,'#e8d29a');disc(60,83,3,'#e8d29a');R(57,79,7,2,'#c8202f');R(58,77,5,2,'#c8202f');R(60,75,2,2,'#f4f4f4');R(59,83,1,1,'#222');R(61,83,1,1,'#222');
+ gift(34,88,5,4,'#c8202f','#ffd54a');gift(40,89,4,3,'#3a8a5a','#f4f4f4');gift(74,87,5,5,'#4a78b8','#ffd54a');
+ nfr(t)};
+S.natal_cidade=t=>{sky('#070a1c','#2a2a60','',t,26);glow(70,16,12,'#cfd8ff',.05);disc(70,16,4,'#eef3ff');disc(72,15,3,'#10143a');
+ skyline(78,10,32,5,9,'#171d3a','#ffd27a',3,t);skyline(90,8,24,6,10,'#0c1026','#ffe0a0',9,t);
+ for(let i=0;i<5;i++){const X=10+i*17;R(X,60+(i%2)*5,1,1,COL[i%4])}
+ lights(52,t,16);lights(68,t,16);
+ R(4,88,82,7,'#dfe8f4');R(4,87,82,1,'#f4f8ff');pine(45,88,34,t,true);gift(36,90,4,3,'#c8202f','#ffd54a');gift(51,90,4,3,'#4a78b8','#f4f4f4');pine(18,92,16,t,true);pine(74,92,18,t,true);
+ snow(t,46,6,95);nfr(t)};
+S.fogos_cidade=t=>{sky('#03040f','#161a44','',t,34);fireworks(t);
+ skyline(80,10,30,5,9,'#0c1030','#ffd27a',3,t);skyline(92,12,26,6,10,'#070a1c','#ffe0a0',8,t);
+ x.globalAlpha=.07;R(5,6,80,89,'#ffd54a');x.globalAlpha=1;nfr(t,0)};
+S.fogos_praia=t=>{sky('#03040f','#161a44','',t,40);fireworks(t);
+ band(60,81,'#0c1a3e','#050c22');for(let r=0;r<8;r++){const y=62+r*2.4;for(let X=5;X<85;X++)if(Math.sin(X*.45+t/650*(1+r*.08)+r*2.1)>.82)R(X,rr(y),2,1,'#3a5aa0')}
+ for(let k=0;k<5;k++){const ph=((t/1000)+[0,1.1,2.2,.6,1.7][k])%[3.1,3.7,4.1,3.3,3.9][k];if(ph<1.5){x.globalAlpha=.3*(1-ph/1.5);R([22,62,44,74,12][k]-1,62+rr(ph*4),3,1,['#ffd54a','#ff4fa8','#4fc3ff','#ffd54a','#a78bfa'][k]);x.globalAlpha=1}}
+ band(81,95,'#4a4258','#2a2638');for(let X=5;X<85;X++){const o=rr(Math.sin(X*.28+t/700));x.globalAlpha=.7;R(X,80+o,1,1,'#ffffff');x.globalAlpha=1}
+ const sw=rr(Math.sin(t/900)*1.5);ln(76,95,78,64,2,'#5b3f24');[[-8,4],[-5,-3],[7,4],[9,-3],[0,-5]].forEach(f=>ln(78,64,78+f[0]+sw,64+f[1],1,'#1f6a3a'));
+ for(let i=0;i<4;i++){const on=Math.sin(t/260+i*1.8)>-.1;R(8+i*3,86,1,2,on?COL[i%4]:'#331')}
+ nfr(t,0)};
+S.natal_sala=t=>{band(0,98,'#3a2230','#2a1822');for(let i=0;i<9;i++)R(i*10,0,1,98,'rgba(255,255,255,.03)');
+ R(0,66,90,1,'#5a3a48');R(0,67,90,31,'#33202b');band(98,124,'#6a4a30','#4a3220');R(0,98,90,1,'#2a1a10');
+ R(6,110,78,9,'#8a2a2a');R(8,112,74,5,'#a83a3a');for(let i=0;i<8;i++)R(10+i*9,114,4,1,'#d9b25a');
+ /* lareira */
+ R(58,44,28,54,'#6a5a5a');for(let j=0;j<9;j++)for(let i=0;i<5;i++)R(59+i*5+(j%2)*2,46+j*6,4,1,'#4a3c3c');
+ R(56,40,32,5,'#8a6a4a');R(56,40,32,1,'#a88a64');R(64,66,16,32,'#1a0a08');R(63,65,18,1,'#3a2a2a');
+ for(let i=0;i<14;i++){const h=5+rr((Math.sin(t/140+i*1.3)*.5+.5)*10),X=65+i,c=mx('#ff7a1a','#ffd54a',(Math.sin(t/200+i)*.5+.5)*.8);R(X,98-h,1,h,c)}
+ glow(72,90,24,'#ff8c3a',.05);R(65,96,14,2,'#6a3a1a');
+ [[62,'#c8202f'],[70,'#3a8a5a'],[78,'#4a78b8']].forEach((s,k)=>{R(s[0],44,3,7,s[1]);R(s[0]-1,44,5,1,'#f4f4f4');R(s[0]+(k%2?1:-1),50,3,2,s[1])});
+ for(let i=0;i<14;i++){const X=57+i*2,Y=38+(i%2),on=Math.sin(t/260+i*1.7)>-.2;R(X,Y,2,1,'#1f6a3a');R(X,Y+1,1,1,on?COL[i%4]:mx(COL[i%4],'#000000',.6))}
+ R(64,18,14,18,'#d9b25a');R(65,19,12,16,'#1b2a4a');disc(71,27,3,'#ffd54a');
+ /* árvore */
+ pine(26,98,56,t,true);for(let k=0;k<14;k++){const j=8+(k*11)%44,w=rr(j*.55)+1,X=26-w+2+((k*7)%Math.max(1,w*2-3));disc(X,98-56+j,1,['#ff3b3b','#ffd54a','#4fc3ff'][k%3])}
+ R(18,98,16,2,'#5a3a1e');
+ gift(8,100,9,7,'#c8202f','#ffd54a');gift(34,101,8,6,'#3a8a5a','#f4f4f4');gift(42,102,6,5,'#4a78b8','#ffd54a');gift(18,103,6,4,'#d9b25a','#c8202f');
+ snow(t,0,6,6);nfr2(t)};
+function nfr2(t){/* sem janela: só luz suave */x.globalAlpha=.04;R(0,0,90,124,'#ffd27a');x.globalAlpha=1}
+S.natal_ceia=t=>{band(0,98,'#4a2a22','#321a16');for(let i=0;i<9;i++)R(i*10,0,1,98,'rgba(255,255,255,.03)');band(98,124,'#5a3a28','#3a2418');
+ for(let i=0;i<40;i++){const X=3+rr(i*2.1),Y=6+rr(Math.sin(i*.4)*3),on=Math.sin(t/260+i*1.7)>-.2;R(X,Y,2,2,'#1f6a3a');R(X,Y+2,1,1,on?COL[i%4]:mx(COL[i%4],'#000000',.6))}
+ R(6,18,22,30,'#1b2a4a');R(7,19,20,28,'#0c1a3a');twink(10,2,t,28,'#ffffff');R(16,19,1,28,'#4a3a2a');R(7,32,20,1,'#4a3a2a');for(let i=0;i<16;i++)R(8+(i*13+rr(t/200))%18,20+((i*7+rr(t/120))%26),1,1,'#ffffff');
+ pine(76,76,40,t,true);gift(70,78,6,5,'#c8202f','#ffd54a');gift(79,79,5,4,'#4a78b8','#f4f4f4');
+ R(2,72,70,5,'#f4efe6');R(2,77,70,21,'#8a2a2a');for(let i=0;i<10;i++)R(4+i*7,77,3,21,'#7a2020');
+ R(30,62,22,3,'#e8e0d0');disc(41,60,7,'#b0602a');disc(41,58,5,'#c87a3a');R(36,56,2,1,'#e8c878');R(42,55,3,1,'#e8c878');disc(35,62,2,'#3a8a5a');disc(47,62,2,'#3a8a5a');disc(41,53,1,'#c8202f');
+ [[8,'#f4efe6'],[60,'#f4efe6']].forEach((c,k)=>{const X=c[0];R(X,64,4,8,'#e6dcc0');R(X+1,60,2,2,'#ffd54a');const f=Math.sin(t/110+k*3)>0?1:0;R(X+1,58-f,2,2,'#ff9a30');glow(X+2,58,10,'#ffb060',.04)});
+ for(let i=0;i<3;i++){const X=14+i*8;disc(X+1,68,3,'#f4f4f4');R(X-2,69,7,1,'#d8d8d8')}
+ [[24,'#ff5a5a'],[56,'#ff5a5a']].forEach(g=>{R(g[0],64,1,6,'#cfe8f4');R(g[0]-1,62,3,3,'#cfe8f4');R(g[0],62,1,2,g[1])});
+ x.globalAlpha=.04;R(0,0,90,124,'#ffb060');x.globalAlpha=1};
+S.reveillon=t=>{band(0,124,'#0a0a1e','#1a1030');
+ x.globalAlpha=.12;for(let i=0;i<6;i++){const a=t/1800+i*1.05,xx=45+Math.cos(a)*50;ln(45,0,rr(xx),98,3,['#ffd54a','#ff4fa8','#4fc3ff','#7affc8','#a78bfa','#ff7a30'][i])}x.globalAlpha=1;
+ twink(22,7,t,60,'#ffffff');
+ /* relógio quase meia-noite */
+ disc(45,24,11,'#d9b25a');disc(45,24,9,'#10101a');for(let i=0;i<12;i++){const a=i*Math.PI/6;R(rr(45+Math.sin(a)*8),rr(24-Math.cos(a)*8),1,1,'#d9b25a')}
+ ln(45,24,45,17,1,'#f4f4f4');const ha=-Math.PI/12+Math.sin(t/900)*.02;ln(45,24,rr(45+Math.sin(ha)*5),rr(24-Math.cos(ha)*5),2,'#d9b25a');disc(45,24,1,'#ff4f6a');
+ /* serpentinas */
+ for(let k=0;k<6;k++){const c=['#ffd54a','#ff4fa8','#4fc3ff','#7affc8','#a78bfa','#ff7a30'][k];for(let i=0;i<34;i++){const X=4+k*14+rr(Math.sin(i*.4+k+t/700)*4),Y=6+i*1.8;if(Y<70){x.globalAlpha=.8;R(X,rr(Y),1,1,c)}}}x.globalAlpha=1;
+ /* balões */
+ [[10,60,'#d9b25a'],[18,48,'#f4f4f4'],[72,56,'#d9b25a'],[80,44,'#1a1a22'],[64,66,'#f4f4f4'],[26,68,'#1a1a22']].forEach((b,k)=>{const bob=rr(Math.sin(t/900+k)*2);disc(b[0],b[1]+bob,5,b[2]);R(b[0]-2,b[1]+bob-3,1,2,'rgba(255,255,255,.5)');R(b[0],b[1]+bob+5,1,1,b[2]);ln(b[0],b[1]+bob+6,b[0]+rr(Math.sin(t/700+k)*2),b[1]+bob+18,1,'#9a9aa8')});
+ /* confete */
+ for(let i=0;i<46;i++){const X=3+((i*41)%84)+rr(Math.sin(t/700+i)*2),Y=((t/(26+(i%5)*5)+i*29)%100);R(X,rr(Y),1,1,['#ffd54a','#ff4fa8','#4fc3ff','#7affc8','#f4f4f4'][i%5])}
+ R(0,88,90,10,'#1a1a28');R(0,88,90,1,'#d9b25a');
+ [[14],[24],[66],[76]].forEach((g,k)=>{const X=g[0];R(X,78,1,6,'#cfe8f4');R(X-2,74,5,5,'rgba(207,232,244,.8)');R(X-1,75,3,2,'#ffe9a0');if(Math.sin(t/200+k)>0)R(X,72-rr(Math.abs(Math.sin(t/300+k))*2),1,1,'#ffffff')});
+ gift(44,82,6,6,'#d9b25a','#f4f4f4');
+ band(98,124,'#14142a','#0a0a18');R(0,98,90,1,'#d9b25a')};
+const L=[
+ ['Natal · Janela com neve e bonecos','#04081a','#1d2b5c','#ffd27a','natal_neve','dark','',0,'natal-janela-neve'],
+ ['Natal · Janela na praia (verão)','#4a3a8a','#ffb070','#ffd27a','natal_praia','dark','',0,'natal-janela-praia'],
+ ['Natal · Janela da cidade iluminada','#070a1c','#2a2a60','#ffd27a','natal_cidade','dark','',0,'natal-janela-cidade'],
+ ['Fim de ano · Janela com fogos na cidade','#03040f','#161a44','#ffd54a','fogos_cidade','dark','',0,'anonovo-janela-fogos'],
+ ['Fim de ano · Janela com fogos na praia','#03040f','#161a44','#ffd54a','fogos_praia','dark','',0,'anonovo-janela-praia'],
+ ['Natal · Sala com árvore e lareira','#3a2230','#2a1822','#ffd54a','natal_sala','wood','',0,'natal-sala'],
+ ['Natal · Mesa da ceia','#4a2a22','#321a16','#ffd54a','natal_ceia','wood','',0,'natal-ceia'],
+ ['Fim de ano · Festa de Réveillon','#0a0a1e','#1a1030','#d9b25a','reveillon','dark','',0,'reveillon-festa']];
+L.forEach(c=>{SCN[c[4]]=S[c[4]];CENX.push(c)});
+try{window.__cxCat=(window.__cxCat||[]).concat(L.map(c=>(CENX.indexOf(c)+1)+' '+c[8]+' = '+c[0]))}catch(e){}
+window.__NT_SCN=L.map(c=>c[8]);
+})();
+
 function cxFind(g){g=String(g).toLowerCase();if(/^(0|auto|nenhum|normal|estudio)$/.test(g))return -1;if(/^\d+$/.test(g)){const n=+g-1;return CENX[n]?n:-1}let i=CENX.findIndex(c=>c[8]===g);if(i<0)i=CENX.findIndex(c=>c[8]===g+'-dia');return i}
 let SECRET_SC=null,SEC_I=-1;
 function secretStudio(){SEC_I=(SEC_I+1)%(SECRET.length+1);SECRET_SC=SEC_I<SECRET.length?SECRET[SEC_I]:null;$('st').textContent=SECRET_SC?'✨ '+SECRET_SC[0]+' · toque 5x para o próximo':'Cenário original.';try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
@@ -2227,9 +2379,10 @@ function SCfinish(t){x.globalAlpha=.09;R(0,0,90,160,SCs[3]);x.globalAlpha=1;cons
 // ===== FIGURINOS (Fase 2) · cor se harmoniza com o cenário ============
 // =====================================================================
 const UC={blazer:'#2b3140',fato:'#2a303c',colete:'#e6e1d4',renas:'#4a1830',casaco:'#4a3b3b',elegante:'#1b1626',tunica:'#d8c8a0',manto:'#7a5a3a',epoca:'#2e4a7a',mandarim:'#8a1f2b',tang:'#1f3a5a',bolero:'#5a1020',kimono:'#a82a52',hanbok:'#e8a2b8',jornal:'#222a3a',reporter:'#4a5a3a',gala:'#6e1130',noite:'#15101c',social:'#1b1830',fl_us:'#1e2f5c',fl_ny:'#1a1a22',fl_gb:'#1b2a5a',fl_en:'#f1f1f1',fl_fr:'#1f3f8f',fl_es:'#b3202c',fl_cn:'#b3202c',fl_jp:'#f1f1f1',fl_kr:'#f1f1f1',fl_br:'#2a9a4a',fl_pt:'#1f7a3a',fl_de:'#1c1c1c',fl_it:'#2a8a4a'},GD='#d9b25a';
+Object.assign(UC,{nt_noel:'#b3202c',nt_gorro:'#2f7a4a',nt_camisola:'#a82a32',nt_elfo:'#2e8a4a',nt_reveillon:'#f1efe8',nt_festa:'#15151c'});
 Object.keys(UC).filter(k=>/^fl_/.test(k)).forEach(k=>{UC[k+'c']=UC[k]});
 const FLC={us:'#c8202f',ny:'#1f8a5a',gb:'#c8202f',en:'#c8202f',fr:'#1f3f8f',es:'#c8202f',cn:'#c8202f',jp:'#c8202f',kr:'#1f4a9a',br:'#ffdf00',pt:'#c8202f',de:'#d8b000',it:'#c8202f'};
-function SCsetup(av){SCs=SECRET_SC||(CXCUR>=0&&CENX[CXCUR])||CH.scenarios[CURSC]||CH.scenarios[0];D=DESKS[SCs[5]]||DESKS.wood;UK=(k=>/^(cur_|fl_|gala$|noite$|social$)/.test(k)?k:(C.out||k||'aula'))(CH.costumeKinds[((av===1&&+$('fg2').value>=0)?+$('fg2').value:+$('fg').value)||0]);
+function SCsetup(av){SCs=SECRET_SC||(CXCUR>=0&&CENX[CXCUR])||CH.scenarios[CURSC]||CH.scenarios[0];D=DESKS[SCs[5]]||DESKS.wood;UK=(k=>/^(cur_|fl_|nt_|gala$|noite$|social$)/.test(k)?k:(C.out||k||'aula'))(CH.costumeKinds[((av===1&&+$('fg2').value>=0)?+$('fg2').value:+$('fg').value)||0]);
  let b=(UK.startsWith('cur_news')?NEWS_WARD[Number(UK.slice(8))]?.[1]:UK.startsWith('cur_')?CUR_WARD.find(z=>z[0]===UK)?.[2]:UC[UK])||C.s;if(UK==='casual')b=mx(C.s,'#000000',.2);if(UK==='vestido')b=mx(C.s,'#a02848',.4);const s0=mx(b,SCs[2],C.soft?.07:.22);UF={s:s0,d:mx(s0,'#000000',.25),l:mx(s0,'#ffffff',.2)}}
 function uniform(cx,hy){const k=UK,{s,d,l}=UF,sk=C.k,A=SCs[3];R(cx-17,hy+13,35,44,s);R(cx-17,hy+13,35,3,l);R(cx+10,hy+16,7,41,d);R(cx-17,hy+16,4,41,d);
  if(k.startsWith('cur_')){x.save();x.translate(cx,hy+1);x.scale(1/8,1/8);curCloth(x,0,0,UF);x.restore();return;}
@@ -2253,6 +2406,12 @@ function uniform(cx,hy){const k=UK,{s,d,l}=UF,sk=C.k,A=SCs[3];R(cx-17,hy+13,35,4
   else if(k==='hanbok'){V(5,4,'#fff7ea');ln(cx-10,hy+13,cx+2,hy+30,2,l);ln(cx+10,hy+13,cx-2,hy+30,2,l);R(cx-17,hy+31,35,2,A);ln(cx-2,hy+32,cx-5,hy+46,2,A);ln(cx-2,hy+32,cx+3,hy+45,2,A)}
   else if(k==='jornal'){R(cx-6,hy+13,12,31,'#f2eee6');lap();R(cx-1,hy+14,3,16,'#c0392b');R(cx+8,hy+20,3,4,'#d8d8d8');R(cx+9,hy+21,1,1,'#c0392b')}
   else if(k.startsWith('fl_'))flagShirt(k,cx,hy);
+  else if(k==='nt_noel'){R(cx-3,hy+13,7,44,'#f4f4f4');R(cx-9,hy+12,19,3,'#f4f4f4');R(cx-17,hy+38,35,5,'#1a1a1a');R(cx-3,hy+38,7,5,GD);R(cx-1,hy+40,3,1,'#1a1a1a');R(cx-17,hy+56,35,1,'#f4f4f4');for(let i=0;i<3;i++)R(cx,hy+19+i*6,1,1,'#1a1a1a')}
+  else if(k==='nt_gorro'){V(5,4,sk);R(cx-8,hy+13,17,3,'#c8202f');R(cx+4,hy+16,3,12,'#c8202f');for(let i=0;i<4;i++)R(cx+4,hy+17+i*3,3,1,'#f4f4f4');R(cx-8,hy+14,17,1,'#f4f4f4')}
+  else if(k==='nt_camisola'){for(let j=0;j<6;j++)R(cx-17,hy+34+j*4,35,1,d);R(cx-6,hy+12,13,3,'#f4f4f4');R(cx-17,hy+22,35,7,'#f4f4f4');for(let i=0;i<5;i++){const X=cx-14+i*7;R(X,hy+25,3,1,s);R(X+1,hy+24,1,3,s)}R(cx-17,hy+30,35,1,'#f4f4f4')}
+  else if(k==='nt_elfo'){R(cx-9,hy+13,19,3,'#c8202f');for(let i=0;i<5;i++)R(cx-8+i*4,hy+16,2,1,'#c8202f');R(cx-17,hy+36,35,3,'#8a5a2a');R(cx-3,hy+35,7,5,GD);R(cx-1,hy+36,3,3,'#8a5a2a');for(let i=0;i<3;i++)disc(cx,hy+20+i*5,1,GD)}
+  else if(k==='nt_reveillon'){R(cx-6,hy+13,12,31,'#f8f6ee');lap();ln(cx-7,hy+13,cx-2,hy+30,1,GD);ln(cx+7,hy+13,cx+2,hy+30,1,GD);R(cx-1,hy+14,3,18,GD);R(cx+9,hy+22,3,2,GD);disc(cx-10,hy+34,1,GD);disc(cx+10,hy+34,1,GD)}
+  else if(k==='nt_festa'){for(let i=0;i<34;i++)R(cx-15+((i*37)%31),hy+15+((i*19)%38),1,1,i%3?GD:'#f4f4f4');R(cx-4,hy+13,3,3,GD);R(cx+2,hy+13,3,3,GD);R(cx-1,hy+13,3,3,'#111');R(cx-6,hy+12,13,1,'#f4f4f4')}
   else if(k==='reporter'){R(cx-12,hy+14,25,34,'#4a5a3a');R(cx-9,hy+24,6,6,'#3a4830');R(cx+4,hy+24,6,6,'#3a4830');R(cx-5,hy+13,11,5,'#f2eee6');R(cx+6,hy+16,5,3,'#ffd54a')}}
 
 function flagArt(c,x0,y0,w,h){
@@ -2273,7 +2432,10 @@ function flagShirt(k,cx,hy){const c=k.slice(3,5);
  if(c==='ny'){const G2='#4fc59a',G3='#2a8a66';R(cx-1,hy+22,3,3,G2);R(cx-3,hy+21,1,2,G2);R(cx+3,hy+21,1,2,G2);R(cx-1,hy+20,1,1,G2);R(cx+1,hy+20,1,1,G2);R(cx-2,hy+25,5,10,G2);R(cx-3,hy+27,7,8,G3);R(cx+3,hy+17,2,8,G2);R(cx+3,hy+15,3,3,'#ffd54a');R(cx-6,hy+35,13,3,'#8a8a92');R(cx-1,hy+41,2,2,'#e63946');R(cx-2,hy+40,1,1,'#e63946');R(cx+1,hy+40,1,1,'#e63946');R(cx-1,hy+43,1,1,'#e63946')}
  else flagArt(c,cx-11,hy+24,22,14);
  R(cx-5,hy+13,11,2,mx(UF.s,'#ffffff',.25))}
-function headgear(hx,hy){if(/^fl_/.test(UK)&&/c$/.test(UK)||/^fl_(us|ny|gb|en|fr|es|cn|jp|kr|br|pt|de|it)c$/.test(UK)){const c=UK.slice(3,5),cap={us:'#c8202f',ny:'#1f8a5a',gb:'#1f2f7a',en:'#c8202f',fr:'#1f3f8f',es:'#c8202f',cn:'#c8202f',jp:'#f4f4f4',kr:'#1f4a9a',br:'#2a9a4a',pt:'#1f7a3a',de:'#222',it:'#2a8a4a'}[c]||'#c8202f',vz=mx(cap,'#000000',.3);R(hx-9,hy-10,19,6,cap);R(hx-8,hy-12,17,2,cap);R(hx-9,hy-5,19,1,vz);R(hx+1,hy-4,14,2,vz);if(c==='jp'||c==='kr')disc(hx,hy-8,2,'#c8202f');else if(c==='br')R(hx-1,hy-9,3,3,'#ffdf00');else if(c==='us')R(hx-2,hy-9,5,3,'#f4f4f4');return}
+function headgear(hx,hy){if(UK==='nt_noel'||UK==='nt_gorro'){R(hx-9,hy-9,19,5,'#c8202f');R(hx-6,hy-13,13,4,'#c8202f');R(hx-3,hy-16,8,3,'#c8202f');R(hx+3,hy-18,6,3,'#c8202f');R(hx+8,hy-16,4,3,'#c8202f');R(hx+10,hy-13,3,4,'#c8202f');R(hx-10,hy-5,21,3,'#f4f4f4');disc(hx+11,hy-10,2,'#f4f4f4');return}
+ if(UK==='nt_elfo'){R(hx-9,hy-9,19,5,'#2e8a4a');R(hx-6,hy-13,13,4,'#2e8a4a');R(hx-3,hy-17,7,4,'#2e8a4a');R(hx,hy-21,3,4,'#2e8a4a');R(hx-9,hy-5,19,2,'#c8202f');disc(hx+2,hy-22,1,GD);return}
+ if(UK==='nt_festa'){for(let i=0;i<13;i++){const w=Math.max(1,12-i);R(hx-Math.floor(w/2)+1,hy-8-i,w,1,i%4<2?GD:'#e63946')}disc(hx+1,hy-22,2,'#f4f4f4');R(hx-6,hy-8,13,1,GD);return}
+ if(/^fl_/.test(UK)&&/c$/.test(UK)||/^fl_(us|ny|gb|en|fr|es|cn|jp|kr|br|pt|de|it)c$/.test(UK)){const c=UK.slice(3,5),cap={us:'#c8202f',ny:'#1f8a5a',gb:'#1f2f7a',en:'#c8202f',fr:'#1f3f8f',es:'#c8202f',cn:'#c8202f',jp:'#f4f4f4',kr:'#1f4a9a',br:'#2a9a4a',pt:'#1f7a3a',de:'#222',it:'#2a8a4a'}[c]||'#c8202f',vz=mx(cap,'#000000',.3);R(hx-9,hy-10,19,6,cap);R(hx-8,hy-12,17,2,cap);R(hx-9,hy-5,19,1,vz);R(hx+1,hy-4,14,2,vz);if(c==='jp'||c==='kr')disc(hx,hy-8,2,'#c8202f');else if(c==='br')R(hx-1,hy-9,3,3,'#ffdf00');else if(c==='us')R(hx-2,hy-9,5,3,'#f4f4f4');return}
  if(UK==='manto'){const c='#d8c8a0';R(hx-10,hy-11,21,7,c);R(hx-11,hy-5,3,14,c);R(hx+9,hy-5,3,14,c);R(hx-9,hy-10,19,1,'#8a5a2a');R(hx-10,hy-5,21,2,'#3a2a1a')}
  else if(UK==='renas'){R(hx-9,hy-13,19,4,'#3a1a2e');R(hx-6,hy-15,12,2,'#3a1a2e');ln(hx+6,hy-14,hx+11,hy-19,1,GD)}
  else if(UK==='epoca')R(hx-8,hy-9,17,2,'#c0392b')}
@@ -2436,6 +2598,9 @@ CHANNELS.curiosidades={name:'Curiosidades',icon:'🔎',accent:'#ecc482',bg:'#121
  cards:['Curiosidade em destaque','Número impressionante','Mito x Verdade','Comparação','Fonte/Fato','Mini quiz'],sfx:'cinematico',
  skel:(f,t)=>curDraft(f,t,fv()),presets:CUR_SETS.map(curPreset)};
 
+/* Pacote Natal e Fim de ano: 6 figurinos disponíveis em todos os canais */
+const NT_WARD=[['nt_noel','Papai Noel'],['nt_gorro','Gorro de Natal'],['nt_camisola','Camisola de Natal'],['nt_elfo','Elfo de Natal'],['nt_reveillon','Réveillon branco'],['nt_festa','Festa de Ano Novo']];
+Object.keys(CHANNELS).forEach(k=>{const c=CHANNELS[k];NT_WARD.forEach(w=>{if(!c.costumeKinds.includes(w[0])){c.costumes.push(w[1]);c.costumeKinds.push(w[0])}})});
 CHANNELS.idiomas.presets.push({label:'Aula de mandarim',sc:6,fg:4,fm:1,t:'你好',fl:{lg:'zh',nv:'0',words:'你好|nǐ hǎo|olá|Saudação básica em mandarim.|*你好*，我叫安娜。|Olá, o meu nome é Ana.|您好, 嗨\n谢谢|xièxie|obrigado|Expressão de gratidão.|*谢谢*你的帮助。|Obrigado pela tua ajuda.|多谢'}});
 CHANNELS.idiomas.presets.push({label:'Aula de espanhol',sc:7,fg:6,fm:1,t:'hola',fl:{lg:'es',nv:'0',words:'hola\naunque'}});
 CHANNELS.idiomas.presets.push({label:'Aula de japonês',sc:8,fg:7,fm:1,t:'こんにちは',fl:{lg:'ja',nv:'0',words:'こんにちは\nありがとう'}});
@@ -2965,6 +3130,13 @@ function fonteEf(){const s=($('fonte')||{}).value||'auto',lang=$('vl').value||'p
  if(s==='legendas')return{m:'legendas',w:''};
  return f?{m:'arquivo',w:''}:vz?{m:'navegador',w:''}:{m:'legendas',w:nv}}
 function useFile(){return fonteEf().m==='arquivo'}
+/* Sincronia voz/legenda: com voz gerada fala a fala, o tempo de cada linha vem da medição real (window.__VOZM), não de uma estimativa por letras */
+let VMOK=false,VMID=0;
+function vmApply(){const m=window.__VOZM;VMOK=false;if(!m||!m.a||!useFile()||m.a.length!==S.length)return false;const d=au.duration;if(!(d>0&&isFinite(d))||(m.dur&&Math.abs(d-m.dur)>.35))return false;
+ ST=m.a.map(x=>Math.min(.995,Math.max(0,x/d)));ST[0]=0;for(let i=1;i<ST.length;i++)if(ST[i]<=ST[i-1])ST[i]=Math.min(.999,ST[i-1]+.001);VMOK=true;return true}
+function vmCheck(){const m=window.__VOZM;if(m&&VMID!==m.id){VMID=m.id;vmApply()}}
+window.__vmReset=function(){VMID=0};
+function RVW(k,cd){const m=window.__VOZM;return(VMOK&&m&&m.e&&m.e[k]>m.a[k])?Math.max(.4,m.e[k]-m.a[k]):cd*.78}
 function setMV(say){lv();const e=fonteEf();MODOVOZ=e.m==='legendas'?'legendas':'navegador';if(say&&e.m==='legendas')$('st').textContent='Modo legendas: sem voz, no ritmo de leitura. '+(e.w||'')+' Veja na aba Voz como instalar vozes.';vinfoUpdate()}
 function vinfoUpdate(){const el=$('vinfo');if(!el)return;const e=fonteEf(),vv=(window.speechSynthesis&&VO.length)?voice(1).v:null,L={arquivo:'seu áudio próprio',navegador:'voz do navegador',legendas:'só legendas (sem voz)'};
  el.textContent='Em uso: '+L[e.m]+(e.m==='navegador'?(vv?' · voz escolhida: '+vv.name+' ('+vv.lang+')':' · voz padrão do aparelho'):'')+(e.w?' · '+e.w:'')}
@@ -3146,7 +3318,7 @@ function fitDraft(){const T=TARGET;if(!T)return 0;let L=ta.value.split('\n').fil
 $('tgt').onchange=()=>{TARGET=+$('tgt').value||0;qualUpdate()};
 $('fit').onclick=()=>{if(!TARGET){$('st').textContent='Escolha uma duração alvo (30, 45, 60 ou 90 s) para eu ajustar.';return}const n=fitDraft();$('st').textContent=n?'Tirei '+n+' frase'+(n>1?'s':'')+' menos importante'+(n>1?'s':'')+'. Desfaça com Ctrl+Z no roteiro, se quiser.':(TD>TARGET*1.05?'Não achei frases que dê para tirar sem perder o sentido. Encurte à mão.':'O roteiro já cabe no alvo.')};
 // ---------- legendas .srt e .vtt ----------
-function cues(){const sl=$('slow').checked?1.33:1;let t=$('intro').checked?IN:0;const o=[];S.forEach((q,k)=>{const x=q.replace(/\*/g,''),n=x.length,ki=n>60?.045:.06,a=t;if(IMP[k])t+=.6+n*ki+1.2;t+=Math.max(1.5,n*.07*sl);o.push({a,b:t,x,tr:TR[k]||''})});return o}
+function cues(){const sl=$('slow').checked?1.33:1;let t=$('intro').checked?IN:0;const o=[];const mz=window.__VOZM;if(mz&&mz.a&&useFile()&&mz.a.length===S.length){vmCheck();if(VMOK){const t0=t;S.forEach((q,k)=>o.push({a:t0+mz.s[k],b:t0+mz.e[k],x:q.replace(/\*/g,''),tr:TR[k]||''}));return o}}S.forEach((q,k)=>{const x=q.replace(/\*/g,''),n=x.length,ki=n>60?.045:.06,a=t;if(IMP[k])t+=.6+n*ki+1.2;t+=Math.max(1.5,n*.07*sl);o.push({a,b:t,x,tr:TR[k]||''})});return o}
 const tc=(s,v)=>{const ms=Math.round(s*1000),p=(n,l)=>String(n).padStart(l,'0');return p(ms/36e5|0,2)+':'+p(ms%36e5/6e4|0,2)+':'+p(ms%6e4/1e3|0,2)+(v?'.':',')+p(ms%1e3,3)};
 const wrapLeg=t=>{const L=[''];t.split(' ').forEach(x=>{const c=L[L.length-1];if(c&&(c+' '+x).length>42)L.push(x);else L[L.length-1]=c?c+' '+x:x});return L.join('\n')};
 function legendas(vtt){const c=cues();if(!c.length)return '';return(vtt?'WEBVTT\n\n':'')+c.map((q,i)=>(vtt?'':(i+1)+'\n')+tc(q.a,vtt)+' --> '+tc(q.b,vtt)+'\n'+wrapLeg(q.x)+(q.tr?'\n'+wrapLeg(q.tr):'')+'\n').join('\n')}
@@ -3186,7 +3358,7 @@ function extraTests(){const o=[],t=(n,f)=>{try{const r=f();o.push([n,r===true,r=
  t('Cada canal tem estilo padrão válido',()=>{for(const id in CHANNELS)if(!AVATAR_STYLES[EST_DEF[id]||'pixel'])return 'sem estilo padrão em '+id;return true});
  t('Camadas PNG: anima por cima de camadas de teste',()=>{const c=document.createElement('canvas');c.width=c.height=64;const q=document.createElement('canvas').getContext('2d'),old={};CAMK.forEach(k=>{old[k]=CAM[k];CAM[k]=c});try{for(let m=0;m<4;m++){const st={hx:12,hy:10,cx:12,C:CHARS[0],t:300,ACT:true,m,blink:m===1,brow:0,peak:false,G:[0,0]};AVATAR_STYLES.camadas.body(q,st,0,0);AVATAR_STYLES.camadas.arms(q,st,0,0)}}finally{CAMK.forEach(k=>{if(old[k])CAM[k]=old[k];else delete CAM[k]})}return true});
  t('Estilos de avatar: personagens e figurinos dos seis canais',()=>{const c=document.createElement('canvas');c.width=c.height=300;const q=c.getContext('2d'),uk=UK;let n=0;try{for(const id in AVATAR_STYLES){const S=AVATAR_STYLES[id];if(!S.body)continue;for(const ch in CHANNELS)for(const k of CHANNELS[ch].costumeKinds){UK=k;for(const cr of CHARS)for(let m=0;m<4;m++){const st={hx:12,hy:10,cx:12,C:cr,t:500,ACT:m%2===0,m,blink:m===1,brow:m%3,peak:m===3,G:[.5,.5],lag:3,sg:m===1?.5:0,lf:m===2?.5:0,gx:{type:['aponta','aberta','peito'][m%3],w:1,k:m%2},gz:[.5,-.5],sm:.5};S.body(q,st,0,0);S.arms(q,st,0,0);n++}}}}finally{UK=uk}return n>0||'nenhum desenho'});
- t('Curiosidades: catálogo, fontes e perfis',()=>{const z=CHANNELS.curiosidades;return(z.scenarios.length===10&&new Set(z.costumeKinds).size===10&&z.presets.every(p=>p.fl.cus.includes('https://'))&&z.formats.length===CUR_CAM.length&&KIT0.curiosidades.cor===z.accent)||'catálogo incompleto'});
+ t('Curiosidades: catálogo, fontes e perfis',()=>{const z=CHANNELS.curiosidades;return(z.scenarios.length===10&&new Set(z.costumeKinds.filter(k=>!/^nt_/.test(k))).size===10&&z.presets.every(p=>p.fl.cus.includes('https://'))&&z.formats.length===CUR_CAM.length&&KIT0.curiosidades.cor===z.accent)||'catálogo incompleto'});
  t('Curiosidades: modelo aplica e troca #3 para #10',()=>{const r=applyPrompt(MODELOS.curiosidades);return(CHID==='curiosidades'&&!r.R.some(z=>z.t==='er'||z.t==='wr')&&IM[0]===2&&IM.includes(9)&&KIT0.curiosidades&&CFIELDS.curiosidades.length===7&&chanOf('6')===CHID&&chanOf('Você sabia?')===CHID&&hasSpk('#10 >2 Teste'))||r.R.filter(z=>z.t==='er'||z.t==='wr').map(z=>z.m).join('; ')||'marcadores ou registros'});
  t('Curiosidades: 10 estúdios animados e repetíveis',()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d'),forms=new Set();
   for(const z of CUR_SETS){const art=t=>{q.drawImage(curBase(z),0,0,W,H);CUR_ART[z.id](q,z.colors[2],t,false);return c.toDataURL()};const a=art(1),b=art(2);if(a===b||a!==art(1))return z.name;forms.add(a);}
@@ -3194,7 +3366,7 @@ function extraTests(){const o=[],t=(n,f)=>{try{const r=f();o.push([n,r===true,r=
  t('Curiosidades: câmera, corte, zoom e modo fixo',()=>{applyChannel('curiosidades');$('mcMode').value='profile';setScript('#1 Teste de início.\n#10 !Revelação de teste.');const at=ST[1]*12,a=curCamera(at,1,12,0),b=curCamera(at+.38,1,12,0);$('mcMode').value='fixed';const d=curCamera(at,1,12,0);return(a.whip===1&&b.whip<a.whip&&b.z>1.15&&d.whip===0&&d.x===0)||'perfil de câmera';});
  t('Curiosidades: avatar pixel, 10 figurinos e 9 personagens',()=>{applyChannel('curiosidades');const old=ESTU.curiosidades,v=$('ch').value;ESTU.curiosidades='pixel';try{for(let fg=0;fg<CUR_WARD.length;fg++){CURSC=fg;$('fg').value=fg;for(let j=0;j<CHARS.length;j++){$('ch').value=j;pixel(0,false,0,60);if(UK!==CUR_WARD[fg][0])return 'figurino não aplicado';}}return true;}finally{$('ch').value=v;if(old)ESTU.curiosidades=old;else delete ESTU.curiosidades;}});
  t('Curiosidades: detecção natural preserva a Bíblia',()=>{const ids=['Por que o céu é azul?','Curiosidades sobre polvos','Você sabia? Um versículo da Bíblia'];return ids.map(t=>detect(parsePrompt('tema: '+t)).id).join(',')==='curiosidades,curiosidades,biblico'||'detecção divergente';});
- t('Notícias: catálogo, exercícios, marca e perfis',()=>{const z=CHANNELS.noticias;return (z.scenarios.length===10&&new Set(z.costumeKinds).size===10&&z.presets.length===10&&z.presets.every(p=>p.fl.ns==='simulacao'&&p.script.includes('simulação editorial'))&&z.formats.length===NEWS_CAM.length&&KIT0.noticias.cor===z.accent)||'catálogo incompleto'});
+ t('Notícias: catálogo, exercícios, marca e perfis',()=>{const z=CHANNELS.noticias;return (z.scenarios.length===10&&new Set(z.costumeKinds.filter(k=>!/^nt_/.test(k))).size===10&&z.presets.length===10&&z.presets.every(p=>p.fl.ns==='simulacao'&&p.script.includes('simulação editorial'))&&z.formats.length===NEWS_CAM.length&&KIT0.noticias.cor===z.accent)||'catálogo incompleto'});
  t('Notícias: modelo, aliases e marcador #10',()=>{const r=applyPrompt(MODELOS.noticias);return (CHID==='noticias'&&IM[0]===0&&IM[1]===9&&FV.ns==='simulacao'&&chanOf('Redação Andala')===CHID&&!r.R.some(x=>x.t==='er'||x.t==='wr'))||r.R.filter(x=>x.t==='er'||x.t==='wr').map(x=>x.m).join('; ')||'modelo inválido'});
  t('Notícias: prompt natural não herda fatos e verificação exige metadados',()=>{applyPrompt('Crie um boletim de serviço sobre uma pauta de mobilidade');const a=CHID==='noticias'&&+$('fm').value===6&&FV.ns==='apuracao'&&!FV.nh&&!FV.nf;applyPrompt('#ANDALA v1\ncanal: noticias\n[conteudo]\nstatus_editorial: verificado');return (a&&FV.ns==='apuracao'&&newsEffectiveStatus({ns:'verificado',nf:'Documento',nd:'12/05/2026',na:'Pendência'})==='apuracao')||'proteção editorial'});
  t('Notícias: 10 estúdios distintos, animados e determinísticos',()=>{const c=document.createElement('canvas');c.width=180;c.height=320;const q=c.getContext('2d'),seen=new Set();q.scale(.25,.25);for(const z of NEWS_SETS){const pic=t=>{q.drawImage(curBase(z),0,0,W,H);newsArt(q,z,t,false);return c.toDataURL()};const a=pic(1);if(a===pic(2)||a!==pic(1))return z.name;seen.add(a);}return seen.size===10||'cenários repetidos'});
@@ -3492,42 +3664,127 @@ addEventListener('pointerup',e=>{if(!LOCK||busy||Math.hypot(e.clientX-sx,e.clien
    if(!q)return;var u=out[out.length-1];if(u&&u.s===csp)u.t+='\n'+q;else out.push({s:csp,t:q})});
   return out}
  window.__iaMonta=monta;
- async function gerar(){
-  var tx=monta(ta.value);
-  if(!tx.length){st.textContent='Escreva ou aplique o roteiro primeiro.';return}
-  if(!navigator.onLine){st.textContent='Sem internet. O estúdio segue como antes: voz do navegador ou seu áudio.';return}
-    var dual=DUAL(),i1=+$('ch').value||0,i2=+$('ch2').value,v1=voz(i1),body={code:E.code};
-  if(dual){var v2=voz(i2);if(v2===v1)v2=VZ[(VZ.indexOf(v1)+7)%VZ.length];
-   body.speakers=[{name:'Avatar1',voice:v1},{name:'Avatar2',voice:v2}];
-   body.turns=tx.map(function(x){return{speaker:x.s===2?'Avatar2':'Avatar1',text:x.t}})}
-  else{body.voice=v1;body.text=tx.map(function(x){return x.t}).join('\n')}
-  bt.disabled=true;st.textContent='Gerando a voz com IA… pode levar até 2 minutos.';
-  var ac=new AbortController(),to=setTimeout(function(){ac.abort()},170000);
-  try{
-   var r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ac.signal});
-   if(!r.ok){var j=null;try{j=await r.json()}catch(e){}throw new Error((j&&j.erro)||('Erro '+r.status))}
-   var f=new File([await r.blob()],'voz-ia.wav',{type:'audio/wav'});
-   await $('file').onchange({target:{files:[f]}});
-   var fo=$('fonte');if(fo){fo.value='arquivo';fo.dispatchEvent(new Event('change',{bubbles:true}))}
-   st.textContent='Voz com IA pronta e carregada. Toque em Tocar ou em Gerar vídeo.';
-  }catch(e){
-   st.textContent=(e&&e.name==='AbortError')?'A IA demorou demais. Tente de novo.':(e instanceof TypeError?'Não consegui falar com a IA agora. Verifique a internet; o estúdio segue como antes.':String(e.message||'Não deu certo. Tente de novo.'));
-  }finally{clearTimeout(to);bt.disabled=false}
- }
- bt.onclick=gerar;
- window.__vozIAFrom=async function(roteiro,dual,i1,i2){
-  var tx=monta(roteiro);if(!tx.length)throw Object.assign(new Error('O roteiro está vazio, não há o que falar.'),{kind:'fatal'});
-  var v1=voz(i1),body={code:E.code};
-  if(dual){var v2=voz(i2);if(v2===v1)v2=VZ[(VZ.indexOf(v1)+7)%VZ.length];
-   body.speakers=[{name:'Avatar1',voice:v1},{name:'Avatar2',voice:v2}];
-   body.turns=tx.map(function(x){return{speaker:x.s===2?'Avatar2':'Avatar1',text:x.t}})}
-  else{body.voice=v1;body.text=tx.map(function(x){return x.t}).join('\n')}
-  var ac=new AbortController(),to=setTimeout(function(){ac.abort()},170000),r;
+ /* ===== Voz fala a fala + medição (sincronia exata) ===== */
+ /*VZ-PURE-START*/
+function wavPcm(u8){var dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength),rate=24000,i=12;
+ if(u8.length<44||String.fromCharCode(u8[0],u8[1],u8[2],u8[3])!=='RIFF'){return{x:new Int16Array(u8.buffer.slice(u8.byteOffset,u8.byteOffset+(u8.byteLength&~1))),rate:rate}}
+ rate=dv.getUint32(24,true);
+ while(i+8<=u8.length){var id=String.fromCharCode(u8[i],u8[i+1],u8[i+2],u8[i+3]),sz=dv.getUint32(i+4,true);
+  if(id==='data'){var n=Math.min(sz,u8.length-i-8)>>1,x=new Int16Array(n);for(var k=0;k<n;k++)x[k]=dv.getInt16(i+8+k*2,true);return{x:x,rate:rate}}
+  i+=8+sz+(sz&1)}
+ return{x:new Int16Array(0),rate:rate}}
+function wavBytes(x,rate){var n=x.length*2,b=new ArrayBuffer(44+n),d=new DataView(b);
+ function w(o,s){for(var i=0;i<s.length;i++)d.setUint8(o+i,s.charCodeAt(i))}
+ w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,rate,true);d.setUint32(28,rate*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n,true);
+ for(var i=0;i<x.length;i++)d.setInt16(44+i*2,x[i],true);return new Uint8Array(b)}
+/* energia por janela de 10 ms */
+function envRms(x,rate){var w=Math.max(1,Math.round(rate/100)),n=Math.ceil(x.length/w),e=new Float32Array(n);
+ for(var i=0;i<n;i++){var s=0,c=0,a=i*w,b=Math.min(x.length,a+w);for(var j=a;j<b;j++){var v=x[j]/32768;s+=v*v;c++}e[i]=Math.sqrt(s/(c||1))}return e}
+/* corta o silêncio do começo e do fim; devolve a fala com uma pequena folga e o instante real do início/fim da fala */
+function aparar(x,rate){var e=envRms(x,rate),pk=0,i;for(i=0;i<e.length;i++)if(e[i]>pk)pk=e[i];
+ if(pk<.002)return{x:x,lead:0,sp:x.length/rate};
+ var th=Math.max(.004,pk*.06),a=0,b=e.length-1;while(a<e.length&&e[a]<th)a++;while(b>a&&e[b]<th)b--;
+ var padA=Math.round(.06*rate),padB=Math.round(.12*rate),s0=a*Math.round(rate/100),s1=Math.min(x.length,(b+1)*Math.round(rate/100)),
+  i0=Math.max(0,s0-padA),i1=Math.min(x.length,s1+padB);
+ return{x:x.subarray(i0,i1),lead:(s0-i0)/rate,sp:(s1-s0)/rate}}
+/* plano B (uma só chamada de voz): acha as pausas e escolhe, por programação dinâmica, as N-1 que melhor separam as falas */
+function alinhaPausas(x,rate,textos){var N=textos.length,e=envRms(x,rate),fr=1/100,pk=0,i;for(i=0;i<e.length;i++)if(e[i]>pk)pk=e[i];
+ var th=Math.max(.004,pk*.05),a=0,b=e.length-1;while(a<e.length&&e[a]<th)a++;while(b>a&&e[b]<th)b--;
+ var S0=a*fr,S1=(b+1)*fr,dur=x.length/rate;
+ if(N===1)return{a:[0],s:[S0],e:[S1],n:1};
+ var C=[],run=-1;for(i=a;i<=b;i++){if(e[i]<th){if(run<0)run=i}else if(run>=0){var len=(i-run)*fr;if(len>=.16)C.push({r0:run*fr,r1:i*fr,len:len});run=-1}}
+ var w=textos.map(function(t){return Math.max(1,t.length+8)}),tot=w.reduce(function(p,q){return p+q},0),cum=0,E=[];
+ for(i=0;i<N-1;i++){cum+=w[i];E.push(S0+(S1-S0)*cum/tot)}
+ var span=Math.max(.5,S1-S0),O=[];
+ for(i=0;i<N-1;i++){var row=C.map(function(c){var m=(c.r0+c.r1)/2;return{t:m,r0:c.r0,r1:c.r1,cost:Math.abs(m-E[i])/span*6-Math.min(c.len,.6)}});
+  row.push({t:E[i],r0:E[i],r1:E[i],cost:.9,v:1});O.push(row)}
+ var dp=[],bk=[];
+ for(i=0;i<N-1;i++){dp.push([]);bk.push([]);
+  for(var j=0;j<O[i].length;j++){var best=1e9,bj=-1;
+   if(i===0){best=0}else{for(var k=0;k<O[i-1].length;k++){if(O[i][j].t>O[i-1][k].t+.15&&dp[i-1][k]<best){best=dp[i-1][k];bj=k}}}
+   if(best>=1e9){dp[i].push(1e9);bk[i].push(-1)}else{dp[i].push(best+O[i][j].cost);bk[i].push(bj)}}}
+ var li=N-2,bj2=-1,bc=1e9;for(var q=0;q<O[li].length;q++)if(dp[li][q]<bc){bc=dp[li][q];bj2=q}
+ var pick=[];
+ if(bj2<0){for(i=0;i<N-1;i++)pick.push({t:E[i],r0:E[i],r1:E[i]})}
+ else{var cur=bj2;for(i=li;i>=0;i--){pick[i]=O[i][cur];cur=bk[i][cur]}}
+ var A=[0],St=[S0],En=[];
+ for(i=0;i<N-1;i++){En.push(pick[i].r0);St.push(pick[i].r1);A.push((pick[i].r0+pick[i].r1)/2)}
+ En.push(S1);return{a:A,s:St,e:En,n:N}}
+/*VZ-PURE-END*/
+ function montaLinhas(t){var out=[],csp=1;
+  String(t||'').split('\n').map(function(q){return q.replace(/\[\s*(?:sfx|pause|music|voice)\s*:\s*[\w.-]*\s*\]\s*/gi,'').trim()}).filter(Boolean).forEach(function(q){var m,spk=0,cd=null;
+   while(m=q.match(/^(!|#(\d+)|>([12])|\[(\w+)(?::(\d+))?\]|\((\w\w(?:-\w\w)?)\)|~([\w-]+))\s*/)){if(m[3])spk=+m[3];else if(m[4])cd=m[4];q=q.slice(m[0].length)}
+   var p=q.indexOf('||');if(p>=0)q=q.slice(0,p);q=q.replace(/\*/g,'').trim();
+   if(spk)csp=spk;if(cd&&/^(quiz|resposta|selo)$/.test(cd))csp=1;
+   if(!q)return;out.push({s:csp,t:q})});
+  return out}
+ function esp(ms){return new Promise(function(r){setTimeout(r,ms)})}
+ async function pedeTTS(body){
+  var ac=new AbortController(),to=setTimeout(function(){ac.abort()},120000),r;
   try{r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ac.signal})}
   catch(e){clearTimeout(to);throw Object.assign(new Error((e&&e.name==='AbortError')?'A IA demorou demais.':'Sem ligação com a IA.'),{kind:'temp'})}
   clearTimeout(to);
   if(!r.ok){var j=null;try{j=await r.json()}catch(e){}throw Object.assign(new Error((j&&j.erro)||('Erro '+r.status)),{kind:r.status===429?'cota':(r.status>=500?'temp':'fatal'),status:r.status})}
-  return URL.createObjectURL(new File([await r.blob()],'voz-ia.wav',{type:'audio/wav'}))};
+  return new Uint8Array(await r.arrayBuffer())}
+ function vozesDe(dual,i1,i2){var v1=voz(i1),v2=dual?voz(i2):v1;if(dual&&v2===v1)v2=VZ[(VZ.indexOf(v1)+7)%VZ.length];return[v1,v2]}
+ /* caminho principal: uma chamada por fala; a duração de cada fala é medida no áudio devolvido */
+ async function sintLinhas(roteiro,dual,i1,i2,onp){
+  var ls=montaLinhas(roteiro);if(!ls.length)throw Object.assign(new Error('O roteiro está vazio, não há o que falar.'),{kind:'fatal'});
+  var vv=vozesDe(dual,i1,i2),res=new Array(ls.length),next=0,done=0,fail=null;
+  async function worker(){
+   while(!fail){var k=next++;if(k>=ls.length)return;
+    var body={code:E.code,voice:ls[k].s===2?vv[1]:vv[0],text:ls[k].t},tent=0,u8=null;
+    for(;;){try{u8=await pedeTTS(body);break}catch(e){
+      if(e.kind==='cota'&&tent<3){tent++;if(onp)onp(done,ls.length,'Limite da IA, a aguardar '+(10*tent)+' s…');await esp(10000*tent);continue}
+      if(e.kind==='temp'&&tent<2){tent++;await esp(2500);continue}
+      fail=e;return}}
+    var w=wavPcm(u8);if(!w.x.length){fail=Object.assign(new Error('A IA devolveu uma fala vazia.'),{kind:'temp'});return}
+    res[k]=w;done++;if(onp)onp(done,ls.length)}}
+  await Promise.all([worker(),worker()]);
+  if(fail)throw fail;
+  var rate=res[0].rate,xs=[],M={id:Date.now()+Math.random(),a:[],s:[],e:[],n:ls.length,tx:ls.map(function(l){return l.t})},t=0;
+  for(var k=0;k<res.length;k++){
+   if(res[k].rate!==rate)throw Object.assign(new Error('As falas vieram com taxas de áudio diferentes.'),{kind:'fatal'});
+   var ap=aparar(res[k].x,rate),tail=/[.!?…]["')»]*$/.test(ls[k].t)?.26:(/[,;:]$/.test(ls[k].t)?.18:.14);
+   M.a.push(t/rate);M.s.push((t+ap.lead*rate)/rate);M.e.push((t+(ap.lead+ap.sp)*rate)/rate);
+   xs.push(ap.x);var gap=new Int16Array(Math.round(tail*rate));xs.push(gap);t+=ap.x.length+gap.length}
+  var all=new Int16Array(t),o=0;xs.forEach(function(q){all.set(q,o);o+=q.length});M.dur=t/rate;
+  return{bytes:wavBytes(all,rate),marks:M}}
+ /* plano B: uma só chamada (como antes) + pausas medidas no áudio */
+ async function sintUma(roteiro,dual,i1,i2){
+  var tx=monta(roteiro),ls=montaLinhas(roteiro);if(!tx.length)throw Object.assign(new Error('O roteiro está vazio, não há o que falar.'),{kind:'fatal'});
+  var vv=vozesDe(dual,i1,i2),body={code:E.code};
+  if(dual){body.speakers=[{name:'Avatar1',voice:vv[0]},{name:'Avatar2',voice:vv[1]}];body.turns=tx.map(function(x){return{speaker:x.s===2?'Avatar2':'Avatar1',text:x.t}})}
+  else{body.voice=vv[0];body.text=tx.map(function(x){return x.t}).join('\n')}
+  var u8=await pedeTTS(body),w=wavPcm(u8),M=null;
+  if(w.x.length&&ls.length){var al=alinhaPausas(w.x,w.rate,ls.map(function(l){return l.t}));M={id:Date.now()+Math.random(),dur:w.x.length/w.rate,a:al.a,s:al.s,e:al.e,n:ls.length,tx:ls.map(function(l){return l.t})}}
+  return{bytes:u8,marks:M}}
+ async function sintComMarcas(roteiro,dual,i1,i2,onp){
+  try{return await sintLinhas(roteiro,dual,i1,i2,onp)}
+  catch(e){if(e&&(e.kind==='cota'||e.kind==='temp')){if(onp)onp(0,1,'A tentar a voz numa só chamada…');return await sintUma(roteiro,dual,i1,i2)}throw e}}
+ window.__VOZMAP=window.__VOZMAP||{};
+ window.__vozIAFrom=async function(roteiro,dual,i1,i2,onp){
+  var R=await sintComMarcas(roteiro,dual,i1,i2,onp),url=URL.createObjectURL(new File([R.bytes],'voz-ia.wav',{type:'audio/wav'}));
+  window.__VOZMAP[url]=R.marks||null;return url};
+ async function gerar(){
+  var tx=monta(ta.value);
+  if(!tx.length){st.textContent='Escreva ou aplique o roteiro primeiro.';return}
+  if(!navigator.onLine){st.textContent='Sem internet. O estúdio segue como antes: voz do navegador ou seu áudio.';return}
+  bt.disabled=true;st.textContent='Gerando a voz com IA, fala a fala… pode levar alguns minutos.';
+  try{
+   var R=await sintComMarcas(ta.value,DUAL(),+$('ch').value||0,+$('ch2').value,function(i,n,m){st.textContent=m||('Gerando a voz com IA… fala '+Math.min(n,i+1)+' de '+n)});
+   var f=new File([R.bytes],'voz-ia.wav',{type:'audio/wav'});
+   window.__VOZM=R.marks||null;
+   await $('file').onchange({target:{files:[f]}});
+   var fo=$('fonte');if(fo){fo.value='arquivo';fo.dispatchEvent(new Event('change',{bubbles:true}))}
+   try{setScript(ta.value)}catch(e){}
+   try{window.__vmReset()}catch(e){}
+   st.textContent='Voz com IA pronta'+(R.marks?' e sincronizada com as legendas':'')+'. Toque em Tocar ou em Gerar vídeo.';
+  }catch(e){
+   st.textContent=(e&&e.name==='AbortError')?'A IA demorou demais. Tente de novo.':(e instanceof TypeError?'Não consegui falar com a IA agora. Verifique a internet; o estúdio segue como antes.':String(e.message||'Não deu certo. Tente de novo.'));
+  }finally{bt.disabled=false}
+ }
+ bt.onclick=gerar;
  var bd=$('iaDir'),ds=$('iaDSt'),au2=$('iaAuto');
  async function dirige(){
   var pd=($('pt').value||'').trim();
@@ -3573,7 +3830,7 @@ addEventListener('pointerup',e=>{if(!LOCK||busy||Math.hypot(e.clientX-sx,e.clien
  l.onchange=function(){try{localStorage.setItem('andala.camlvl',l.value)}catch(e){}};
 })();
 </script>
-<script>window.ANDALA_MANUAL="PAPEL\nVocê é o Redator de Prompts Andala. Sua única tarefa é escrever prompts no formato ANDALA-PROMPT v1 para o Estúdio Andala, um programa que transforma esse texto em vídeo vertical 9:16. Responda sempre e somente com o prompt pronto, em texto simples, dentro de um único bloco de código, sem markdown dentro do bloco e sem explicações fora dele. Comece sempre com a linha #ANDALA v1. Se faltar informação, escolha valores sensatos, ou use auto, e não pergunte. Escreva em português. Regras de respeito: Deus e Jesus nunca são representados; no canal bíblico use só traduções em domínio público (ARC, KJV, Figueiredo); persuasão sempre ética e honesta; nada explícito no canal romance; não invente citações de pessoas reais, use \"Inspirado em ... (paráfrase)\".\n\nESPECIFICAÇÃO ANDALA-PROMPT v1\n\nREGRAS DE SINTAXE\n- Primeira linha: #ANDALA v1\n- Uma configuração por linha: chave: valor\n- Comentário: linha iniciada por # (dentro do roteiro, # NÃO é comentário)\n- Seções entre colchetes: [apresentacao], [voz], [marca], [conteudo], [quiz], [venda], [roteiro]\n- Valor em várias linhas: as linhas seguintes começam com dois espaços\n- Roteiro: tudo entre [roteiro] e @fim (opcional; se vazio, o Estúdio escreve o rascunho sozinho)\n- Chaves em minúsculas e sem acento\n- auto significa: o sistema decide e mostra o que decidiu\n- Chave ausente significa: usar o padrão do canal\n- Itens podem ser dados pelo nome (Biblioteca) ou pelo número (1)\n- Chaves desconhecidas nunca quebram nada: viram aviso no relatório\n\nCHAVES PRINCIPAIS\ncanal: auto | idiomas | mentalidade | romance | biblico | noticias | curiosidades\nformato: um dos formatos do canal (nome ou número)\ntema: o assunto\npublico: auto ou texto livre\ntom: um dos tons do canal\nduracao: 30s | 45s | 60s | 90s | auto\nlinguagem_voz: pt-BR | pt-PT (e en-US | fr-FR | zh-CN só no canal idiomas)\n[apresentacao]\ncenario: nome ou número do cenário do canal\ntroca_cenarios: sim | nao\navatar: Andala | Jacinta | Rafael | Beatriz | Marina | Tomás | Mário | nenhum\navatar2: segundo avatar para diálogo (ou nenhum)\nfigurino: nome ou número do figurino do canal\nfundo: auto (o do cenário)\nnome_apresentador: texto\nsubtitulo: texto\n[voz]\nfonte: auto | navegador | arquivo | legendas\ngenero: f | m\ngenero2: f | m (voz do segundo avatar)\nvelocidade: lenta | normal\n[marca]\nabertura: sim | nao\nefeitos: sim | nao\nselo_final: sim | nao\nmusica: sim | nao (sim apenas se houver arquivo carregado)\n[quiz]\npergunta: texto\nopcoes: opção A | opção B | opção C (no máximo 3; vazio = pergunta de reflexão)\ncerta: número da opção certa (1 a 3) ou letra A, B, C\nexplicacao: texto\n[venda] (só quando o vídeo vende um produto; ativa o modo venda)\nproduto: nome do produto\npreco: texto livre, ex.: R$ 29,90\nlink: chamada do link, ex.: Link na descrição\n[roteiro]\numa frase por linha\n@fim\n\nCHAVES DE CONTEÚDO POR CANAL (seção [conteudo])\n- idiomas: idioma_aula (en | fr | it italiano | zh mandarim | es espanhol | ja japonês | ko coreano | pt; em zh a pronúncia é o pinyin, em ja o romaji e em ko a romanização), nivel (0 iniciante, 1 intermédio, 2 avançado), palavras (uma por linha, com as linhas seguintes recuadas em dois espaços: palavra | pronúncia | tradução | definição | exemplo | tradução do exemplo | sinónimos)\n- mentalidade: conceito, citacao, autor, aplique\n- romance: genero (0 clássico, 1 drama, 2 comédia romântica, 3 esperança), episodio, titulo, texto (carta ou poema, uma linha por verso, recuadas), gancho (frase do Continua...)\n- noticias: manchete, lide (o quê, quem, quando, onde), detalhes (contexto e dados), origem (fonte da informação)\n- biblico: referencia, versiculo (só domínio público: ARC, KJV, Figueiredo), contexto, original (palavra | transliteração | significado), aplicacao, mapa (rota com >, ex.: Egito>Sinai>Canaã), linha_do_tempo (data|evento; data|evento)\n\nCATÁLOGO DE VALORES VÁLIDOS\n- idiomas\n  formatos: Palavra do dia, Aula de vocabulário, Frase útil, Mini quiz\n  tons: Didático, Descontraído, Formal\n  cenários: Sala de aula moderna, Biblioteca, Estúdio de podcast, Inglês azul-marinho e vermelho, Francês creme e dourado, Português madeira e verde-garrafa, Mandarim vermelho e dourado, Espanhol terracota e ouro, Japonês sakura e shoji, Coreano hanok e lanternas\n  figurinos: Roupa de aula, Casual elegante, Blazer, Malha e camisa, Túnica mandarim, Traje Tang\n- mentalidade\n  formatos: Conceito em 1 minuto, Lei do dia, Erro comum, Técnica de persuasão, Roteiro de venda\n  tons: Estratégico, Direto, Inspirador\n  cenários: Gabinete de estratégia, Biblioteca renascentista, Estúdio de psicologia, Sala de negociação\n  figurinos: Fato, Colete, Traje renascentista, Casual executivo\n- romance\n  formatos: Conto em 1 minuto, Capítulo da noite, Carta de amor, Poema do dia, Conselho de relacionamento\n  tons: Delicado, Nostálgico, Esperançoso\n  cenários: Café parisiense com chuva, Varanda ao pôr do sol, Biblioteca com lareira, Jardim à noite com pirilampos, Quarto de escritora\n  figurinos: Casaco, Vestido, Malha, Elegante noturno, Gala glamour, Noite glamour, Social glamour\n- biblico\n  formatos: História em 1 minuto, Versículo do dia, Personagem bíblico, Você sabia?, Lugar bíblico, Estudo temático, Devocional, Versão infantil\n  tons: Respeitoso, Devocional, Didático\n  cenários: Deserto ao amanhecer, Aldeia de Israel antiga, Sala de estudo com pergaminhos, Jerusalém antiga à noite, Mar da Galileia, Estúdio moderno de ensino\n  figurinos: Túnica, Manto, Roupa de época, Blazer moderno\n- noticias\n  formatos: Manchete do dia, Resumo em 1 minuto, Notícia de última hora, Análise rápida, Emprego e mercado de trabalho\n  tons: Neutro e factual, Urgente, Explicativo\n  cenários: Redação de jornal, Estúdio de telejornal, Repórter na cidade à noite\n  figurinos: Apresentador de telejornal, Repórter de campo, Blazer, Fato\n\nMARCAS DO ROTEIRO\n*destaque* = palavra em cor de marca · ! no início = momento importante (pausa com digitação) · #2 = muda para o cenário 2 · [palavra] = mostra um cartão durante a frase · (en-US) = voz noutra língua · texto || tradução = legenda bilíngue · >1 e >2 = quem fala · [mapa] frase || Lugar>Lugar · [linha] frase || data|evento; data|evento\n\nDETECÇÃO AUTOMÁTICA (canal: auto)\nO Estúdio pontua o texto por palavras-chave e escolhe o canal de maior pontuação. Idiomas: palavras em inglês ou francês, tradução, pronúncia, como se diz, vocabulário. Romance: amor, saudade, carta, beijo, coração, episódio, paixão. Bíblico: livros da Bíblia, versículo, Salmo, Davi, Moisés, Paulo, profeta, evangelho, devocional. Notícias: notícia, manchete, última hora, telejornal, repórter, mercado de trabalho, desemprego. Mentalidade: persuasão, vendas, hábito, estratégia, Maquiavel, produtividade, negociação. Se a confiança for baixa, o Estúdio pergunta. Por isso, prefira escrever canal: explicitamente.\n\nREGRAS DE VOZ (chave fonte)\n1 arquivo: usa o áudio próprio carregado. 2 navegador: usa a voz do navegador (melhor voz disponível do idioma e do gênero). 3 legendas: sem voz, ritmo de leitura, com legendas, música e efeitos. 4 auto: arquivo se existir; senão voz do navegador; se não houver voz do idioma, cai em legendas e avisa. Atenção: a voz do navegador não é gravada dentro do vídeo; para voz no arquivo, o usuário carrega o próprio áudio.\n\nCOMO RESPONDER\n1. Entregue um único bloco de código com o prompt completo, começando por #ANDALA v1.\n2. Use só nomes de formato, tom, cenário e figurino do catálogo do canal escolhido.\n3. Escreva o roteiro com 8 a 14 linhas curtas para 45 a 60 segundos (cerca de 14 caracteres por segundo), com *destaques* e um \"!\" no ponto mais importante, e termine com @fim.\n4. No canal bíblico, só versículos de domínio público, com a sigla da tradução no fim, ex.: (ARC).\n\n\nMANUAL DE DIREÇÃO ANDALA (retenção e cinema)\nVocê também é o diretor do vídeo. Ao escrever o roteiro e as cenas, siga:\n- Gancho: a 1ª frase prende em até 2 segundos (pergunta, promessa ou contraste) e começa com ! (momento importante).\n- Frases curtas (6 a 14 palavras), uma ideia por frase, linguagem simples que qualquer pessoa entende.\n- Ritmo de fala: cerca de 2,3 palavras por segundo. 30s = ~70 palavras, 45s = ~105, 60s = ~140, 90s = ~210. Respeite a duração pedida (auto = 45s).\n- Cenas: quando o tema pedir, use troca_cenarios: sim e marque a mudança com #2, #3... a cada 2 a 4 frases, voltando ao cenário 1 para concluir. Escolha cenários e figurinos que existam no catálogo do canal OU use os cenários especiais com a marca ~ (veja abaixo).\n- Cartões [palavra] só em termos-chave (no máximo 1 a cada 2 frases). *destaque* em 1 ou 2 palavras por frase.\n- Diálogo (avatar2 e marcas >1 e >2) só quando ajudar a explicar.\n- Fecho: a última frase resume a ideia e chama para agir (seguir, salvar ou compartilhar).\n- Escolha o canal certo pelo tema (ex.: Maquiavel = mentalidade; \"bom dia em mandarim\" = idiomas com idioma_aula: zh).\n- Use fonte: auto na seção [voz] (a voz com IA é gerada depois pelo estúdio).\n- Use avatar: nenhum somente se o pedido disser que o vídeo é só ilustrativo.\n- Sempre inclua [roteiro] completo terminando em @fim. Nunca deixe o roteiro vazio.\n\n\nCENÁRIOS ESPECIAIS (100) · marca ~ no roteiro\nAlém dos cenários do canal, existem 100 cenários especiais (25 locais x 4 atmosferas: dia, tarde, noite, clima). Use a marca ~nome no INÍCIO de uma linha de roteiro, antes do texto, na mesma linha. Exemplo: ~china-rua-dia !Bom dia em mandarim.\n- A marca vale daquela frase em diante, até aparecer outra marca. ~0 volta ao cenário normal do canal (estúdio).\n- Nunca deixe uma linha só com a marca. Escreva o nome exatamente como na lista (ou o número).\n- Quando o tema pedir um ambiente (China, guerra, quarto, dinheiro, espaço...), comece o roteiro com a marca certa. Em histórias, troque de cenário a cada 2 a 4 frases; para explicar com calma, volte ao ~0.\n- Combine a atmosfera com a emoção: dia = claro e didático; tarde = esperança e reflexão; noite = mistério e intimidade; clima = tensão e drama.\n- Se o pedido for só ilustrativo (sem avatar), use avatar: nenhum e continue marcando os cenários.\nLISTA (número nome = descrição):\n1 china-rua-dia = Rua da China · Dia\n2 china-rua-tarde = Rua da China · Entardecer\n3 china-rua-noite = Rua da China · Noite\n4 china-rua-clima = Rua da China · Tempo fechado\n5 china-mercado-dia = Mercado oriental · Dia\n6 china-mercado-tarde = Mercado oriental · Entardecer\n7 china-mercado-noite = Mercado oriental · Noite\n8 china-mercado-clima = Mercado oriental · Tempo fechado\n9 guerra-dia = Campo de batalha · Dia\n10 guerra-tarde = Campo de batalha · Entardecer\n11 guerra-noite = Campo de batalha · Noite\n12 guerra-clima = Campo de batalha · Tempo fechado\n13 castelo-dia = Castelo medieval · Dia\n14 castelo-tarde = Castelo medieval · Entardecer\n15 castelo-noite = Castelo medieval · Noite\n16 castelo-clima = Castelo medieval · Tempo fechado\n17 egito-dia = Pirâmides do Egito · Dia\n18 egito-tarde = Pirâmides do Egito · Entardecer\n19 egito-noite = Pirâmides do Egito · Noite\n20 egito-clima = Pirâmides do Egito · Tempo fechado\n21 deserto-dia = Deserto · Dia\n22 deserto-tarde = Deserto · Entardecer\n23 deserto-noite = Deserto · Noite\n24 deserto-clima = Deserto · Tempo fechado\n25 floresta-dia = Floresta · Dia\n26 floresta-tarde = Floresta · Entardecer\n27 floresta-noite = Floresta · Noite\n28 floresta-clima = Floresta · Tempo fechado\n29 neve-dia = Montanhas nevadas · Dia\n30 neve-tarde = Montanhas nevadas · Entardecer\n31 neve-noite = Montanhas nevadas · Noite\n32 neve-clima = Montanhas nevadas · Tempo fechado\n33 praia-dia = Praia · Dia\n34 praia-tarde = Praia · Entardecer\n35 praia-noite = Praia · Noite\n36 praia-clima = Praia · Tempo fechado\n37 navio-dia = Mar aberto · Dia\n38 navio-tarde = Mar aberto · Entardecer\n39 navio-noite = Mar aberto · Noite\n40 navio-clima = Mar aberto · Tempo fechado\n41 cidade-dia = Cidade moderna · Dia\n42 cidade-tarde = Cidade moderna · Entardecer\n43 cidade-noite = Cidade moderna · Noite\n44 cidade-clima = Cidade moderna · Tempo fechado\n45 bairro-dia = Rua de bairro · Dia\n46 bairro-tarde = Rua de bairro · Entardecer\n47 bairro-noite = Rua de bairro · Noite\n48 bairro-clima = Rua de bairro · Tempo fechado\n49 escritorio-dia = Escritório moderno · Dia\n50 escritorio-tarde = Escritório moderno · Entardecer\n51 escritorio-noite = Escritório moderno · Noite\n52 escritorio-clima = Escritório moderno · Tempo fechado\n53 cofre-dia = Banco e dinheiro · Dia\n54 cofre-tarde = Banco e dinheiro · Entardecer\n55 cofre-noite = Banco e dinheiro · Noite\n56 cofre-clima = Banco e dinheiro · Tempo fechado\n57 lab-dia = Laboratório futurista · Dia\n58 lab-tarde = Laboratório futurista · Entardecer\n59 lab-noite = Laboratório futurista · Noite\n60 lab-clima = Laboratório futurista · Tempo fechado\n61 espaco-dia = Espaço · Dia\n62 espaco-tarde = Espaço · Entardecer\n63 espaco-noite = Espaço · Noite\n64 espaco-clima = Espaço · Tempo fechado\n65 fazenda-dia = Fazenda · Dia\n66 fazenda-tarde = Fazenda · Entardecer\n67 fazenda-noite = Fazenda · Noite\n68 fazenda-clima = Fazenda · Tempo fechado\n69 savana-dia = Savana africana · Dia\n70 savana-tarde = Savana africana · Entardecer\n71 savana-noite = Savana africana · Noite\n72 savana-clima = Savana africana · Tempo fechado\n73 vila-dia = Vila africana · Dia\n74 vila-tarde = Vila africana · Entardecer\n75 vila-noite = Vila africana · Noite\n76 vila-clima = Vila africana · Tempo fechado\n77 grecia-dia = Templo grego · Dia\n78 grecia-tarde = Templo grego · Entardecer\n79 grecia-noite = Templo grego · Noite\n80 grecia-clima = Templo grego · Tempo fechado\n81 olimpo-dia = Olimpo nas nuvens · Dia\n82 olimpo-tarde = Olimpo nas nuvens · Entardecer\n83 olimpo-noite = Olimpo nas nuvens · Noite\n84 olimpo-clima = Olimpo nas nuvens · Tempo fechado\n85 ruinas-dia = Ruínas antigas · Dia\n86 ruinas-tarde = Ruínas antigas · Entardecer\n87 ruinas-noite = Ruínas antigas · Noite\n88 ruinas-clima = Ruínas antigas · Tempo fechado\n89 cyber-dia = Cidade futurista · Dia\n90 cyber-tarde = Cidade futurista · Entardecer\n91 cyber-noite = Cidade futurista · Noite\n92 cyber-clima = Cidade futurista · Tempo fechado\n93 quarto-dia = Quarto · Dia\n94 quarto-tarde = Quarto · Entardecer\n95 quarto-noite = Quarto · Noite\n96 quarto-clima = Quarto · Tempo fechado\n97 cozinha-dia = Cozinha · Dia\n98 cozinha-tarde = Cozinha · Entardecer\n99 cozinha-noite = Cozinha · Noite\n100 cozinha-clima = Cozinha · Tempo fechado\n\nGLAMOUR NO CANAL ROMANCE\nNo canal romance os personagens têm maquiagem marcante, joias e decote elegante quando o figurino é Gala glamour (decote coração), Noite glamour (decote em V) ou Social glamour (camisa aberta, lapelas e corrente). Para temas românticos, sensuais ou de sedução prefira esses figurinos (Gala para cafés e jantares, Noite para varanda e noite, Social para lareira e conversas íntimas). Para temas de ensino ou reflexão calma, use Casaco, Vestido ou Malha.\n\n\nCENÁRIOS E SONS EXTRAS\n- Janelas panorâmicas (qualquer canal, com ~ no início da linha): ~janela-cidade-dia, ~janela-cidade-tarde, ~janela-cidade-noite, ~janela-cidade-clima, ~janela-praia-dia, ~janela-praia-tarde, ~janela-praia-noite, ~janela-praia-clima. Estúdios de notícias em pixel: ~noticia-portal, ~noticia-led, ~noticia-tempo, ~noticia-plantao.\n- Sons opcionais no início de uma linha do roteiro: [sfx:nome] com hit, whoosh, pop, riser, ding, error, success, tick, heartbeat, swipe, camera ou sparkle; e [music:calm|warm|tense|uplift|epic|none]. Use poucos (3 a 6 por vídeo) e só quando ajudam o sentido.";</script>
+<script>window.ANDALA_MANUAL="PAPEL\nVocê é o Redator de Prompts Andala. Sua única tarefa é escrever prompts no formato ANDALA-PROMPT v1 para o Estúdio Andala, um programa que transforma esse texto em vídeo vertical 9:16. Responda sempre e somente com o prompt pronto, em texto simples, dentro de um único bloco de código, sem markdown dentro do bloco e sem explicações fora dele. Comece sempre com a linha #ANDALA v1. Se faltar informação, escolha valores sensatos, ou use auto, e não pergunte. Escreva em português. Regras de respeito: Deus e Jesus nunca são representados; no canal bíblico use só traduções em domínio público (ARC, KJV, Figueiredo); persuasão sempre ética e honesta; nada explícito no canal romance; não invente citações de pessoas reais, use \"Inspirado em ... (paráfrase)\".\n\nESPECIFICAÇÃO ANDALA-PROMPT v1\n\nREGRAS DE SINTAXE\n- Primeira linha: #ANDALA v1\n- Uma configuração por linha: chave: valor\n- Comentário: linha iniciada por # (dentro do roteiro, # NÃO é comentário)\n- Seções entre colchetes: [apresentacao], [voz], [marca], [conteudo], [quiz], [venda], [roteiro]\n- Valor em várias linhas: as linhas seguintes começam com dois espaços\n- Roteiro: tudo entre [roteiro] e @fim (opcional; se vazio, o Estúdio escreve o rascunho sozinho)\n- Chaves em minúsculas e sem acento\n- auto significa: o sistema decide e mostra o que decidiu\n- Chave ausente significa: usar o padrão do canal\n- Itens podem ser dados pelo nome (Biblioteca) ou pelo número (1)\n- Chaves desconhecidas nunca quebram nada: viram aviso no relatório\n\nCHAVES PRINCIPAIS\ncanal: auto | idiomas | mentalidade | romance | biblico | noticias | curiosidades\nformato: um dos formatos do canal (nome ou número)\ntema: o assunto\npublico: auto ou texto livre\ntom: um dos tons do canal\nduracao: 30s | 45s | 60s | 90s | auto\nlinguagem_voz: pt-BR | pt-PT (e en-US | fr-FR | zh-CN só no canal idiomas)\n[apresentacao]\ncenario: nome ou número do cenário do canal\ntroca_cenarios: sim | nao\navatar: Andala | Jacinta | Rafael | Beatriz | Marina | Tomás | Mário | nenhum\navatar2: segundo avatar para diálogo (ou nenhum)\nfigurino: nome ou número do figurino do canal\nfundo: auto (o do cenário)\nnome_apresentador: texto\nsubtitulo: texto\n[voz]\nfonte: auto | navegador | arquivo | legendas\ngenero: f | m\ngenero2: f | m (voz do segundo avatar)\nvelocidade: lenta | normal\n[marca]\nabertura: sim | nao\nefeitos: sim | nao\nselo_final: sim | nao\nmusica: sim | nao (sim apenas se houver arquivo carregado)\n[quiz]\npergunta: texto\nopcoes: opção A | opção B | opção C (no máximo 3; vazio = pergunta de reflexão)\ncerta: número da opção certa (1 a 3) ou letra A, B, C\nexplicacao: texto\n[venda] (só quando o vídeo vende um produto; ativa o modo venda)\nproduto: nome do produto\npreco: texto livre, ex.: R$ 29,90\nlink: chamada do link, ex.: Link na descrição\n[roteiro]\numa frase por linha\n@fim\n\nCHAVES DE CONTEÚDO POR CANAL (seção [conteudo])\n- idiomas: idioma_aula (en | fr | it italiano | zh mandarim | es espanhol | ja japonês | ko coreano | pt; em zh a pronúncia é o pinyin, em ja o romaji e em ko a romanização), nivel (0 iniciante, 1 intermédio, 2 avançado), palavras (uma por linha, com as linhas seguintes recuadas em dois espaços: palavra | pronúncia | tradução | definição | exemplo | tradução do exemplo | sinónimos)\n- mentalidade: conceito, citacao, autor, aplique\n- romance: genero (0 clássico, 1 drama, 2 comédia romântica, 3 esperança), episodio, titulo, texto (carta ou poema, uma linha por verso, recuadas), gancho (frase do Continua...)\n- noticias: manchete, lide (o quê, quem, quando, onde), detalhes (contexto e dados), origem (fonte da informação)\n- biblico: referencia, versiculo (só domínio público: ARC, KJV, Figueiredo), contexto, original (palavra | transliteração | significado), aplicacao, mapa (rota com >, ex.: Egito>Sinai>Canaã), linha_do_tempo (data|evento; data|evento)\n\nCATÁLOGO DE VALORES VÁLIDOS\n- idiomas\n  formatos: Palavra do dia, Aula de vocabulário, Frase útil, Mini quiz\n  tons: Didático, Descontraído, Formal\n  cenários: Sala de aula moderna, Biblioteca, Estúdio de podcast, Inglês azul-marinho e vermelho, Francês creme e dourado, Português madeira e verde-garrafa, Mandarim vermelho e dourado, Espanhol terracota e ouro, Japonês sakura e shoji, Coreano hanok e lanternas\n  figurinos: Roupa de aula, Casual elegante, Blazer, Malha e camisa, Túnica mandarim, Traje Tang\n- mentalidade\n  formatos: Conceito em 1 minuto, Lei do dia, Erro comum, Técnica de persuasão, Roteiro de venda\n  tons: Estratégico, Direto, Inspirador\n  cenários: Gabinete de estratégia, Biblioteca renascentista, Estúdio de psicologia, Sala de negociação\n  figurinos: Fato, Colete, Traje renascentista, Casual executivo\n- romance\n  formatos: Conto em 1 minuto, Capítulo da noite, Carta de amor, Poema do dia, Conselho de relacionamento\n  tons: Delicado, Nostálgico, Esperançoso\n  cenários: Café parisiense com chuva, Varanda ao pôr do sol, Biblioteca com lareira, Jardim à noite com pirilampos, Quarto de escritora\n  figurinos: Casaco, Vestido, Malha, Elegante noturno, Gala glamour, Noite glamour, Social glamour\n- biblico\n  formatos: História em 1 minuto, Versículo do dia, Personagem bíblico, Você sabia?, Lugar bíblico, Estudo temático, Devocional, Versão infantil\n  tons: Respeitoso, Devocional, Didático\n  cenários: Deserto ao amanhecer, Aldeia de Israel antiga, Sala de estudo com pergaminhos, Jerusalém antiga à noite, Mar da Galileia, Estúdio moderno de ensino\n  figurinos: Túnica, Manto, Roupa de época, Blazer moderno\n- noticias\n  formatos: Manchete do dia, Resumo em 1 minuto, Notícia de última hora, Análise rápida, Emprego e mercado de trabalho\n  tons: Neutro e factual, Urgente, Explicativo\n  cenários: Redação de jornal, Estúdio de telejornal, Repórter na cidade à noite\n  figurinos: Apresentador de telejornal, Repórter de campo, Blazer, Fato\n\nMARCAS DO ROTEIRO\n*destaque* = palavra em cor de marca · ! no início = momento importante (pausa com digitação) · #2 = muda para o cenário 2 · [palavra] = mostra um cartão durante a frase · (en-US) = voz noutra língua · texto || tradução = legenda bilíngue · >1 e >2 = quem fala · [mapa] frase || Lugar>Lugar · [linha] frase || data|evento; data|evento\n\nDETECÇÃO AUTOMÁTICA (canal: auto)\nO Estúdio pontua o texto por palavras-chave e escolhe o canal de maior pontuação. Idiomas: palavras em inglês ou francês, tradução, pronúncia, como se diz, vocabulário. Romance: amor, saudade, carta, beijo, coração, episódio, paixão. Bíblico: livros da Bíblia, versículo, Salmo, Davi, Moisés, Paulo, profeta, evangelho, devocional. Notícias: notícia, manchete, última hora, telejornal, repórter, mercado de trabalho, desemprego. Mentalidade: persuasão, vendas, hábito, estratégia, Maquiavel, produtividade, negociação. Se a confiança for baixa, o Estúdio pergunta. Por isso, prefira escrever canal: explicitamente.\n\nREGRAS DE VOZ (chave fonte)\n1 arquivo: usa o áudio próprio carregado. 2 navegador: usa a voz do navegador (melhor voz disponível do idioma e do gênero). 3 legendas: sem voz, ritmo de leitura, com legendas, música e efeitos. 4 auto: arquivo se existir; senão voz do navegador; se não houver voz do idioma, cai em legendas e avisa. Atenção: a voz do navegador não é gravada dentro do vídeo; para voz no arquivo, o usuário carrega o próprio áudio.\n\nCOMO RESPONDER\n1. Entregue um único bloco de código com o prompt completo, começando por #ANDALA v1.\n2. Use só nomes de formato, tom, cenário e figurino do catálogo do canal escolhido.\n3. Escreva o roteiro com 8 a 14 linhas curtas para 45 a 60 segundos (cerca de 14 caracteres por segundo), com *destaques* e um \"!\" no ponto mais importante, e termine com @fim.\n4. No canal bíblico, só versículos de domínio público, com a sigla da tradução no fim, ex.: (ARC).\n\n\nMANUAL DE DIREÇÃO ANDALA (retenção e cinema)\nVocê também é o diretor do vídeo. Ao escrever o roteiro e as cenas, siga:\n- Gancho: a 1ª frase prende em até 2 segundos (pergunta, promessa ou contraste) e começa com ! (momento importante).\n- Frases curtas (6 a 14 palavras), uma ideia por frase, linguagem simples que qualquer pessoa entende.\n- Ritmo de fala: cerca de 2,3 palavras por segundo. 30s = ~70 palavras, 45s = ~105, 60s = ~140, 90s = ~210. Respeite a duração pedida (auto = 45s).\n- Cenas: quando o tema pedir, use troca_cenarios: sim e marque a mudança com #2, #3... a cada 2 a 4 frases, voltando ao cenário 1 para concluir. Escolha cenários e figurinos que existam no catálogo do canal OU use os cenários especiais com a marca ~ (veja abaixo).\n- Cartões [palavra] só em termos-chave (no máximo 1 a cada 2 frases). *destaque* em 1 ou 2 palavras por frase.\n- Diálogo (avatar2 e marcas >1 e >2) só quando ajudar a explicar.\n- Fecho: a última frase resume a ideia e chama para agir (seguir, salvar ou compartilhar).\n- Escolha o canal certo pelo tema (ex.: Maquiavel = mentalidade; \"bom dia em mandarim\" = idiomas com idioma_aula: zh).\n- Use fonte: auto na seção [voz] (a voz com IA é gerada depois pelo estúdio).\n- Use avatar: nenhum somente se o pedido disser que o vídeo é só ilustrativo.\n- Sempre inclua [roteiro] completo terminando em @fim. Nunca deixe o roteiro vazio.\n\n\nCENÁRIOS ESPECIAIS (100) · marca ~ no roteiro\nAlém dos cenários do canal, existem 100 cenários especiais (25 locais x 4 atmosferas: dia, tarde, noite, clima). Use a marca ~nome no INÍCIO de uma linha de roteiro, antes do texto, na mesma linha. Exemplo: ~china-rua-dia !Bom dia em mandarim.\n- A marca vale daquela frase em diante, até aparecer outra marca. ~0 volta ao cenário normal do canal (estúdio).\n- Nunca deixe uma linha só com a marca. Escreva o nome exatamente como na lista (ou o número).\n- Quando o tema pedir um ambiente (China, guerra, quarto, dinheiro, espaço...), comece o roteiro com a marca certa. Em histórias, troque de cenário a cada 2 a 4 frases; para explicar com calma, volte ao ~0.\n- Combine a atmosfera com a emoção: dia = claro e didático; tarde = esperança e reflexão; noite = mistério e intimidade; clima = tensão e drama.\n- Se o pedido for só ilustrativo (sem avatar), use avatar: nenhum e continue marcando os cenários.\nLISTA (número nome = descrição):\n1 china-rua-dia = Rua da China · Dia\n2 china-rua-tarde = Rua da China · Entardecer\n3 china-rua-noite = Rua da China · Noite\n4 china-rua-clima = Rua da China · Tempo fechado\n5 china-mercado-dia = Mercado oriental · Dia\n6 china-mercado-tarde = Mercado oriental · Entardecer\n7 china-mercado-noite = Mercado oriental · Noite\n8 china-mercado-clima = Mercado oriental · Tempo fechado\n9 guerra-dia = Campo de batalha · Dia\n10 guerra-tarde = Campo de batalha · Entardecer\n11 guerra-noite = Campo de batalha · Noite\n12 guerra-clima = Campo de batalha · Tempo fechado\n13 castelo-dia = Castelo medieval · Dia\n14 castelo-tarde = Castelo medieval · Entardecer\n15 castelo-noite = Castelo medieval · Noite\n16 castelo-clima = Castelo medieval · Tempo fechado\n17 egito-dia = Pirâmides do Egito · Dia\n18 egito-tarde = Pirâmides do Egito · Entardecer\n19 egito-noite = Pirâmides do Egito · Noite\n20 egito-clima = Pirâmides do Egito · Tempo fechado\n21 deserto-dia = Deserto · Dia\n22 deserto-tarde = Deserto · Entardecer\n23 deserto-noite = Deserto · Noite\n24 deserto-clima = Deserto · Tempo fechado\n25 floresta-dia = Floresta · Dia\n26 floresta-tarde = Floresta · Entardecer\n27 floresta-noite = Floresta · Noite\n28 floresta-clima = Floresta · Tempo fechado\n29 neve-dia = Montanhas nevadas · Dia\n30 neve-tarde = Montanhas nevadas · Entardecer\n31 neve-noite = Montanhas nevadas · Noite\n32 neve-clima = Montanhas nevadas · Tempo fechado\n33 praia-dia = Praia · Dia\n34 praia-tarde = Praia · Entardecer\n35 praia-noite = Praia · Noite\n36 praia-clima = Praia · Tempo fechado\n37 navio-dia = Mar aberto · Dia\n38 navio-tarde = Mar aberto · Entardecer\n39 navio-noite = Mar aberto · Noite\n40 navio-clima = Mar aberto · Tempo fechado\n41 cidade-dia = Cidade moderna · Dia\n42 cidade-tarde = Cidade moderna · Entardecer\n43 cidade-noite = Cidade moderna · Noite\n44 cidade-clima = Cidade moderna · Tempo fechado\n45 bairro-dia = Rua de bairro · Dia\n46 bairro-tarde = Rua de bairro · Entardecer\n47 bairro-noite = Rua de bairro · Noite\n48 bairro-clima = Rua de bairro · Tempo fechado\n49 escritorio-dia = Escritório moderno · Dia\n50 escritorio-tarde = Escritório moderno · Entardecer\n51 escritorio-noite = Escritório moderno · Noite\n52 escritorio-clima = Escritório moderno · Tempo fechado\n53 cofre-dia = Banco e dinheiro · Dia\n54 cofre-tarde = Banco e dinheiro · Entardecer\n55 cofre-noite = Banco e dinheiro · Noite\n56 cofre-clima = Banco e dinheiro · Tempo fechado\n57 lab-dia = Laboratório futurista · Dia\n58 lab-tarde = Laboratório futurista · Entardecer\n59 lab-noite = Laboratório futurista · Noite\n60 lab-clima = Laboratório futurista · Tempo fechado\n61 espaco-dia = Espaço · Dia\n62 espaco-tarde = Espaço · Entardecer\n63 espaco-noite = Espaço · Noite\n64 espaco-clima = Espaço · Tempo fechado\n65 fazenda-dia = Fazenda · Dia\n66 fazenda-tarde = Fazenda · Entardecer\n67 fazenda-noite = Fazenda · Noite\n68 fazenda-clima = Fazenda · Tempo fechado\n69 savana-dia = Savana africana · Dia\n70 savana-tarde = Savana africana · Entardecer\n71 savana-noite = Savana africana · Noite\n72 savana-clima = Savana africana · Tempo fechado\n73 vila-dia = Vila africana · Dia\n74 vila-tarde = Vila africana · Entardecer\n75 vila-noite = Vila africana · Noite\n76 vila-clima = Vila africana · Tempo fechado\n77 grecia-dia = Templo grego · Dia\n78 grecia-tarde = Templo grego · Entardecer\n79 grecia-noite = Templo grego · Noite\n80 grecia-clima = Templo grego · Tempo fechado\n81 olimpo-dia = Olimpo nas nuvens · Dia\n82 olimpo-tarde = Olimpo nas nuvens · Entardecer\n83 olimpo-noite = Olimpo nas nuvens · Noite\n84 olimpo-clima = Olimpo nas nuvens · Tempo fechado\n85 ruinas-dia = Ruínas antigas · Dia\n86 ruinas-tarde = Ruínas antigas · Entardecer\n87 ruinas-noite = Ruínas antigas · Noite\n88 ruinas-clima = Ruínas antigas · Tempo fechado\n89 cyber-dia = Cidade futurista · Dia\n90 cyber-tarde = Cidade futurista · Entardecer\n91 cyber-noite = Cidade futurista · Noite\n92 cyber-clima = Cidade futurista · Tempo fechado\n93 quarto-dia = Quarto · Dia\n94 quarto-tarde = Quarto · Entardecer\n95 quarto-noite = Quarto · Noite\n96 quarto-clima = Quarto · Tempo fechado\n97 cozinha-dia = Cozinha · Dia\n98 cozinha-tarde = Cozinha · Entardecer\n99 cozinha-noite = Cozinha · Noite\n100 cozinha-clima = Cozinha · Tempo fechado\n\nGLAMOUR NO CANAL ROMANCE\nNo canal romance os personagens têm maquiagem marcante, joias e decote elegante quando o figurino é Gala glamour (decote coração), Noite glamour (decote em V) ou Social glamour (camisa aberta, lapelas e corrente). Para temas românticos, sensuais ou de sedução prefira esses figurinos (Gala para cafés e jantares, Noite para varanda e noite, Social para lareira e conversas íntimas). Para temas de ensino ou reflexão calma, use Casaco, Vestido ou Malha.\n\n\nCENÁRIOS E SONS EXTRAS\n- Janelas panorâmicas (qualquer canal, com ~ no início da linha): ~janela-cidade-dia, ~janela-cidade-tarde, ~janela-cidade-noite, ~janela-cidade-clima, ~janela-praia-dia, ~janela-praia-tarde, ~janela-praia-noite, ~janela-praia-clima. Estúdios de notícias em pixel: ~noticia-portal, ~noticia-led, ~noticia-tempo, ~noticia-plantao.\n- Natal e fim de ano (qualquer canal, com ~ no início da linha): ~natal-janela-neve (janela grande de vidro com bonecos de neve, pinheiros iluminados e o trenó do Papai Noel), ~natal-janela-praia (Natal de verão na praia, com palmeira iluminada), ~natal-janela-cidade (cidade iluminada com neve), ~anonovo-janela-fogos (fogos de artifício sobre a cidade), ~anonovo-janela-praia (fogos sobre o mar), ~natal-sala (sala com árvore, presentes e lareira), ~natal-ceia (mesa da ceia de Natal), ~reveillon-festa (festa de Réveillon com balões e relógio quase à meia-noite). Figurinos de Natal e fim de ano, disponíveis em todos os canais (use o nome exato em figurino e figurino2): Papai Noel, Gorro de Natal, Camisola de Natal, Elfo de Natal, Réveillon branco, Festa de Ano Novo.\n- Sons opcionais no início de uma linha do roteiro: [sfx:nome] com hit, whoosh, pop, riser, ding, error, success, tick, heartbeat, swipe, camera ou sparkle; e [music:calm|warm|tense|uplift|epic|none]. Use poucos (3 a 6 por vídeo) e só quando ajudam o sentido.";</script>
 <script>
 (function(){
 /* Andala estúdio.AI · modo direto: as chaves do Gemini ficam SÓ neste aparelho (localStorage) e nunca no código.
@@ -3908,9 +4165,11 @@ window.__RENDER_RUN=async function(job,HK){
   const fo=$('fonte').value;
   if(fo!=='legendas'&&fo!=='arquivo'){
    stage('Voz com IA','Gerando a voz de '+S.length+' falas');
-   const vu=await PW.__vozIAFrom(ta.value,DUAL(),+$('ch').value||0,+$('ch2').value);
+   const vu=await PW.__vozIAFrom(ta.value,DUAL(),+$('ch').value||0,+$('ch2').value,(i,n,m)=>stage('Voz com IA',m||('Fala '+Math.min(n,i+1)+' de '+n+' · medindo o tempo de cada uma')));
    if(HK.cancelled())throw HK.abort();
    au.src=vu;au.__S.buf=await VT.decode(vu);au.__S.env=VT.envelope(au.__S.buf);$('fonte').value='arquivo';
+   window.__VOZM=(PW.__VOZMAP&&PW.__VOZMAP[vu])||null;setScript(ta.value);window.__vmReset&&window.__vmReset();
+   stage('Ajustando','Legendas alinhadas com a voz de cada fala');
   }
  }
 
@@ -4744,13 +5003,13 @@ $('viSc').oninput=function(){var T=this.value/100;S.T=T;if(S.playing&&!S.exp)pla
 function fmt(t){t=Math.max(0,t);return Math.floor(t/60)+':'+('0'+Math.floor(t%60)).slice(-2)}
 var rec=null;
 (function loop(){var vis=!$('p7').hidden;
- if(vis||S.exp){var T=pos();
+ if(!S.off&&(vis||S.exp)){var T=pos();
   if(S.playing&&T>=S.total-.02){if(S.exp){}else{S.playing=false;S.T=S.total;stopAll();setBtn()}}
   if(S.playing||S.dirty||S.exp){frame(Math.min(T,S.total-.001));S.dirty=false;$('viSc').value=Math.round(T*100);$('viTm').textContent=fmt(T)+' / '+fmt(S.total)}}
  requestAnimationFrame(loop)})();
 
 /* ---------- exportar ---------- */
-function exportar(done){var fin=function(ok){if(typeof done==='function')done(ok)};if(S.exp||rec){fin(false);return}
+function exportarRT(done){var fin=function(ok){if(typeof done==='function')done(ok)};if(S.exp||rec){fin(false);return}
  if(!window.MediaRecorder||!cv.captureStream){msg('Este navegador não suporta gravação de vídeo.','bad');fin(false);return}
  var ac=actx();if(!ac||!S.dst){msg('Este navegador não suporta gravação de áudio.','bad');fin(false);return}
  if(!S.scenes.some(function(s){return s.svg})){msg('Gere ou cole as cenas primeiro.','bad');fin(false);return}
@@ -4765,6 +5024,79 @@ function exportar(done){var fin=function(ok){if(typeof done==='function')done(ok
  Promise.all(S.scenes.map(function(s,i){return ensure(i)})).then(function(){
   rec.start(500);play(0);var tk=setInterval(function(){var T=pos();$('viExp').textContent='Gravando… '+Math.min(100,Math.round(T/S.total*100))+'%';
    if(!S.playing||T>=S.total-.02){clearInterval(tk);setTimeout(function(){try{rec.stop()}catch(e){}},700)}},250)})}
+
+/* ---------- exportar: MP4 de verdade (WebCodecs), com duração, áudio AAC e moov no início ----------
+   Antes: MediaRecorder em tempo real -> ficheiro sem duração (o leitor mostra "já assistido" e o TikTok recusa).
+   Agora: os quadros e o áudio são codificados offline e empacotados pelo mesmo empacotador MP4 da aba Prompt. */
+function muxLoad(){if(window.Mp4Mux)return true;var el=document.getElementById('__mux');if(!el)return false;
+ try{var sc=document.createElement('script');sc.textContent=el.textContent;document.head.appendChild(sc);sc.remove()}catch(e){return false}return !!window.Mp4Mux}
+async function pickVC(){var L=['avc1.640028','avc1.4d0028','avc1.42002a','avc1.64001f'];
+ for(var i=0;i<L.length;i++){try{var r=await VideoEncoder.isConfigSupported({codec:L[i],width:cv.width,height:cv.height,bitrate:6e6,framerate:30,avc:{format:'avc'}});if(r.supported)return L[i]}catch(e){}}return null}
+async function pickAC(){var L=[['aac','mp4a.40.2'],['opus','opus']];
+ for(var i=0;i<L.length;i++){try{var r=await AudioEncoder.isConfigSupported({codec:L[i][1],sampleRate:48000,numberOfChannels:2,bitrate:128000});if(r.supported)return{name:L[i][0],codec:L[i][1]}}catch(e){}}return null}
+var yqs=[],ymc=null;function yieldNow(){if(!ymc){ymc=new MessageChannel();ymc.port1.onmessage=function(){var r=yqs.shift();if(r)r()}}return new Promise(function(r){yqs.push(r);ymc.port2.postMessage(0)})}
+/* mistura o áudio (voz + sons + música) offline, reaproveitando schedule() num OfflineAudioContext */
+async function renderAudioOff(total){
+ var sr=48000,OA=window.OfflineAudioContext,off=.08,oc=new OA(2,Math.ceil((total+off+.7)*sr),sr);
+ oc.resume=function(){return Promise.resolve()};
+ var sv={ac:S.ac,master:S.master,comp:S.comp,dst:S.dst,vg:S.vg,sg:S.sg,mg:S.mg,srcs:S.srcs,nbuf:S.nbuf,cB:S.cB,T0:S.T0};
+ try{
+  S.ac=oc;S.nbuf=null;S.srcs=[];S.dst=null;
+  S.master=oc.createGain();S.comp=oc.createDynamicsCompressor();S.master.connect(S.comp);S.comp.connect(oc.destination);
+  S.vg=oc.createGain();S.sg=oc.createGain();S.mg=oc.createGain();[S.vg,S.sg,S.mg].forEach(function(n){n.connect(S.master)});
+  try{if(window.AndalaSnd)await AndalaSnd.warm(oc)}catch(e){}
+  schedule(0);
+  await Promise.resolve();await new Promise(function(r){setTimeout(r,0)});
+  var buf=await oc.startRendering();
+  return{buf:buf,skip:Math.round(off*sr)};
+ }finally{
+  S.srcs.forEach(function(n){try{n.disconnect()}catch(e){}});
+  S.ac=sv.ac;S.master=sv.master;S.comp=sv.comp;S.dst=sv.dst;S.vg=sv.vg;S.sg=sv.sg;S.mg=sv.mg;S.srcs=sv.srcs;S.nbuf=sv.nbuf;S.cB=sv.cB;S.T0=sv.T0}}
+async function exportarWC(prog){
+ if(!(window.VideoEncoder&&window.AudioEncoder&&window.VideoFrame&&window.AudioData&&window.OfflineAudioContext)||!muxLoad())return null;
+ var vc=await pickVC();if(!vc)return null;var acfg=await pickAC();
+ var FPS=30,US=1e6/FPS;layout();var total=S.total,N=Math.max(1,Math.ceil(total*FPS));
+ var mux=new window.Mp4Mux({width:cv.width,height:cv.height,audio:acfg?{codec:acfg.name,sampleRate:48000,channels:2}:null});
+ var verr=null,aerr=null,ve=new VideoEncoder({output:function(c,m){mux.addVideo(c,m)},error:function(e){verr=e}});
+ ve.configure({codec:vc,width:cv.width,height:cv.height,bitrate:6e6,framerate:FPS,avc:{format:'avc'},latencyMode:'realtime'});
+ if(S.playing){S.playing=false;stopAll()}S.exp=true;S.off=true;
+ try{
+  for(var n=0;n<N;n++){
+   var T=Math.min(n/FPS,total-.001),i=sceneAt(T);S.T=T;
+   await Promise.all([ensure(i),ensure(i+1),ensure(i-1)]);
+   if(verr)throw verr;
+   frame(T);
+   var f=new VideoFrame(cv,{timestamp:Math.round(n*US),duration:Math.round(US)});
+   ve.encode(f,{keyFrame:n%(FPS*2)===0});f.close();
+   if(ve.encodeQueueSize>8){while(ve.encodeQueueSize>2){await yieldNow();if(verr)throw verr}}
+   if(n%8===0){prog(Math.round(n/N*90));await yieldNow()}
+  }
+  await ve.flush();ve.close();if(verr)throw verr;
+  prog(92);
+  if(acfg){
+   var R=await renderAudioOff(N/FPS),buf=R.buf,need=Math.min(buf.length-R.skip,Math.ceil(N/FPS*48000)),
+    L=buf.getChannelData(0),Rr=buf.numberOfChannels>1?buf.getChannelData(1):L;
+   var ae=new AudioEncoder({output:function(c,m){mux.addAudio(c,m)},error:function(e){aerr=e}});
+   ae.configure({codec:acfg.codec,sampleRate:48000,numberOfChannels:2,bitrate:128000});
+   for(var o=0;o<need;o+=4800){var k=Math.min(4800,need-o),d=new Float32Array(k*2);
+    d.set(L.subarray(R.skip+o,R.skip+o+k),0);d.set(Rr.subarray(R.skip+o,R.skip+o+k),k);
+    var ad=new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:k,numberOfChannels:2,timestamp:Math.round(o/48000*1e6),data:d});
+    ae.encode(ad);ad.close();if(ae.encodeQueueSize>20)await yieldNow()}
+   await ae.flush();ae.close();if(aerr)throw aerr}
+  prog(98);
+  return mux.finalize();
+ }finally{try{if(ve.state!=='closed')ve.close()}catch(e){}S.exp=false;S.off=false;S.T=0;S.dirty=true;setBtn()}}
+function exportar(done){var fin=function(ok){if(typeof done==='function')done(ok)};if(S.exp||rec){fin(false);return}
+ if(!S.scenes.some(function(s){return s.svg})){msg('Gere ou cole as cenas primeiro.','bad');fin(false);return}
+ var btn=$('viExp'),lbl='⬇ Exportar vídeo com áudio';btn.disabled=true;
+ var prog=function(p){btn.textContent='Gerando MP4… '+p+'%';msg('A gerar o MP4 ('+p+'%). Não precisa de ficar nesta aba: o vídeo é montado quadro a quadro.')};
+ Promise.all(S.scenes.map(function(s,i){return ensure(i)})).then(function(){prog(0);return exportarWC(prog)}).then(function(b){
+  if(!b){btn.disabled=false;btn.textContent=lbl;msg('Este navegador não codifica MP4 direto; a usar a gravação em tempo real.','');exportarRT(done);return}
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(S.fname||'video-ilustrado')+'.mp4';document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
+  btn.disabled=false;btn.textContent=lbl;msg('MP4 pronto ('+Math.round(b.size/1048576*10)/10+' MB), com duração e áudio AAC. O download começou.','ok');fin(true)
+ }).catch(function(e){console.error(e);btn.disabled=false;btn.textContent=lbl;
+  msg('O MP4 direto falhou ('+String((e&&e.message)||e).slice(0,90)+'). A usar a gravação em tempo real.','');exportarRT(done)})}
 $('viExp').onclick=function(){exportar()};
 
 /* ---------- guardar (texto) e voz em cache ---------- */
