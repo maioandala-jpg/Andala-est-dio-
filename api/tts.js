@@ -31,6 +31,12 @@ function wavDePcm(pcm, rate) {
 const txt = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
 
 module.exports = async (req, res) => {
+  // CORS: permite o app (APK/WebView) chamar esta API
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
+
   if (req.method !== 'POST') return erro(res, 405, 'Método não permitido.');
   const CODE = process.env.ACCESS_CODE;
   if (!chaves().length) return erro(res, 500, 'O servidor ainda não tem chave do Gemini: crie GEMINI_API_KEY na Vercel e faça Redeploy.');

@@ -59,6 +59,12 @@ async function tratar(req, res) {
 
 /* qualquer exceção vira uma mensagem legível (e fica nos logs da Vercel) */
 module.exports = async (req, res) => {
+  // CORS: permite o app (APK/WebView) chamar esta API
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
+
   try { await tratar(req, res); }
   catch (e) {
     console.error('direct.js falhou:', e);
