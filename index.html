@@ -536,6 +536,7 @@ body{background:#101619}
 <div id="vbAsk" class="card" hidden role="alert"></div>
 <div id="vbDone" class="card" hidden role="status"></div>
 <ol id="vbList"></ol>
+<div id="dlBox" class="card" hidden><div class="ttl">Fila de downloads <span class="tag" id="dlTag"></span></div><small class="hint">O vídeo pronto entra aqui e a fila já segue para o próximo. Se o telemóvel não baixar algum, toque em "de novo".</small><ol id="dlList"></ol><div class="row"><button type="button" id="dlAll" class="alt">⬇ Baixar de novo os que faltam</button></div></div>
 </details>
  </div>
  <div class="pn" id="p6" role="tabpanel" aria-labelledby="t6">
@@ -4141,7 +4142,8 @@ window.__RENDER_RUN=async function(job,HK){
 
  // 1) áudio do usuário e música: lidos antes, para o motor já enxergar os arquivos
  VT.fakeMedia(au,false);VT.fakeMedia(mu,true);
- if(snap.au){au.src=snap.au;au.__S.buf=await VT.decode(snap.au);au.__S.env=VT.envelope(au.__S.buf)}
+ const iaVoz=!!(job.prompt&&job.vozIA);/* prompt + voz IA: o áudio que estava carregado na tela pertence a OUTRO vídeo e nunca entra aqui */
+ if(snap.au&&!iaVoz){au.src=snap.au;au.__S.buf=await VT.decode(snap.au);au.__S.env=VT.envelope(au.__S.buf)}
  if(snap.mu){mu.src=snap.mu;mu.__S.buf=await VT.decode(snap.mu)}
  VT.voice=()=>{const S=au.__S;if(!S||!S.env||au.paused)return 0;const e=S.env,i=Math.floor(au.currentTime/e.step);return e.e[i]||0};
  if(HK.cancelled())throw HK.abort();
@@ -4155,23 +4157,27 @@ window.__RENDER_RUN=async function(job,HK){
  if(snap.cam&&snap.cam.length)try{camLoad(snap.cam)}catch(e){}
   if(snap.med&&snap.med.length){const L=await Promise.all(snap.med.map(m=>m.v?loadVid(m.src):loadImg(m.src)));MED=L.filter(Boolean)}
  if(snap.cover){const c=await loadImg(snap.cover);if(c){COVER=c;covCustom=true}}
+ if(iaVoz){const f0=$('fonte');if(f0)f0.value='auto'}
  if(job.prompt){const res=applyPrompt(job.prompt),er=res.R.find(x=>x.t==='er');if(er)throw new Error(er.m)}
  else setScript(ta.value);
  setMV(false);
  if(!S.length)throw new Error('O roteiro está vazio.');
  if(HK.cancelled())throw HK.abort();
  const PW=window.parent;
- if(job.prompt&&job.vozIA&&!snap.au&&PW&&PW!==window&&typeof PW.__vozIAFrom==='function'){
-  const fo=$('fonte').value;
-  if(fo!=='legendas'&&fo!=='arquivo'){
-   stage('Voz com IA','Gerando a voz de '+S.length+' falas');
-   const vu=await PW.__vozIAFrom(ta.value,DUAL(),+$('ch').value||0,+$('ch2').value,(i,n,m)=>stage('Voz com IA',m||('Fala '+Math.min(n,i+1)+' de '+n+' · medindo o tempo de cada uma')));
-   if(HK.cancelled())throw HK.abort();
-   au.src=vu;au.__S.buf=await VT.decode(vu);au.__S.env=VT.envelope(au.__S.buf);$('fonte').value='arquivo';
-   window.__VOZM=(PW.__VOZMAP&&PW.__VOZMAP[vu])||null;setScript(ta.value);window.__vmReset&&window.__vmReset();
-   stage('Ajustando','Legendas alinhadas com a voz de cada fala');
-  }
+ if(iaVoz&&$('fonte').value!=='legendas'){
+  if(!(PW&&PW!==window&&typeof PW.__vozIAFrom==='function'))throw Object.assign(new Error('Não consegui chamar a voz com IA. O vídeo não foi gerado para não usar um áudio errado.'),{kind:'temp'});
+  if(navigator.onLine===false)throw Object.assign(new Error('Sem internet. A fila espera e continua sozinha quando a ligação voltar.'),{kind:'temp',offline:true});
+  stage('Voz com IA','Gerando a voz de '+S.length+' falas');
+  let vu;
+  try{vu=await PW.__vozIAFrom(ta.value,DUAL(),+$('ch').value||0,+$('ch2').value,(i,n,m)=>stage('Voz com IA',m||('Fala '+Math.min(n,i+1)+' de '+n+' · medindo o tempo de cada uma')))}
+  catch(e){if(e&&!e.kind)e.kind=(navigator.onLine===false||(e instanceof TypeError))?'temp':'fatal';if(navigator.onLine===false&&e)e.offline=true;throw e}
+  if(HK.cancelled())throw HK.abort();
+  au.src=vu;au.__S.buf=await VT.decode(vu);au.__S.env=VT.envelope(au.__S.buf);$('fonte').value='arquivo';
+  window.__VOZM=(PW.__VOZMAP&&PW.__VOZMAP[vu])||null;setScript(ta.value);window.__vmReset&&window.__vmReset();
+  stage('Ajustando','Legendas alinhadas com a voz de cada fala');
  }
+ /* trava final: com voz IA ligada, se não há uma voz gerada agora (nem 'legendas' pedido no prompt), o vídeo não pode sair */
+ if(iaVoz&&$('fonte').value!=='legendas'&&!(au.src&&au.__S.buf))throw Object.assign(new Error('A voz deste vídeo não foi gerada. O vídeo não sai com áudio de outro.'),{kind:'temp'});
 
  // 3) duração estimada (só para a barra de progresso e para o tamanho do áudio)
  const intro=$('intro').checked?IN:0;
@@ -4441,10 +4447,11 @@ async function runJob(j){
   if(j.auto||q('rqauto').checked)save(j);
  }catch(e){
   if(e&&e.cancel){j.st='cancel';j.msg='Cancelado.'}
-  else if(e&&(e.kind==='cota'||e.kind==='temp')&&q('rqretry').checked&&(j.retries||0)<(e.kind==='cota'?100:6)){
-   j.retries=(j.retries||0)+1;const d=RQ.retryMs||(e.kind==='cota'?180000:45000);
-   j.st='wait';j.waitUntil=Date.now()+d;j.waitKind=e.kind;j.p=0;j.x=null;
-   if(e.kind==='cota')RQ.coolUntil=Math.max(RQ.coolUntil||0,j.waitUntil);
+  else if(e&&(e.kind==='cota'||e.kind==='temp')&&q('rqretry').checked&&(j.retries||0)<((e.kind==='cota'||e.offline||navigator.onLine===false)?100:6)){
+   const off=!!(e.offline||navigator.onLine===false);
+   j.retries=(j.retries||0)+1;const d=off?20000:(RQ.retryMs||(e.kind==='cota'?180000:45000));
+   j.st='wait';j.waitUntil=Date.now()+d;j.waitKind=off?'rede':e.kind;j.p=0;j.x=null;
+   if(e.kind==='cota'||off)RQ.coolUntil=Math.max(RQ.coolUntil||0,j.waitUntil);
    startTick();
   }
   else{j.st='err';j.msg=(e&&e.message)||String(e);console.error(e)}
@@ -4586,7 +4593,7 @@ function beep(){try{const A=new(window.AudioContext||window.webkitAudioContext)(
 function sysNotify(t){try{if(!('Notification' in window)||Notification.permission!=='granted')return;
  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r&&r.showNotification)r.showNotification('Estúdio Andala',{body:t,icon:'icons/icon-192.png',tag:'andala-fila'});else new Notification('Estúdio Andala',{body:t})}).catch(()=>{try{new Notification('Estúdio Andala',{body:t})}catch(e){}});
  else new Notification('Estúdio Andala',{body:t})}catch(e){}}
-function waitText(j){const s=Math.max(0,Math.ceil((j.waitUntil-Date.now())/1000));return (j.waitKind==='cota'?'Limite das chaves atingido. ':'A IA está instável. ')+'Nova tentativa em '+fmtT(s)+'.'}
+function waitText(j){const s=Math.max(0,Math.ceil((j.waitUntil-Date.now())/1000));return (j.waitKind==='cota'?'Limite das chaves atingido. ':(j.waitKind==='rede'?'Sem internet. A fila parou e volta sozinha. ':'A IA está instável. '))+'Nova tentativa em '+fmtT(s)+'.'}
 function startTick(){if(!TK)TK=setInterval(tick,1000)}
 function tick(){const now=Date.now();let any=false;
  RQ.jobs.forEach(j=>{if(j.st!=='wait')return;any=true;
@@ -4596,6 +4603,7 @@ function tick(){const now=Date.now();let any=false;
  try{renderQueue()}catch(e){}
  if(!any){clearInterval(TK);TK=0}}
 function retryNow(j){if(j.st!=='wait')return;j.waitUntil=0;RQ.coolUntil=0;tick()}
+window.addEventListener('online',function(){RQ.jobs.forEach(function(j){if(j.st==='wait'&&j.waitKind==='rede')j.waitUntil=0});RQ.coolUntil=0;try{tick()}catch(e){}});
 function finishNotice(){
  if(!SEQ||!SEQ.on)return;SEQ.on=false;wakeOff();
  const ok=QUEUE.filter(x=>x.st==='pronto').length,er=QUEUE.filter(x=>x.st==='erro').length,rest=QUEUE.filter(x=>x.st==='espera').length,tot=QUEUE.length,mins=Math.round((Date.now()-SEQ.t0)/60000);
@@ -5025,6 +5033,26 @@ function exportarRT(done){var fin=function(ok){if(typeof done==='function')done(
   rec.start(500);play(0);var tk=setInterval(function(){var T=pos();$('viExp').textContent='Gravando… '+Math.min(100,Math.round(T/S.total*100))+'%';
    if(!S.playing||T>=S.total-.02){clearInterval(tk);setTimeout(function(){try{rec.stop()}catch(e){}},700)}},250)})}
 
+/* ---------- fila de downloads: o vídeo pronto entra na fila e o lote segue logo para o próximo ---------- */
+var DL={items:[],busy:false,id:0};
+function dlSaveOne(it){return new Promise(function(ok,no){
+ try{
+  if(window.__nativeSave){window.__nativeSave(it.blob,it.name).then(function(){ok()},no);return}
+  var a=document.createElement('a');a.href=URL.createObjectURL(it.blob);a.download=it.name;document.body.appendChild(a);a.click();
+  setTimeout(function(){try{URL.revokeObjectURL(a.href)}catch(e){}a.remove()},8000);setTimeout(ok,1200)
+ }catch(e){no(e)}})}
+function dlTrim(){var k=0;for(var i=DL.items.length-1;i>=0;i--){var it=DL.items[i];if(it.st==='salvo'){k++;if(k>2)it.blob=null}}}
+function dlDraw(){var box=$('dlBox'),ol=$('dlList');if(!box||!ol)return;box.hidden=!DL.items.length;ol.innerHTML='';
+ var L={espera:'na fila',salvando:'a guardar…',salvo:'guardado ✔',falhou:'falhou ✖'};
+ DL.items.forEach(function(it){var li=document.createElement('li');li.textContent=it.name+' · '+(L[it.st]||it.st)+(it.size?' · '+it.size+' MB':'')+(it.msg?' · '+it.msg:'');
+  if(it.blob&&(it.st==='salvo'||it.st==='falhou')){var b=document.createElement('button');b.type='button';b.className='alt';b.style.cssText='margin-left:8px;padding:2px 10px';b.textContent='⬇ de novo';b.onclick=function(){it.st='espera';it.tries=0;it.msg='';dlDraw();dlPump()};li.appendChild(b)}
+  ol.appendChild(li)});
+ var p=DL.items.filter(function(x){return x.st==='espera'||x.st==='salvando'}).length;$('dlTag').textContent=p?p+' a guardar':'tudo guardado'}
+function dlPump(){if(DL.busy)return;var it=DL.items.filter(function(x){return x.st==='espera'})[0];if(!it){dlDraw();return}
+ DL.busy=true;it.st='salvando';it.tries++;dlDraw();
+ dlSaveOne(it).then(function(){it.st='salvo';it.msg=''},function(e){it.msg=String((e&&e.message)||e).slice(0,70);it.st=it.tries<3?'espera':'falhou'}).then(function(){dlTrim();DL.busy=false;dlDraw();setTimeout(dlPump,900)})}
+function dlEnqueue(blob,name){var it={id:++DL.id,name:name,blob:blob,size:Math.round(blob.size/104857.6)/10,st:'espera',tries:0,msg:''};DL.items.push(it);dlDraw();dlPump();return it}
+if($('dlAll'))$('dlAll').onclick=function(){DL.items.forEach(function(it){if(it.blob&&it.st!=='salvando'){it.st='espera';it.tries=0;it.msg=''}});dlDraw();dlPump()};
 /* ---------- exportar: MP4 de verdade (WebCodecs), com duração, áudio AAC e moov no início ----------
    Antes: MediaRecorder em tempo real -> ficheiro sem duração (o leitor mostra "já assistido" e o TikTok recusa).
    Agora: os quadros e o áudio são codificados offline e empacotados pelo mesmo empacotador MP4 da aba Prompt. */
@@ -5086,12 +5114,13 @@ async function exportarWC(prog){
   prog(98);
   return mux.finalize();
  }finally{try{if(ve.state!=='closed')ve.close()}catch(e){}S.exp=false;S.off=false;S.T=0;S.dirty=true;setBtn()}}
-function exportar(done){var fin=function(ok){if(typeof done==='function')done(ok)};if(S.exp||rec){fin(false);return}
+function exportar(done,opt){var fin=function(ok){if(typeof done==='function')done(ok)};if(S.exp||rec){fin(false);return}
  if(!S.scenes.some(function(s){return s.svg})){msg('Gere ou cole as cenas primeiro.','bad');fin(false);return}
  var btn=$('viExp'),lbl='⬇ Exportar vídeo com áudio';btn.disabled=true;
  var prog=function(p){btn.textContent='Gerando MP4… '+p+'%';msg('A gerar o MP4 ('+p+'%). Não precisa de ficar nesta aba: o vídeo é montado quadro a quadro.')};
  Promise.all(S.scenes.map(function(s,i){return ensure(i)})).then(function(){prog(0);return exportarWC(prog)}).then(function(b){
   if(!b){btn.disabled=false;btn.textContent=lbl;msg('Este navegador não codifica MP4 direto; a usar a gravação em tempo real.','');exportarRT(done);return}
+  if(opt&&opt.queue){btn.disabled=false;btn.textContent=lbl;dlEnqueue(b,(S.fname||'video-ilustrado')+'.mp4');msg('MP4 pronto ('+Math.round(b.size/104857.6)/10+' MB). Entrou na fila de downloads; a fila segue para o próximo.','ok');fin(true);return}
   var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(S.fname||'video-ilustrado')+'.mp4';document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
   btn.disabled=false;btn.textContent=lbl;msg('MP4 pronto ('+Math.round(b.size/1048576*10)/10+' MB), com duração e áudio AAC. O download começou.','ok');fin(true)
@@ -5269,9 +5298,11 @@ function vbJob(j){
     if(!VB.on)throw{cancel:true};
     if(S.scenes.some(function(s){return !s.buf}))throw new Error('Falta a voz de algumas cenas.')})},j)})
  .then(function(){j.msg='Gravando o vídeo…';vbList();layout();
-  return new Promise(function(ok,no){if(!VB.on){no({cancel:true});return}
+  function tenta(n){return new Promise(function(ok,no){if(!VB.on){no({cancel:true});return}
    var iv=setInterval(function(){if(S.exp&&!VB.on)clearInterval(iv)},1000);
-   exportar(function(r){clearInterval(iv);if(r)ok();else no(new Error('Não consegui gravar o vídeo.'))})})})}
+   exportar(function(r){clearInterval(iv);if(r)ok();else no(new Error('Não consegui gravar o vídeo.'))},{queue:true})}).catch(function(e){
+    if(e&&e.cancel)throw e;if(n<2&&VB.on){j.msg='A gravar de novo…';vbList();return wait(2000).then(function(){layout();return tenta(n+1)})}throw e})}
+  return tenta(0)})}
 function vbNext(){
  var j=VB.jobs.filter(function(x){return x.st==='espera'})[0];
  if(!j){vbFinish();return}
@@ -5292,7 +5323,7 @@ function vbAsk(j){var left=vbCount('espera'),box=$('vbAsk');
 function vbFinish(){if(!VB.on)return;VB.on=false;S.vb=false;busy(false);AN().wakeOff();
  var ok=vbCount('pronto'),er=vbCount('erro'),tot=VB.jobs.length,mins=Math.round((Date.now()-VB.t0)/60000);
  var m='✅ Terminei! '+ok+' de '+tot+(tot>1?' vídeos prontos':' vídeo pronto')+(er?' · '+er+' com erro':'')+' · '+(mins<1?'menos de 1 min':mins+' min')+'.';
- var d=$('vbDone');d.hidden=false;d.textContent=m;$('vbAsk').hidden=true;msg(m,'ok');AN().beep();AN().sysNotify(m);if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}
+ var dp=DL.items.filter(function(x){return x.st==='espera'||x.st==='salvando'}).length;if(dp)m+=' · '+dp+' download(s) ainda a guardar, veja a fila de downloads.';var d=$('vbDone');d.hidden=false;d.textContent=m;$('vbAsk').hidden=true;msg(m,'ok');AN().beep();AN().sysNotify(m);if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}
  vbSave()}
 function vbStop(t){if(!VB.on)return;VB.on=false;S.vb=false;S.tok++;busy(false);AN().wakeOff();VB.jobs.forEach(function(j){if(j.st==='gerando'){j.st='espera';j.msg=''}});vbList();vbSave();msg(t||'Fila parada.')}
 window.__vbStop=vbStop;

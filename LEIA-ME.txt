@@ -238,3 +238,16 @@ ESTÚDIO ANDALA · PWA instalável e offline (com Andala estúdio.AI)
       à frente da voz. Cada vídeo da fila passa por: roteiro > voz por fala > medição/ajuste > render. Se o Google limitar a
       voz (cota), tenta de novo; se continuar, usa uma só chamada e acha as pausas no áudio para alinhar.
    c) Mude VERSION no sw.js (agora andala-v22i) e abra reset.html > Atualizar agora se aparecer versão antiga.
+
+15) CORREÇÃO v22j · ÁUDIO DE OUTRO VÍDEO NA FILA
+   Problema: depois de gerar um vídeo com voz, a tela ficava com aquele áudio carregado. Os vídeos seguintes da fila (prompt + "Voz com IA")
+   herdavam esse áudio no lugar de gerar o seu, e se a internet ou a cota falhasse a fila seguia com o áudio velho.
+   Agora: vídeo com prompt e "Voz com IA" ligada NUNCA usa o áudio que estava na tela. Gera sempre a sua voz (só um "fonte: legendas"
+   escrito no próprio prompt a desliga). Se a voz não for gerada, o vídeo não sai: espera e tenta de novo.
+   Sem internet, a fila inteira para ("Sem internet. A fila parou e volta sozinha") e retoma sozinha quando a ligação volta.
+
+16) v22k · ABA ILUSTRADO · FILA DE DOWNLOADS NO LOTE
+   O vídeo pronto entra numa "Fila de downloads" (abaixo da lista do lote) e o lote segue logo para o próximo, sem esperar pelo download.
+   Os downloads saem um a um (com pausa entre eles, para o navegador não bloquear). Cada item mostra: na fila, a guardar, guardado ou falhou,
+   com o botão "⬇ de novo". O estúdio guarda na memória só os 2 últimos já guardados, para não encher o telemóvel.
+   Se a gravação do MP4 falhar, o lote tenta de novo até 2 vezes antes de marcar erro e seguir para o próximo.
