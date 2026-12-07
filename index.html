@@ -273,6 +273,9 @@ details[open]::details-content{block-size:auto}
 .st-log li{display:flex;justify-content:space-between;gap:10px;font:500 12px var(--f-body);padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07)}
 .st-log b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st-log span{color:var(--muted);white-space:nowrap}
 .st-empty{color:var(--muted);font:italic 12px var(--f-body)}
+/* v22l: título comprido no histórico não pode alargar a página */
+.st-log,.st-list{grid-template-columns:minmax(0,1fr)}.st-log li,.st-list li,.st-cols>div{min-width:0}.st-log b{min-width:0;flex:1 1 auto}#stats{overflow:hidden}
+html,body{overflow-x:clip;max-width:100vw}
 
 
 
