@@ -553,7 +553,7 @@ body{background:#101619}
 <label class="chk"><input id="iaAuto" type="checkbox" checked> Gerar a voz com IA em seguida</label>
 <small id="iaDSt" role="status"></small>
 <small class="hint">Criar com IA usa internet. Aplicar funciona offline.</small>
-<details class="more"><summary>Mais ações</summary><div class="row"><button id="pcl" class="alt">Limpar</button><button id="ppa" class="alt">Colar</button><label class="b alt">Abrir .txt<input id="pfile" type="file" accept=".txt,text/plain"></label><button id="psv" class="alt">Salvar .txt</button><button id="pex" class="alt">Exportar estado atual</button><button id="pxm" class="alt">Exemplo</button></div></details>
+<details class="more"><summary>Mais ações</summary><div class="row"><button id="pcl" class="alt">🧹 Limpar tudo</button><button id="ppa" class="alt">Colar</button><label class="b alt">Abrir .txt<input id="pfile" type="file" accept=".txt,text/plain"></label><button id="psv" class="alt">Salvar .txt</button><button id="pex" class="alt">Exportar estado atual</button><button id="pxm" class="alt">Exemplo</button></div></details>
 </section>
 <section class="card">
 <div class="ttl">Voz do vídeo</div>
@@ -3147,7 +3147,25 @@ function vinfoUpdate(){const el=$('vinfo');if(!el)return;const e=fonteEf(),vv=(w
  el.textContent='Em uso: '+L[e.m]+(e.m==='navegador'?(vv?' · voz escolhida: '+vv.name+' ('+vv.lang+')':' · voz padrão do aparelho'):'')+(e.w?' · '+e.w:'')}
 // ---------- ligações da interface ----------
 $('pap').onclick=()=>applyPrompt($('pt').value);
-$('pcl').onclick=()=>{$('pt').value='';showReport([],null);$('st').textContent='Caixa do prompt limpa. O que já está na tela não mudou.';$('pt').focus()};
+/* Limpar TUDO: prompt, roteiro, tema, áudio carregado ou gerado, marcas de sincronia e memória da voz. Nada do vídeo anterior sobra. */
+function limpaTudo(){
+ try{stopTTS()}catch(e){}
+ try{au.pause()}catch(e){}
+ const old=au.currentSrc||au.src||'';au.removeAttribute('src');try{au.load()}catch(e){}
+ if(/^blob:/.test(old)){try{URL.revokeObjectURL(old)}catch(e){}}
+ try{$('file').value=''}catch(e){}
+ window.__VOZM=null;window.__VOZMAP={};VMID=0;VMOK=false;
+ try{window.__vozLimpa&&window.__vozLimpa()}catch(e){}
+ $('pt').value='';$('tm').value='';ta.value='';try{if(typeof ta2!=='undefined'&&ta2)ta2.value=''}catch(e){}
+ try{showReport([],null)}catch(e){}
+ const fo=$('fonte');if(fo){fo.value='auto';fo.dispatchEvent(new Event('change',{bubbles:true}))}
+ try{setScript('')}catch(e){}
+ last=-2;
+ ['iaSt','iaDSt','vzm','ptfs'].forEach(i=>{const e=$(i);if(e)e.textContent=''});
+ try{vozSync()}catch(e){}try{vinfoUpdate()}catch(e){}
+ $('st').textContent='Tudo limpo: prompt, roteiro e áudio. O estúdio está pronto para um vídeo novo.';$('pt').focus()}
+window.__limpaTudo=limpaTudo;
+$('pcl').onclick=()=>{if(($('pt').value.trim()||ta.value.trim()||au.src)&&!confirm('Limpar tudo? Isto apaga o prompt, o roteiro e o áudio que estão no estúdio. Os vídeos já na fila não são afetados.'))return;limpaTudo()};
 $('ppa').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(!t.trim()){$('st').textContent='A área de transferência está vazia.';return}$('pt').value=t;$('st').textContent='Prompt colado. Toque em Aplicar.'}catch(x){$('st').textContent='Seu navegador não deixou ler a área de transferência. Toque e segure na caixa e escolha Colar.';$('pt').focus()}};
 $('pfile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('pt').value=String(r.result||'');$('st').textContent='Arquivo aberto. Toque em Aplicar.'};r.onerror=()=>{$('st').textContent='Não consegui ler esse arquivo. Tente um arquivo .txt.'};r.readAsText(f);e.target.value=''};
 $('psv').onclick=()=>{if(!$('pt').value.trim()){$('st').textContent='A caixa está vazia. Escreva um prompt ou use Exportar estado atual.';return}download('prompt-andala-'+stamp()+'.txt',$('pt').value);$('st').textContent='Prompt salvo como .txt.'};
@@ -3739,6 +3757,7 @@ window.__alinha=alinhaPausas;
  function vozesDe(dual,i1,i2){var v1=voz(i1),v2=dual?voz(i2):v1;if(dual&&v2===v1)v2=VZ[(VZ.indexOf(v1)+7)%VZ.length];return[v1,v2]}
  /* ===== Voz com IA · modelo simples (como na v22d): UMA chamada de voz, o Gemini faz o resto ===== */
  var TOM_KEY='andala.vozia.tom',CACHE=[];
+ window.__vozLimpa=function(){CACHE.length=0};
  function tomAtual(){var e=$('iaTom');return e?String(e.value||'').trim():''}
  async function aguarda(seg,onp,i,n){for(var q=seg;q>0;q--){if(onp)onp(i,n,'Limite da IA. Nova tentativa em '+q+' s…');await esp(1000)}}
  async function sintUma(roteiro,dual,i1,i2,onp){
@@ -4192,6 +4211,8 @@ window.__RENDER_RUN=async function(job,HK){
  /* trava final: com voz IA ligada, se não há uma voz gerada agora (nem 'legendas' pedido no prompt), o vídeo não pode sair */
  if(iaVoz&&$('fonte').value!=='legendas'&&!(au.src&&au.__S.buf))throw Object.assign(new Error('A voz deste vídeo não foi gerada. O vídeo não sai com áudio de outro.'),{kind:'temp'});
 
+ /* trava geral: sem áudio no vídeo (e sem "Só legendas"), o vídeo não é gerado */
+ if(!iaVoz&&$('fonte').value!=='legendas'&&!(au.src&&au.__S.buf))throw Object.assign(new Error('Este vídeo não tem áudio, por isso não foi gerado. Gere a voz com IA ou carregue um áudio na aba Voz. (Para vídeo só com legendas, escolha "Só legendas".)'),{kind:'fatal'});
  // 3) duração estimada (só para a barra de progresso e para o tamanho do áudio)
  const intro=$('intro').checked?IN:0;
  let est;
@@ -4407,6 +4428,8 @@ async function enqueue(o){
   return null;
  }
  const snap=snapshot(),fe=fonteEf();
+ /* sem áudio, sem vídeo: só passa com áudio na tela, voz IA ligada (prompt) ou "Só legendas" escolhido de propósito */
+ if(!o.prompt&&!snap.au&&snap.vals.fonte!=='legendas'){const m='Este vídeo não tem áudio, por isso não foi gerado. Gere a voz com IA ou carregue um áudio na aba Voz. (Para um vídeo só com legendas, escolha "Só legendas".)';toast(m);try{$('st').textContent=m}catch(e){}return null}
  const title=o.title||(snap.vals.tm||'').trim()||CH.name;
  const base=fileName('').replace(/-$/,''),id=++RQ.seq;
  const j={id,title,icon:CH.icon||'🎬',spec:{snap,prompt:o.prompt||'',vcodec:codec,vozIA:!!o.vozIA},name:base+'-'+id+'.mp4',st:'queue',stage:'',detail:'',p:0,x:null,t0:0,auto:!!o.auto,onEnd:o.onEnd||null,item:o.item||null,batch:o.batch||0,cancel:false,
