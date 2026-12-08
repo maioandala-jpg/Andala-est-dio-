@@ -580,8 +580,9 @@ body{background:#101619}
     <small>Cole vários prompts separados por uma linha com três hífens (---). O Estúdio gera um vídeo por vez e baixa cada arquivo como canal-tema-data. Mantenha esta tela aberta e o aparelho ativo. O navegador pode pedir licença para baixar vários arquivos.</small>
     <textarea id="pqt" aria-label="Prompts da fila" style="height:130px" placeholder="#ANDALA v1&#10;...&#10;---&#10;#ANDALA v1&#10;..."></textarea>
     <div class="row" style="justify-content:flex-start;padding:0"><input id="pqf" type="file" accept=".txt,.md,.json,.html,.htm,.pdf,text/plain,text/html,application/pdf" multiple hidden><button id="pqfb" class="alt" type="button">📂 Abrir ficheiro (.txt, .html, .pdf)</button></div>
-    <small id="pqfs" aria-live="polite">Um ficheiro com vários prompts: o Estúdio separa cada #ANDALA v1 … @fim sozinho (com ou sem ---) e ignora o texto solto entre eles.</small>
+    <small id="pqfs" aria-live="polite">Um ficheiro com vários prompts: o Estúdio separa cada #ANDALA v1 … @fim sozinho (com ou sem ---). Também aceita pedidos curtos (um por linha, por número ou separados por linha em branco): a IA cria o roteiro, as cenas e a voz de cada um.</small>
     <label class="f"><small>Como gerar</small><select id="pqmode" aria-label="Modo da fila"><option value="auto">⚡ Automático: gera, baixa e segue até o fim</option><option value="passo">✋ Passo a passo: pergunta antes de cada próximo</option></select></label>
+    <label class="f"><input id="pqia" type="checkbox" checked> ✨ Pedido curto: a IA cria o roteiro e as cenas de cada item (como o botão Criar com IA)</label>
     <label class="f"><input id="rqvoz" type="checkbox" checked> Voz com IA em cada vídeo (usa o código e as vozes da aba Voz)</label>
     <label class="f"><input id="rqretry" type="checkbox" checked> Se as chaves atingirem o limite, tentar de novo a cada 3 min até conseguir</label>
     <div class="row" style="justify-content:flex-start;padding:0"><button id="pqm" class="alt">Montar fila</button><button id="pqi">Iniciar fila</button><button id="pqs" class="alt">Parar</button></div>
@@ -3151,8 +3152,7 @@ $('pap').onclick=()=>applyPrompt($('pt').value);
 function limpaTudo(){
  try{stopTTS()}catch(e){}
  try{au.pause()}catch(e){}
- const old=au.currentSrc||au.src||'';au.removeAttribute('src');try{au.load()}catch(e){}
- if(/^blob:/.test(old)){try{URL.revokeObjectURL(old)}catch(e){}}
+ au.removeAttribute('src');try{au.load()}catch(e){}
  try{$('file').value=''}catch(e){}
  window.__VOZM=null;window.__VOZMAP={};VMID=0;VMOK=false;
  try{window.__vozLimpa&&window.__vozLimpa()}catch(e){}
@@ -3272,6 +3272,13 @@ const splitBatch=t=>{const src=TXT(t).replace(/\r/g,'').replace(/^[ \t]*```[\w-]
    else if(hasH&&i===0)return;
    x=x.trim();if(x)out.push(x)})});
  return out};
+/* Ficheiro com pedidos curtos (sem #ANDALA e sem ---): cada bloco separado por linha em branco, ou cada linha/número, é um vídeo */
+const splitPedidos=t=>{const s=String(t||'').replace(/\r/g,'').replace(/^\uFEFF/,'').trim();if(!s)return[];
+ let b=s.split(/\n[ \t]*\n+/).map(x=>x.trim()).filter(Boolean);
+ if(b.length===1)b=s.split('\n').map(x=>x.replace(/^\s*(?:\d+[.)]|[-*•])\s+/,'').trim()).filter(Boolean);
+ else b=b.map(x=>x.replace(/^\s*\d+[.)]\s+/,'').replace(/\s*\n+\s*/g,' ').trim());
+ return b.filter(x=>x.length>=3)};
+const splitAny=t=>{const s=TXT(t);if(/^[ \t]*#ANDALA\s*v?\d/im.test(s)||/^[ \t]*-{3,}[ \t]*$/m.test(s))return splitBatch(s);return splitPedidos(s)};
 /* leitor de ficheiros: .txt .md .json .html .pdf (o PDF usa o pdf.js guardado em /vendor, funciona offline) */
 (function(){
  function htmlText(h,opt){const d=new DOMParser().parseFromString(h,'text/html');d.querySelectorAll('script,style,noscript,template').forEach(e=>e.remove());
@@ -3309,16 +3316,16 @@ const splitBatch=t=>{const src=TXT(t).replace(/\r/g,'').replace(/^[ \t]*```[\w-]
 const QLB={espera:'aguardando',gerando:'gerando agora',pronto:'pronto',erro:'erro',parado:'parado'};
 function renderQueue(){const ol=$('pql');ol.textContent='';if(!QUEUE.length){const li=document.createElement('li');li.className='mut';li.textContent='A fila está vazia. Cole os prompts e toque em Montar fila.';ol.append(li);return}
  QUEUE.forEach((q,i)=>{const li=document.createElement('li');li.className='rp rp-'+(q.st==='pronto'?'ok':q.st==='erro'?'er':q.st==='gerando'?'df':'wr');li.textContent=(i+1)+'. '+q.titulo+' · '+QLB[q.st]+(q.msg?' · '+q.msg:'');ol.append(li)})}
-function montarFila(){const src=$('pqt').value.trim()?$('pqt').value:$('pt').value;const parts=splitBatch(src);QUEUE=parts.map(t=>{const P=parsePrompt(t);return{text:t,st:'espera',msg:'',titulo:(P.cfg.tema||'sem tema')+' ('+(isAuto(P.cfg.canal)?'canal automático':P.cfg.canal)+')'}});renderQueue();
+function montarFila(){const src=$('pqt').value.trim()?$('pqt').value:$('pt').value;const parts=splitAny(src);QUEUE=parts.map(t=>{if(!/^[ \t]*#ANDALA\s*v?\d/i.test(t))return{text:t,st:'espera',msg:'',titulo:t.replace(/\s+/g,' ').slice(0,52)+(t.length>52?'…':'')};const P=parsePrompt(t);return{text:t,st:'espera',msg:'',titulo:(P.cfg.tema||'sem tema')+' ('+(isAuto(P.cfg.canal)?'canal automático':P.cfg.canal)+')'}});renderQueue();
  $('st').textContent=QUEUE.length?'Fila montada com '+QUEUE.length+' prompt'+(QUEUE.length>1?'s':'')+'. Toque em Iniciar fila.':'Não encontrei prompts. Separe cada prompt com uma linha de três hífens (---).'}
 $('pqfb').onclick=()=>$('pqf').click();
 $('pqf').onchange=async function(){const fs=[].slice.call(this.files||[]),st=$('pqfs');if(!fs.length)return;st.textContent='A ler '+fs.length+' ficheiro(s)…';
- try{const t=await window.readManyFiles(fs),n=splitBatch(t).length;if(!n){st.textContent='Não encontrei nenhum prompt (#ANDALA v1 … @fim) em '+fs.map(f=>f.name).join(', ')+'.';this.value='';return}
+ try{const t=await window.readManyFiles(fs),n=splitAny(t).length;if(!n){st.textContent='Não encontrei nenhum prompt (#ANDALA v1 … @fim) em '+fs.map(f=>f.name).join(', ')+'.';this.value='';return}
   $('pqt').value=t;montarFila();st.textContent='✔ '+n+(n>1?' prompts':' prompt')+' em '+fs.map(f=>f.name).join(', ')+'. Escolha o modo e toque em Iniciar fila.'}
  catch(e){st.textContent='Não consegui ler o ficheiro: '+(e&&e.message||e)}this.value=''};
 $('ptfb').onclick=()=>$('ptf').click();
 $('ptf').onchange=async function(){const fs=[].slice.call(this.files||[]),st=$('ptfs');if(!fs.length)return;st.textContent='A ler…';
- try{const t=await window.readManyFiles(fs),parts=splitBatch(t);if(!parts.length){st.textContent='Ficheiro vazio.';this.value='';return}
+ try{const t=await window.readManyFiles(fs),parts=splitAny(t);if(!parts.length){st.textContent='Ficheiro vazio.';this.value='';return}
   if(parts.length===1){$('pt').value=parts[0];$('pt').dispatchEvent(new Event('input',{bubbles:true}));st.textContent='✔ Prompt carregado. Toque em Aplicar.'}
   else{$('pqt').value=t;const d=$('lote');if(d)d.open=true;montarFila();st.textContent='✔ Encontrei '+parts.length+' prompts: coloquei na Fila em lote, abaixo.';d&&d.scrollIntoView({behavior:'smooth',block:'center'})}}
  catch(e){st.textContent='Não consegui ler o ficheiro: '+(e&&e.message||e)}this.value=''};
@@ -3835,6 +3842,15 @@ window.__alinha=alinhaPausas;
   if(ok&&au2.checked){await gerar();if(/pronta/.test(st.textContent))ds.textContent='Pronto: roteiro, cenas e voz aplicados. Toque em Tocar ou em Gerar vídeo.'}
  }
  if(bd)bd.onclick=dirige;
+ /* "Criar com IA" sem tocar na tela: usado pela Fila em lote (pedido curto -> prompt completo com roteiro e cenas) */
+ window.__criaPrompt=async function(pedido){
+  var ac=new AbortController(),to=setTimeout(function(){ac.abort()},170000),r;
+  try{r=await fetch('/api/direct',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:E.code,pedido:String(pedido||'').trim()}),signal:ac.signal})}
+  catch(e){clearTimeout(to);throw Object.assign(new Error((e&&e.name==='AbortError')?'A IA demorou demais.':'Sem ligação com a IA.'),{kind:'temp'})}
+  clearTimeout(to);
+  if(!r.ok){var j0=null;try{j0=await r.json()}catch(e){}throw Object.assign(new Error((j0&&j0.erro)||('Erro '+r.status)),{kind:r.status===429?'cota':(r.status>=500?'temp':'fatal')})}
+  var j=await r.json();if(!j||!j.prompt)throw Object.assign(new Error('A IA não devolveu o roteiro.'),{kind:'temp'});
+  return j.prompt};
 
  var cs=$('cxSel'),cu=$('cxUse');
  if(cs&&cu&&typeof CENX!=='undefined'){var o0=document.createElement('option');o0.value='';o0.textContent='Cenário normal do canal';cs.appendChild(o0);
@@ -4657,11 +4673,26 @@ function stepAsk(j){
  row.append(btn('▶ Gerar o próximo','',()=>{box.hidden=true;stepNext()}),btn('■ Parar aqui','alt',()=>{box.hidden=true;SEQ.on=false;wakeOff();toast('Fila parada. Toque em Iniciar fila para continuar de onde parou.')}));
  box.append(row);try{box.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}beep();sysNotify('Vídeo pronto. Posso gerar o próximo?');
 }
+let AICH=Promise.resolve();
+function launchItem(it,auto){
+ const go=()=>{if(!SEQ||!SEQ.on)return;enqueue({prompt:it.text,title:it.titulo,auto:auto,batch:SEQ.bid,silent:true,vozIA:q('rqvoz').checked,item:it,onEnd:j=>window.__pqItemEnd(it,j)})};
+ if(/^[ \t]*#ANDALA\s*v?\d/i.test(it.text)||!q('pqia').checked||typeof window.__criaPrompt!=='function'){go();return}
+ const bid=SEQ.bid,pause=ms=>new Promise(r=>setTimeout(r,ms));
+ AICH=AICH.then(async()=>{
+  for(let t=0;;t++){
+   if(!SEQ||!SEQ.on||SEQ.bid!==bid||it.st!=='gerando')return;
+   try{it.msg='a IA cria o roteiro e as cenas…';renderQueue();
+    const pr=await window.__criaPrompt(it.orig||it.text);it.orig=it.orig||it.text;it.text=pr;it.msg='roteiro criado: voz e vídeo na fila';renderQueue();go();return}
+   catch(e){const cota=e&&e.kind==='cota',max=cota?100:4;
+    if(!e||e.kind==='fatal'||t>=max){window.__pqItemEnd(it,{st:'err',msg:(e&&e.message)||'A IA não criou o roteiro.'});return}
+    it.msg=cota?'limite da IA: nova tentativa em 3 min':'erro temporário: nova tentativa…';renderQueue();await pause(cota?180000:20000)}}
+ }).catch(()=>{});
+}
 function stepNext(){
  const it=QUEUE.find(x=>x.st==='espera');
  if(!it){finishNotice();return}
  it.st='gerando';it.msg='na fila de vídeos';renderQueue();
- enqueue({prompt:it.text,title:it.titulo,auto:false,batch:SEQ.bid,silent:true,vozIA:q('rqvoz').checked,item:it,onEnd:j=>window.__pqItemEnd(it,j)});
+ launchItem(it,false);
 }
 const WIN=6;
 function feedAuto(){
@@ -4670,7 +4701,7 @@ function feedAuto(){
  for(const it of QUEUE){
   if(run>=WIN)break;if(it.st!=='espera')continue;
   it.st='gerando';it.msg='na fila de vídeos';run++;n++;
-  enqueue({prompt:it.text,title:it.titulo,auto:true,batch:SEQ.bid,silent:true,vozIA:q('rqvoz').checked,item:it,onEnd:j=>window.__pqItemEnd(it,j)});
+  launchItem(it,true);
  }
  if(n)renderQueue();return n}
 window.__AN={beep:beep,sysNotify:sysNotify,wakeOn:wakeOn,wakeOff:wakeOff};
