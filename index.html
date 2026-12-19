@@ -5553,11 +5553,11 @@ function gerarImg(i){var s=S.scenes[i];
  .then(function(r){s.svg='<!--AI:'+r.key+'-->';s.bad=false;s.lay=null;s.layP=null;S.dirty=true})}
 function gerarSvg(i){if(!$('viImg').checked||Date.now()<IMGOFF)return gerarSvgOrig(i);
  return gerarImg(i).catch(function(e){if(AndalaImg.fatal(e))IMGOFF=Date.now()+180000;
-  var t='Imagem IA indisponível'+(e&&e.message?' ('+String(e.message).slice(0,150)+')':'')+'. Usei o desenho por código nesta cena.';imgMsg(t,true);msg(t,'bad');return gerarSvgOrig(i)})}
+  var t='Imagem IA indisponível'+(e&&e.message?' ('+String(e.message).slice(0,400)+')':'')+'. Usei o desenho por código nesta cena.';imgMsg(t,true);msg(t,'bad');return gerarSvgOrig(i)})}
 $('viImgT').onclick=function(){var b=this;b.disabled=true;imgMsg('A testar (pode levar até 20 s)…');var t0=Date.now();
  AndalaImg.gen('A red apple on a rustic wooden table, soft morning light, cinematic, shallow depth of field, '+$('viIs').value+' style',{w:384,h:672,seed:7}).then(function(r){
   var th=$('viImgTh');th.src=URL.createObjectURL(r.blob);th.hidden=false;imgMsg('✔ Funcionou em '+Math.round((Date.now()-t0)/100)/10+' s'+(r.cache?' (da memória)':'')+(r.blob._m?' · via '+r.blob._m:'')+'. Pode ligar "Imagens IA".')})
- .catch(function(e){imgMsg('✖ '+String((e&&e.message)||e).slice(0,260),true)}).then(function(){b.disabled=false})};
+ .catch(function(e){imgMsg('✖ '+String((e&&e.message)||e).slice(0,900),true)}).then(function(){b.disabled=false})};
 try{var iv=JSON.parse(localStorage.getItem('andala.img.v1')||'{}');if(iv.on)$('viImg').checked=true;if(iv.st)$('viIs').value=iv.st}catch(e){}
 ['viImg','viIs'].forEach(function(id){$(id).addEventListener('change',function(){try{localStorage.setItem('andala.img.v1',JSON.stringify({on:$('viImg').checked,st:$('viIs').value}))}catch(e){}})});
 function comRetry(f,rotulo,tk){var n=0;return(function t(){return f().catch(function(e){if(tk!==S.tok)throw e;
