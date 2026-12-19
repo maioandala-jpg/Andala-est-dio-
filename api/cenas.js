@@ -122,7 +122,7 @@ function textoDe(json) {
 async function roteiro(b, res) {
   const tema = cut(b.tema, 400).trim();
   if (tema.length < 3) return erro(res, 400, 'Escreva o tema do vídeo.');
-  const n = Math.max(4, Math.min(16, parseInt(b.n, 10) || 10));
+  const n = Math.max(4, Math.min(30, parseInt(b.n, 10) || 10));
   const idioma = cut(b.idioma || 'português', 30).replace(/[^\p{L} -]/gu, '') || 'português';
   const user = 'Topic: ' + tema + '\nNarration language: ' + idioma + '\nNumber of lines (scenes): ' + n + (b.sons ? '\n' + CODIGOS : '');
   const payload = {
@@ -192,7 +192,7 @@ async function cena(b, res) {
 
 async function momentos(b, res) {
   const linhas = Array.isArray(b.linhas) ? b.linhas.slice(0, 60).map(x => cut(x, 300)) : [];
-  const n = Math.max(2, Math.min(8, parseInt(b.n, 10) || 4));
+  const n = Math.max(2, Math.min(14, parseInt(b.n, 10) || 4));
   if (linhas.length < 6) return erro(res, 400, 'Roteiro curto demais para escolher momentos.');
   const sistema = 'You edit short vertical videos with a talking presenter. Viewers get bored during long explanations, so you choose which narration lines deserve a full-screen illustrative image for a few seconds before returning to the presenter. Choose lines that are explanations, abstract ideas, examples, lists, comparisons or numbers (things that are easy to picture). NEVER choose index 0 or 1 (the hook), the last two lines (call to action), or two neighbouring lines. Spread the choices evenly across the video. Answer ONLY with JSON, no markdown: {"indices":[...]} with 0-based indices, ascending.';
   const user = 'Choose exactly ' + n + ' lines.\n' + linhas.map((l, i) => i + ': ' + l.replace(/\*/g, '')).join('\n');
@@ -215,6 +215,44 @@ async function momentos(b, res) {
   res.end(JSON.stringify({ indices: idx }));
 }
 
+/* ---- descrições de imagem para o FLUX (uma chamada para o vídeo todo, com estilo e personagens consistentes) ---- */
+const IMG_ESTILOS = {
+  foto: 'ultra-detailed cinematic photograph, realistic, natural light, shallow depth of field, sharp focus, rich colors',
+  '3d': 'high quality 3D animated movie render, soft global illumination, vibrant colors, polished materials',
+  anime: 'high quality anime illustration, clean line art, vibrant colors, detailed background, cinematic lighting',
+  pintura: 'rich digital painting, painterly brush strokes, dramatic lighting, concept art, highly detailed',
+  cartoon: 'clean flat vector illustration, bold shapes, limited vibrant palette, friendly style',
+  noir: 'dramatic low-key cinematic lighting, moody, high contrast, film still, deep shadows'
+};
+const IMG_FIM = ', vertical 9:16 composition, main subject centered, clear empty space at the top and the bottom for captions, no text, no letters, no logos, no watermark';
+async function prompts(b, res) {
+  const linhas = Array.isArray(b.linhas) ? b.linhas.slice(0, 40).map(x => cut(x, 400).replace(/\*/g, '')) : [];
+  if (!linhas.length) return erro(res, 400, 'Faltam as frases.');
+  const est = IMG_ESTILOS[b.estilo] ? b.estilo : 'foto';
+  const fundo = !!b.fundo;
+  const sistema = fundo
+    ? 'You write ONE text-to-image prompt (English, 40-60 words) for an empty BACKGROUND PLATE of a vertical 9:16 video where a talking presenter will be placed in front, in the lower middle. The place must match the description. No people, no text. Calm composition, soft depth, the center and lower half not too busy, slightly darker lower third. Answer ONLY JSON: {"prompts":["..."]}.'
+    : 'You write text-to-image prompts (English, 35-55 words each) for a vertical 9:16 short video, ONE prompt per narration line, in order. First imagine a short visual bible (recurring subject, setting, color palette, time of day, mood) and keep it consistent across the prompts so the images look like one video. Each prompt must show a concrete visual of the MEANING of its line: a clear main subject, setting, light, camera angle. Never write text, letters, numbers, logos, flags with writing or brand names. Do not name real people or celebrities and avoid identifiable faces; prefer people seen from behind, silhouettes, hands, objects, places and symbols when a person is not essential. Keep it safe for all ages. Answer ONLY JSON: {"prompts":["...", ...]} with exactly one prompt per line, in the same order.';
+  const user = (b.tema ? 'Video topic: ' + cut(b.tema, 300) + '\n' : '') + (fundo ? 'Background to describe: ' + linhas[0] : 'Narration lines (' + linhas.length + '):\n' + linhas.map((l, i) => (i + 1) + '. ' + l).join('\n'));
+  const payload = {
+    systemInstruction: { parts: [{ text: sistema }] },
+    contents: [{ role: 'user', parts: [{ text: user }] }],
+    generationConfig: { temperature: 0.7, maxOutputTokens: 6000 }
+  };
+  const out = await chamar(modeloTexto(), payload, temTexto, true);
+  if (!out.ok) return erro(res, out.tipo === 'cota' ? 429 : out.tipo === 'tempo' ? 504 : 502, textoErro(out));
+  const t = textoDe(out.json), i = t.indexOf('{'), j = t.lastIndexOf('}');
+  let o = null;
+  try { o = JSON.parse(t.slice(i, j + 1)); } catch (e) { o = null; }
+  let ps = o && Array.isArray(o.prompts) ? o.prompts.map(x => cut(x, 700).trim()) : [];
+  if (!ps.length || (!fundo && ps.length < linhas.length)) return erro(res, 502, 'A IA não devolveu as descrições das imagens. Tente de novo.');
+  ps = ps.slice(0, fundo ? 1 : linhas.length).map(p => p.replace(/[.,;\s]+$/, '') + ', ' + IMG_ESTILOS[est] + IMG_FIM);
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(JSON.stringify({ prompts: ps }));
+}
+
 async function tratar(req, res) {
   if (req.method !== 'POST') return erro(res, 405, 'Método não permitido.');
   if (!chaves().length) return erro(res, 500, 'O servidor ainda não tem chave do Gemini: crie GEMINI_API_KEY na Vercel e faça Redeploy.');
@@ -226,16 +264,11 @@ async function tratar(req, res) {
   if (b.modo === 'roteiro') return roteiro(b, res);
   if (b.modo === 'cena') return cena(b, res);
   if (b.modo === 'momentos') return momentos(b, res);
+  if (b.modo === 'prompts') return prompts(b, res);
   return erro(res, 400, 'Modo inválido.');
 }
 
 module.exports = async (req, res) => {
-  // CORS: permite o app (APK/WebView) chamar esta API
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
-
   try { await tratar(req, res); }
   catch (e) {
     console.error('cenas.js falhou:', e);
