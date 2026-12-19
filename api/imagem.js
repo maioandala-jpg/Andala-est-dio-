@@ -68,7 +68,7 @@ async function gerar(p, w, h, seed) {
       try { o = await tentar(m, tk, p, w, h, seed, Math.min(resta, 28000)); }
       catch (e) { o = { ok: false, status: 504, msg: /timeout|abort/i.test(String(e && e.name || e)) ? 'demorou demais' : String((e && e.message) || e).slice(0, 100) }; }
       if (o.ok) { BOM = m.nome; o.metodo = m.nome; return o; }
-      falhas.push(m.nome + ' ' + o.status + (o.msg ? ' (' + o.msg.slice(0, 70) + ')' : ''));
+      falhas.push(m.nome + ' ' + o.status + (o.msg ? ' (' + o.msg.slice(0, 110) + ')' : ''));
       if (o.status === 401 || o.status === 403) return { ok: false, tipo: 'chave', status: 401, falhas };
       if (o.status === 402 || o.status === 429) return { ok: false, tipo: 'cota', status: 429, falhas };
       if (o.status === 503 && t === 0) { await new Promise(r => setTimeout(r, Math.min(9000, Math.max(2500, (o.espera || 4) * 1000)))); continue; }
