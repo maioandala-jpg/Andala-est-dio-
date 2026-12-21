@@ -494,6 +494,7 @@ body{background:#101619}
 <select id="viEst" aria-label="Estilo visual"><option value="c">Cartoon plano</option><option value="p">Pixel art</option><option value="a">Anime simples</option></select>
 <select id="viVz" aria-label="Voz"></select></div>
 <div class="f"><label><input id="viImg" type="checkbox"> 🖼 Imagens IA (FLUX, muito mais qualidade)</label><select id="viIs" aria-label="Estilo das imagens"><option value="foto">Foto realista</option><option value="3d">3D animado</option><option value="anime">Anime</option><option value="pintura">Pintura digital</option><option value="cartoon">Cartoon</option><option value="noir">Dramático (noir)</option></select><button id="viImgT" type="button" class="alt">Testar imagem</button></div>
+<div class="f"><select class="imgsrc" aria-label="Fonte das imagens"><option value="auto">Fonte: automática</option><option value="cloudflare">Fonte: Cloudflare (rápida)</option><option value="pollinations">Fonte: Pollinations (lenta)</option></select></div>
 <small id="viImgMsg" role="status" aria-live="polite">Ligado: cada cena vira uma imagem IA (grátis, com limite). Se a cota acabar, o estúdio usa o desenho por código sozinho.</small><img id="viImgTh" alt="" hidden style="max-width:120px;border-radius:10px">
 <div class="f"><button id="viRot" type="button">✨ Criar roteiro com IA</button></div>
 </section>
@@ -771,7 +772,7 @@ body{background:#101619}
    <div class="f"><label class="b alt">Imagem ou vídeo<input id="med" type="file" accept="image/*,video/*" multiple></label><select id="mm" aria-label="Onde mostrar"><option value="full">Tela cheia com transições</option><option value="smart">Inteligente: ilustrações da IA (4 a 5 momentos)</option><option value="mini">Só na mini tela</option></select></div>
    <div id="smBox" class="f" hidden style="flex-direction:column;align-items:stretch"><small>A IA escolhe os momentos de explicação, desenha as ilustrações e o vídeo alterna: avatar, imagem, avatar. Substitui as mídias carregadas.</small>
     <div class="f"><select id="smN" aria-label="Quantidade de ilustrações"><option value="3">3 ilustrações</option><option value="4">4 ilustrações</option><option value="5">5 ilustrações</option><option value="6" selected>6 ilustrações</option><option value="8">8 ilustrações</option><option value="10">10 ilustrações</option><option value="12">12 ilustrações</option><option value="14">14 ilustrações</option></select><select id="smSt" aria-label="Estilo das ilustrações"><option value="c">Cartoon plano</option><option value="p">Pixel art</option><option value="a">Anime simples</option></select></div>
-    <div class="f"><label><input id="smFx" type="checkbox" checked> 🖼 Imagens IA (FLUX)</label><select id="smIs" aria-label="Estilo das imagens IA"><option value="foto">Foto realista</option><option value="3d">3D animado</option><option value="anime">Anime</option><option value="pintura">Pintura digital</option><option value="cartoon">Cartoon</option><option value="noir">Dramático (noir)</option></select></div>
+    <div class="f"><label><input id="smFx" type="checkbox" checked> 🖼 Imagens IA (FLUX)</label><select class="imgsrc" aria-label="Fonte das imagens"><option value="auto">Fonte: automática</option><option value="cloudflare">Fonte: Cloudflare (rápida)</option><option value="pollinations">Fonte: Pollinations (lenta)</option></select><select id="smIs" aria-label="Estilo das imagens IA"><option value="foto">Foto realista</option><option value="3d">3D animado</option><option value="anime">Anime</option><option value="pintura">Pintura digital</option><option value="cartoon">Cartoon</option><option value="noir">Dramático (noir)</option></select></div>
     <button id="smGo" type="button">✨ Gerar ilustrações com IA</button><small id="smMsg" role="status" aria-live="polite"></small></div>
    <div id="bgBox" class="f" style="flex-direction:column;align-items:stretch"><small>🖼 Fundo do cenário com IA: gera uma imagem de fundo (sem pessoas) e o avatar fica à frente, como num estúdio real.</small>
     <div class="f"><input id="bgTx" type="text" placeholder="Descreva o lugar (vazio = usa o tema do roteiro)" aria-label="Descrição do fundo"><select id="bgIs" aria-label="Estilo do fundo"><option value="foto">Foto realista</option><option value="3d">3D animado</option><option value="anime">Anime</option><option value="pintura">Pintura digital</option><option value="cartoon">Cartoon</option><option value="noir">Dramático (noir)</option></select></div>
@@ -5171,7 +5172,7 @@ drawLib();refresh();
 <script>
 /* ===== Imagens IA (FLUX.1-schnell via /api/imagem): fila, cache no telefone e erros claros ===== */
 window.AndalaImg=(function(){'use strict';
-var Q=0,WQ=[],MAX=2,GAP=0,ST={ok:null,modelo:'',metodo:null};
+var Q=0,WQ=[],MAX=2,GAP=0,FONTE=(function(){try{return localStorage.getItem('andala.imgsrc')||'auto'}catch(e){return 'auto'}})(),ST={ok:null,modelo:'',metodo:null};
 function code(){try{var s=JSON.parse(localStorage.getItem('andala.vozia.v1')||'{}');return String(s.code||'')}catch(e){return ''}}
 function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
 function db(){return new Promise(function(ok,no){try{var r=indexedDB.open('andala-img',1);r.onupgradeneeded=function(){r.result.createObjectStore('i')};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}}catch(e){no(e)}})}
@@ -5181,9 +5182,9 @@ function slot(){return new Promise(function(r){if(Q<MAX){Q++;r()}else WQ.push(r)
 function free(){var go=function(){Q--;var n=WQ.shift();if(n){Q++;n()}};if(GAP)setTimeout(go,GAP);else go()}
 function fail(r,j){var e=new Error((j&&j.erro)||('Erro '+r.status));e.status=r.status;e.tipo=j&&j.tipo;return e}
 function post(p,w,h,seed){var ac=new AbortController(),to=setTimeout(function(){ac.abort()},70000);
- return fetch('/api/imagem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code(),prompt:p,w:w,h:h,seed:seed}),signal:ac.signal}).then(function(r){clearTimeout(to);
+ return fetch('/api/imagem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code(),prompt:p,w:w,h:h,seed:seed,fonte:FONTE}),signal:ac.signal}).then(function(r){clearTimeout(to);
   if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){throw fail(r,j)});
-  var m=r.headers.get('X-Andala-Metodo');if(m==='pollinations'){MAX=1;GAP=46000}else{GAP=0;MAX=2}return r.blob().then(function(b){b._m=m;return b})},function(e){clearTimeout(to);throw e})}
+  var m=r.headers.get('X-Andala-Metodo');if(m==='pollinations'){MAX=1;GAP=46000}else{GAP=0;MAX=2}var fa=r.headers.get('X-Andala-Falhas');return r.blob().then(function(b){b._m=m;b._f=fa?decodeURIComponent(fa):'';return b})},function(e){clearTimeout(to);throw e})}
 function gen(p,o){o=o||{};var w=o.w||720,h=o.h||1280,seed=o.seed||0,k='i'+hash(p+'|'+w+'x'+h+'|'+seed);
  return get(k).then(function(b){if(b)return{key:k,blob:b,cache:true};
   return slot().then(function(){var n=0;return (function t(){return post(p,w,h,seed).then(function(bl){return bl},function(e){
@@ -5194,8 +5195,11 @@ function prompts(lines,o){o=o||{};var ac=new AbortController(),to=setTimeout(fun
  return fetch('/api/cenas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({modo:'prompts',linhas:lines,tema:o.tema||'',estilo:o.estilo||'foto',fundo:!!o.fundo,code:code()}),signal:ac.signal}).then(function(r){clearTimeout(to);
   if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){throw fail(r,j)});return r.json()},function(e){clearTimeout(to);throw e})}
 function estado(){return fetch('/api/imagem').then(function(r){return r.json()}).then(function(j){ST.ok=!!j.ok;ST.modelo=j.modelo;ST.metodo=j.metodo;return ST}).catch(function(){ST.ok=false;return ST})}
+function fonte(v){if(v){FONTE=v;GAP=0;MAX=2;try{localStorage.setItem('andala.imgsrc',v)}catch(e){}[].forEach.call(document.querySelectorAll('select.imgsrc'),function(s){s.value=v})}return FONTE}
+function bind(){[].forEach.call(document.querySelectorAll('select.imgsrc'),function(s){s.value=FONTE;s.onchange=function(){fonte(s.value)}})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else setTimeout(bind,0);
 function fatal(e){return !!e&&(e.tipo==='chave'||e.tipo==='semchave'||e.tipo==='cota'||e.status===401||e.status===429)}
-return{gen:gen,get:get,put:put,img:img,prompts:prompts,estado:estado,code:code,hash:hash,fatal:fatal,ST:ST}})();
+return{gen:gen,fonte:fonte,bind:bind,get:get,put:put,img:img,prompts:prompts,estado:estado,code:code,hash:hash,fatal:fatal,ST:ST}})();
 </script>
 <script>
 (function(){
@@ -5556,7 +5560,7 @@ function gerarSvg(i){if(!$('viImg').checked||Date.now()<IMGOFF)return gerarSvgOr
   var t='Imagem IA indisponível'+(e&&e.message?' ('+String(e.message).slice(0,400)+')':'')+'. Usei o desenho por código nesta cena.';imgMsg(t,true);msg(t,'bad');return gerarSvgOrig(i)})}
 $('viImgT').onclick=function(){var b=this;b.disabled=true;imgMsg('A testar (pode levar até 60 s)…');var t0=Date.now();
  AndalaImg.gen('A red apple on a rustic wooden table, soft morning light, cinematic, shallow depth of field, '+$('viIs').value+' style',{w:384,h:672,seed:7}).then(function(r){
-  var th=$('viImgTh');th.src=URL.createObjectURL(r.blob);th.hidden=false;imgMsg('✔ Funcionou em '+Math.round((Date.now()-t0)/100)/10+' s'+(r.cache?' (da memória)':'')+(r.blob._m?' · via '+r.blob._m:'')+'. Pode ligar "Imagens IA".')})
+  var th=$('viImgTh');th.src=URL.createObjectURL(r.blob);th.hidden=false;imgMsg('✔ Funcionou em '+Math.round((Date.now()-t0)/100)/10+' s'+(r.cache?' (da memória)':'')+(r.blob._m?' · via '+r.blob._m:'')+(r.blob._f?' · antes falhou: '+r.blob._f:'')+'. Pode ligar "Imagens IA".')})
  .catch(function(e){imgMsg('✖ '+String((e&&e.message)||e).slice(0,900),true)}).then(function(){b.disabled=false})};
 try{var iv=JSON.parse(localStorage.getItem('andala.img.v1')||'{}');if(iv.on)$('viImg').checked=true;if(iv.st)$('viIs').value=iv.st}catch(e){}
 ['viImg','viIs'].forEach(function(id){$(id).addEventListener('change',function(){try{localStorage.setItem('andala.img.v1',JSON.stringify({on:$('viImg').checked,st:$('viIs').value}))}catch(e){}})});
