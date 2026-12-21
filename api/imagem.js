@@ -80,7 +80,7 @@ async function tentar(m, tk, p, w, h, seed, ms) {
   return { ok: false, status: r.status, msg, espera: j && j.estimated_time };
 }
 
-async function gerar(p, w, h, seed) {
+async function gerar(p, w, h, seed, fonte) {
   let espera = false;
   const fim = Date.now() + 52000, falhas = [], prov = String(process.env.HF_IMG_PROVIDER || '').toLowerCase();
   const passos = [];
@@ -92,7 +92,8 @@ async function gerar(p, w, h, seed) {
     ms.forEach(m => passos.push({ nome: m.nome, f: t => tentar(m, token(), p, w, h, seed, t) }));
   }
   if (String(process.env.POLLINATIONS || '').toLowerCase() !== 'off') passos.push({ nome: 'pollinations', f: t => tentarPol(p, seed, t) });
-  if (BOM && passos.length > 1) passos.sort((a, b) => (b.nome === BOM) - (a.nome === BOM));
+  if (fonte === 'cloudflare' || fonte === 'pollinations') { const f = passos.filter(x => x.nome === fonte); passos.length = 0; f.forEach(x => passos.push(x)); if (!f.length) return { ok: false, tipo: 'semchave', status: 500, falhas: [fonte === 'cloudflare' ? 'cloudflare: o servidor não tem CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_API_TOKEN (ou falta o Redeploy)' : 'pollinations desligada (POLLINATIONS=off)'] }; }
+  else if (BOM && passos.length > 1) passos.sort((a, b) => (b.nome === BOM) - (a.nome === BOM));
   for (const ps of passos) {
     for (let t = 0; t < 2; t++) {
       const resta = fim - Date.now();
@@ -100,7 +101,7 @@ async function gerar(p, w, h, seed) {
       let o;
       try { o = await ps.f(Math.min(resta, 30000)); }
       catch (e) { o = { ok: false, status: 504, msg: /timeout|abort/i.test(String(e && e.name || e)) ? 'demorou demais' : String((e && e.message) || e).slice(0, 100) }; }
-      if (o.ok) { BOM = ps.nome; o.metodo = ps.nome; return o; }
+      if (o.ok) { BOM = ps.nome; o.metodo = ps.nome; o.falhas = falhas; return o; }
       falhas.push(ps.nome + ' ' + o.status + (o.msg ? ' (' + o.msg.slice(0, 110) + ')' : ''));
       if ((o.status === 402 || o.status === 429) && ps.nome !== 'cloudflare' && ps.nome !== 'pollinations') HFOFF = Date.now() + 600000;
       if (o.pol && (o.status === 402 || o.status === 429)) { espera = true; break; }
@@ -129,7 +130,8 @@ module.exports = async (req, res) => {
     const prompt = String(b.prompt || '').replace(/\u0000/g, '').trim().slice(0, 900);
     if (prompt.length < 3) return json(res, 400, { erro: 'Falta a descrição da imagem.' });
     const w = snap(b.w || 720), h = snap(b.h || 1280), seed = Math.abs(parseInt(b.seed, 10) || 0) % 2147483647 || Math.floor(Math.random() * 2147483647);
-    const o = await gerar(prompt, w, h, seed);
+    const fonte = String(b.fonte || 'auto').toLowerCase();
+    const o = await gerar(prompt, w, h, seed, fonte);
     if (!o.ok) {
       const txt = o.tipo === 'chave' ? 'O serviço de imagens recusou a chave. Confira CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_API_TOKEN (permissão Workers AI) e faça Redeploy.'
         : o.tipo === 'espera' ? 'O serviço gratuito (Pollinations) só dá 1 imagem a cada 45 s. A aguardar e tentar de novo.'
@@ -141,6 +143,7 @@ module.exports = async (req, res) => {
     res.setHeader('Content-Type', o.tipo || 'image/jpeg');
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Andala-Metodo', o.metodo);
+    if (o.falhas && o.falhas.length) res.setHeader('X-Andala-Falhas', encodeURIComponent(o.falhas.join('; ').slice(0, 400)));
     res.end(o.buf);
   } catch (e) {
     console.error('imagem.js falhou:', e);
