@@ -10,7 +10,7 @@
 const crypto = require('crypto');
 const token = () => String(process.env.HF_TOKEN || process.env.HUGGINGFACE_API_KEY || process.env.HF_API_KEY || process.env.HUGGING_FACE_HUB_TOKEN || '').replace(/^["']|["']$/g, '').trim();
 const modelo = () => String(process.env.HF_IMG_MODEL || 'black-forest-labs/FLUX.1-schnell').trim();
-const cfId = () => String(process.env.CLOUDFLARE_ACCOUNT_ID || process.env.CF_ACCOUNT_ID || '').trim();
+const cfId = () => { const v = String(process.env.CLOUDFLARE_ACCOUNT_ID || process.env.CF_ACCOUNT_ID || '').trim(); const m = v.match(/[0-9a-f]{32}/i); return m ? m[0] : v; }; // aceita também texto colado por engano: usa só os 32 caracteres do Account ID
 const cfTk = () => String(process.env.CLOUDFLARE_API_TOKEN || process.env.CF_API_TOKEN || '').replace(/^["']|["']$/g, '').trim();
 const temCF = () => !!(cfId() && cfTk());
 let BOM = null, HFOFF = 0; // nome do método que funcionou por último (vale enquanto a instância estiver ativa)
@@ -30,11 +30,11 @@ const METODOS = [
     le: async (r, j) => j && j.data && j.data[0] ? (j.data[0].b64_json ? b64(j.data[0].b64_json) : j.data[0].url || null) : null }
 ];
 
-async function tentarCF(p, seed, ms) {
+async function tentarCF(p, varia, ms) {
   const r = await fetch('https://api.cloudflare.com/client/v4/accounts/' + encodeURIComponent(cfId()) + '/ai/run/@cf/black-forest-labs/flux-1-schnell', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + cfTk(), 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prompt: p.slice(0, 2000), steps: 4, seed }),
+    body: JSON.stringify({ prompt: p.slice(0, 2000) + (varia ? ', alternative composition and different angle, variation ' + (varia % 97) : ''), steps: 4 }),
     signal: AbortSignal.timeout(ms)
   });
   const txt = await r.text().catch(() => '');
@@ -80,11 +80,11 @@ async function tentar(m, tk, p, w, h, seed, ms) {
   return { ok: false, status: r.status, msg, espera: j && j.estimated_time };
 }
 
-async function gerar(p, w, h, seed, fonte) {
+async function gerar(p, w, h, seed, fonte, varia) {
   let espera = false;
   const fim = Date.now() + 52000, falhas = [], prov = String(process.env.HF_IMG_PROVIDER || '').toLowerCase();
   const passos = [];
-  if (temCF()) passos.push({ nome: 'cloudflare', f: ms => tentarCF(p, seed, ms) });
+  if (temCF()) passos.push({ nome: 'cloudflare', f: ms => tentarCF(p, varia, ms) });
   if (token() && Date.now() > HFOFF) {
     let ms = METODOS.slice();
     if (prov) ms = ms.filter(m => m.nome === prov);
@@ -131,7 +131,7 @@ module.exports = async (req, res) => {
     if (prompt.length < 3) return json(res, 400, { erro: 'Falta a descrição da imagem.' });
     const w = snap(b.w || 720), h = snap(b.h || 1280), seed = Math.abs(parseInt(b.seed, 10) || 0) % 2147483647 || Math.floor(Math.random() * 2147483647);
     const fonte = String(b.fonte || 'auto').toLowerCase();
-    const o = await gerar(prompt, w, h, seed, fonte);
+    const o = await gerar(prompt, w, h, seed, fonte, Math.abs(parseInt(b.seed, 10) || 0));
     if (!o.ok) {
       const txt = o.tipo === 'chave' ? 'O serviço de imagens recusou a chave. Confira CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_API_TOKEN (permissão Workers AI) e faça Redeploy.'
         : o.tipo === 'espera' ? 'O serviço gratuito (Pollinations) só dá 1 imagem a cada 45 s. A aguardar e tentar de novo.'
