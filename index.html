@@ -483,6 +483,7 @@ body{background:#101619}
 </section>
 <section class="panel" aria-label="Painel do estúdio">
  <div class="row" id="liteRow" style="justify-content:space-between;align-items:center;margin:0 0 6px"><small id="liteTx" style="opacity:.8"></small><button id="liteBtn" class="alt" type="button" style="padding:6px 10px;font-size:12px"></button></div>
+ <div class="row" id="marcaRow" style="justify-content:space-between;align-items:center;margin:0 0 6px;gap:8px"><label style="display:flex;align-items:center;gap:6px;font-size:12px;opacity:.85"><input type="checkbox" id="marcaOn"> Marca d'água</label><input id="marcaTx" type="text" maxlength="28" style="flex:1;min-width:0;padding:6px 8px;font-size:12px" placeholder="Andala Estúdio"></div>
  <div id="tabs" role="tablist" aria-label="Painel">
   <button role="tab" id="t6" aria-controls="p6" aria-label="Prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg><span>Prompt</span></button><button role="tab" id="t0" aria-controls="p0" aria-label="Roteiro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6M9 8h2"/></svg><span>Roteiro</span></button><button role="tab" id="t1" aria-controls="p1" aria-label="Canal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>Canal</span></button><button role="tab" id="t2" aria-controls="p2" aria-label="Cena"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span>Cena</span></button><button role="tab" id="t3" aria-controls="p3" aria-label="Voz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg><span>Voz</span></button><button role="tab" id="t4" aria-controls="p4" aria-label="Venda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.3"/></svg><span>Venda</span></button><button role="tab" id="t5" aria-controls="p5" aria-label="Exportar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>Exportar</span></button><button role="tab" id="t7" aria-controls="p7" aria-label="Vídeo ilustrado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/><path d="M7 3v2M12 3v2M17 3v2"/></svg><span>Ilustrado</span></button><button role="tab" id="t8" aria-controls="p8" aria-label="Assistir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l5 3-5 3z"/><path d="M8 20h8"/></svg><span>Assistir</span></button>
 </div>
@@ -1599,7 +1600,7 @@ function frame(t){
  else if(k>=0){const fs=ST[k]*dur,fe=(k+1<S.length?ST[k+1]:1)*dur;drawScene(k,T,fs,t,pl&&!hold,dur);caption(T,fs,fe-fs,k);drawCard(k,T,fs);overlays(k,T,T-fs,fe,fs,t,pl,dur)}
  else{try{CXCUR=(CXK[0]>=0&&CENX[CXK[0]])?CXK[0]:-1}catch(e){}narr(t,false,0,60);if(mcEffective()==='legacy'){if(SALE())drawBook(0,60,t,false);g.fillStyle='rgba(0,0,0,.3)';g.fillRect(0,0,W,H);g.shadowColor='rgba(0,0,0,.9)';g.shadowBlur=16;g.fillStyle='#f4efe6';g.font='800 40px Montserrat,sans-serif';g.textAlign='center';g.fillText('ESTÚDIO ANDALA',W/2,200);g.font='600 26px Montserrat,sans-serif';g.fillText(CH.idle,W/2,246,W-80);g.shadowBlur=0}}
  if(hold)impact();
- fx(t);if(CHID==='noticias')newsOverlay(k,T);g.restore();
+ fx(t);if(CHID==='noticias')newsOverlay(k,T);g.restore();try{window.AndalaMarca&&AndalaMarca(g,pl?T:t/1000)}catch(e){}
  if(rec)$('st').textContent='Gravando '+Math.round(T/dur*100)+'% — mantenha esta tela aberta';
  requestAnimationFrame(frame)}
 
@@ -5321,7 +5322,7 @@ function frame(T){var n=S.scenes.length,g=g2;g.fillStyle='#000';g.fillRect(0,0,W
   else{g.beginPath();g.arc(W/2,H/2,p*1100,0,Math.PI*2);g.clip()}
   drawScene(g,i,u);g.restore()}
  else drawScene(g,i,u);
- captions(g,s,u);miniDraw(g,s,u)}
+ captions(g,s,u);miniDraw(g,s,u);try{window.AndalaMarca&&AndalaMarca(g,T)}catch(e){}}
 function miniDraw(g,s,u){if(!$('viMini').checked||!window.__miniAvatar)return;var sz=parseInt($('viMs').value,10)||290,X=$('viMp').value==='l'?18:W-sz-18,Y=H-sz-40,ue=u-s.lead,sp=ue>=0&&ue<s.vd,en=s.env?envAt(s,ue):(sp?Math.abs(Math.sin(ue*9)*Math.sin(ue*3.1+1)):0);
  window.__miniAvatar(g,X,Y,sz,s.text,ue,Math.min(1,en*1.15),'#4fc3ff')}
 
@@ -6335,6 +6336,33 @@ on=true;mount();setInterval(sync,300);
  function set(v,fromA){a.value=v;b.value=v;try{localStorage.setItem(K,v)}catch(e){}}
  a.addEventListener('change',function(){set(a.value)});b.addEventListener('change',function(){set(b.value)});
 })();
+</script>
+<script>
+/* Marca d'água dinâmica: alterna entre baixo e cima (desliza suave). Vale para o preview e para o vídeo exportado. */
+(function(){
+ var K='andala.marca.v1',DEF={on:true,tx:'Andala Estúdio'};
+ function ld(){try{var o=JSON.parse(localStorage.getItem(K)||'null');return o&&typeof o==='object'?{on:o.on!==false,tx:String(o.tx||DEF.tx).slice(0,28)}:{on:DEF.on,tx:DEF.tx}}catch(e){return{on:DEF.on,tx:DEF.tx}}}
+ var C=ld();function sv(){try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}}
+ var STAY=5.5,MOVE=1.3,YB=1080,YT=170;/* segundos parada · segundos de deslize · y de baixo · y de cima (fora do chão do Shorts/TikTok) */
+ function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+ function pos(T){var P=STAY+MOVE,n=Math.floor(T/P),u=T-n*P,a=(n%2===0)?YB:YT,b=(n%2===0)?YT:YB;
+  return u<STAY?a:a+(b-a)*ease((u-STAY)/MOVE)}
+ window.AndalaMarca=function(g,T){
+  if(!C.on||!C.tx)return;T=+T||0;var W=720,y=pos(Math.max(0,T)),fi=Math.min(1,T/.8);
+  g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=.62*fi;g.textAlign='center';g.textBaseline='middle';
+  var t=C.tx.toUpperCase();g.font='700 25px Montserrat,system-ui,sans-serif';try{g.letterSpacing='5px'}catch(e){}
+  var w=g.measureText(t).width,x=W/2,r=9;
+  g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=10;g.fillStyle='#f4efe6';g.fillText(t,x+2.5,y);
+  g.shadowBlur=0;g.strokeStyle=g.fillStyle=GOLDM();g.lineWidth=2.2;
+  g.beginPath();g.moveTo(x-w/2-34,y);g.lineTo(x-w/2-16,y);g.moveTo(x+w/2+16,y);g.lineTo(x+w/2+34,y);g.stroke();
+  g.beginPath();g.arc(x-w/2-8,y,3,0,7);g.fill();g.beginPath();g.arc(x+w/2+13,y,3,0,7);g.fill();
+  try{g.letterSpacing='0px'}catch(e){}g.restore()};
+ function GOLDM(){try{return typeof GOLD==='string'?GOLD:'#f2a93b'}catch(e){return'#f2a93b'}}
+ function init(){var o=document.getElementById('marcaOn'),t=document.getElementById('marcaTx');if(!o||!t)return;
+  o.checked=C.on;t.value=C.tx;
+  o.onchange=function(){C.on=o.checked;sv()};
+  t.oninput=function(){C.tx=t.value.trim().slice(0,28)||DEF.tx;sv()}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 </script>
 <style id="liteCss">body.lite details.adv,body.lite details.more{display:none}body.lite.liteMore details.adv,body.lite.liteMore details.more{display:block}</style>
 <script>
