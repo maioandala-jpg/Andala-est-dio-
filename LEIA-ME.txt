@@ -251,3 +251,91 @@ ESTÚDIO ANDALA · PWA instalável e offline (com Andala estúdio.AI)
    Os downloads saem um a um (com pausa entre eles, para o navegador não bloquear). Cada item mostra: na fila, a guardar, guardado ou falhou,
    com o botão "⬇ de novo". O estúdio guarda na memória só os 2 últimos já guardados, para não encher o telemóvel.
    Se a gravação do MP4 falhar, o lote tenta de novo até 2 vezes antes de marcar erro e seguir para o próximo.
+
+17) v22l · VOZ COM IA SIMPLES (modelo da v22f)
+   - Aba Prompt: a voz volta a ser UMA só chamada ao Gemini (o mesmo formato do api/tts.js). Saiu o processo fala a fala com medição.
+     As legendas seguem o ritmo da voz, como na v22f.
+   - Também vale para cada vídeo da fila em lote (continua sempre a gerar a sua própria voz, regra da v22j).
+   - Com chaves salvas no aparelho, o pedido de voz agora tem o mesmo formato do servidor (antes era diferente).
+   - Novo: "Tom da voz com IA" (Natural, Animado, Calmo, Sério, Misterioso, Energético, Alegre), na aba Prompt > Voz do vídeo.
+   - Novo: no limite da cota (429) o app espera 10, 20, 30 e 40 s e tenta de novo sozinho, com contagem.
+   - Novo: mesmo roteiro + mesmas vozes + mesmo tom = voz reaproveitada, sem gastar cota (guarda as 6 últimas).
+   - Roteiros acima de ~3800 letras são divididos em partes e juntados (o servidor aceita 4500 por chamada).
+   - sw.js agora é andala-v22l.
+
+CARRO EM VIAGEM (v22n)
+   Novos cenários da aba Avatar, em todos os canais, com a marca ~ no início da linha do roteiro:
+   ~carro-dia · ~carro-tarde · ~carro-noite · ~carro-chuva
+   - Os avatares ficam sentados nos bancos da frente de um carro em movimento. O primeiro avatar é o condutor (volante à frente dele);
+     o segundo avatar é o passageiro. Funciona com um ou dois avatares e em qualquer estilo (pixel, cartoon, anime).
+   - Janelas com a estrada de Maputo a Cabo Delgado (palmeiras, embondeiros, casas, placas de cidades e km). Painel no teto com a próxima
+     cidade e a distância (Maputo, Xai-Xai, Maxixe, Vilankulo, Beira, Quelimane, Nampula, Pemba).
+   - A vista muda sozinha (frente, lateral, traseira) numa régua de tempo de 20 s, além da câmara de retenção que já existia. Nas cenas
+     de carro a câmara aproxima menos, para a estrada continuar a aparecer.
+   - Som: sem [music:], entra sozinho o som de motor e vento ("Estrada" na lista de música). Também pode escrever [music:estrada].
+   - Escreva ~carro-dia na PRIMEIRA linha do roteiro: agora a abertura do vídeo (cartão ANDALA) também já aparece dentro do carro.
+   - Os 5 PROMPT-canal-*.txt trazem a secção "PACOTE CARRO EM VIAGEM".
+   Para actualizar no GitHub: substitua index.html, sw.js (andala-v22n, com correção do cache offline) e api/_manual.js.
+
+v22o - MODO LEVE
+- Liga sozinho em telemóveis fracos (<=3 GB RAM ou <=4 núcleos). Linha acima das abas: toque no texto para alternar leve/normal.
+- No modo leve: pré-visualização a ~15 fps e os painéis "avançados/mais" ficam escondidos (botão "Mais opções" mostra).
+- A exportação do vídeo NÃO muda (mesma qualidade).
+
+v22p - CARRO REFEITO (passageiro)
+- O avatar viaja no banco do passageiro, ao centro (sem volante). Câmara automática, ciclo de 20 s:
+  interior de frente -> exterior (carro vermelho de lado, avatar na janela, a olhar para a frente e depois vira a cabeça para a câmara) -> interior de frente.
+- Com 2 avatares ficam os dois lado a lado na janela. Os 4 cenários (dia, tarde, noite, chuva) continuam: ~carro-dia, ~carro-tarde, ~carro-noite, ~carro-chuva.
+
+v22q - ÔNIBUS, TREM E AVIÃO
+- Novos cenários: ~onibus, ~trem, ~aviao (um de cada, de dia). Avatar sentado à esquerda, a olhar pela janela; de tempos a tempos vira a cabeça para a câmara (ciclo de 20 s).
+- Janela com vida: casas na encosta, rio, ponte, árvores, postes e fios, carros e placas na estrada (ônibus); gravilha e arbustos em movimento (trem); nuvens, terra e asa com luz a piscar (avião).
+- No ônibus e no trem há painel LED com a próxima cidade e km; no avião, altitude. No trem há café e livro na mesa; no ônibus, mala e garrafa.
+
+v22r - A cabeça já não vira. Nos cenários de carro, ônibus, trem e avião só a câmara muda (câmara automática).
+
+v22s - IMAGENS IA (FLUX.1-schnell, Hugging Face)
+1) Vercel > Settings > Environment Variables: criar HF_TOKEN (token do Hugging Face com permissão "Make calls to Inference Providers"). Redeploy.
+   (opcional) HF_IMG_PROVIDER = hf-inference | together | fal-ai | nebius  e  HF_IMG_MODEL.  Usa o mesmo ACCESS_CODE das outras rotas.
+2) Ilustrado: ligar "Imagens IA", escolher o estilo, tocar em "Testar imagem". Cenas: 6 a 30. Se a cota acabar, a cena usa o desenho por código.
+3) Avatar > Imagens, vídeos e música > "Inteligente": marcar "Imagens IA (FLUX)" e escolher 3 a 14 ilustrações. Também "Gerar fundo IA" para o cenário.
+4) As imagens ficam guardadas no telefone (não gasta a cota duas vezes para o mesmo texto).
+Ficheiros novos/alterados: api/imagem.js (novo), api/cenas.js, api/_manual.js, index.html, sw.js.
+
+v22u - IMAGENS GRÁTIS COM CLOUDFLARE (o Hugging Face passou a exigir créditos pagos)
+1) Conta grátis em cloudflare.com > Workers AI. Copie o "Account ID".
+2) My Profile > API Tokens > Create Token > modelo "Workers AI" > copie o token.
+3) Vercel > Environment Variables: CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_API_TOKEN. Redeploy.
+Cota grátis: 10 000 neurons por dia (cerca de 170 imagens, estimativa). A imagem sai quadrada e o estúdio corta o centro para vertical.
+O HF_TOKEN continua como reserva (só funciona se a conta tiver créditos).
+
+v22v - POLLINATIONS (sem chave) como último recurso
+- Ordem: Cloudflare (se configurado) > Hugging Face (só se tiver créditos) > Pollinations clássico.
+- Pollinations: ~1 imagem a cada 45 s por IP, até 768 px, pode ter uma marca pequena. Serve para testar; não aguenta muitos vídeos. Para desligar: POLLINATIONS=off na Vercel.
+
+v22w - SELETOR DE FONTE DAS IMAGENS
+- Aba Ilustrado (e Avatar > Inteligente): "Fonte: automática / Cloudflare (rápida) / Pollinations (lenta)". A escolha fica guardada.
+- Automática: Cloudflare primeiro; se falhar ou acabar a cota, Pollinations. "Testar imagem" mostra por que a Cloudflare falhou, se falhou.
+- Se escolher Cloudflare e o servidor disser que não tem as chaves, falta o Redeploy ou há erro no nome das variáveis.
+
+=== v22z · Marca d'água discreta e OBRIGATÓRIA ===
+- Canto inferior direito, pequena (17 px) e translúcida (~34%), sem se mover.
+- Nos últimos 2,4 s do vídeo ela some do canto e aparece "ANDALA ESTÚDIO" no centro (encerramento), com fade.
+- Só entra o encerramento se o vídeo tiver mais de ~5 s.
+- Obrigatória: sem opção de desligar nem de mudar o texto (texto fixo: Andala Estúdio).
+- Ajustes: no script "Marca d'água discreta" (fim do index.html): tamanho 17, opacidade .34, END=2.4.
+- .vercelignore: extras/ e icones-reserva/ não são publicadas.
+- Trocar no GitHub: index.html, sw.js e .vercelignore.
+
+=== v22z · Contas (Firebase) ===
+Login com Google, limite diário de vídeos por pessoa e bilhetes de sessão. Veja GUIA-FIREBASE.txt.
+Sem as variáveis FIREBASE_* o estúdio funciona como antes. Marca d'água obrigatória.
+
+=== v22z3 · Avatar: ilustrações na fila + marca d'água nos vídeos da fila ===
+- CORREÇÃO: a cópia de render (usada pela fila e pelo "Baixar" do Avatar) só levava o app principal. Por isso as vídeos da fila saíam SEM a marca d'água e SEM as ilustrações. Agora a marca é injetada na cópia de render e o mapa das ilustrações (SMT) segue no snapshot.
+- NOVO: caixa "Automático" em Avatar > Imagens, vídeos e música (modo Inteligente). Ligada, cada vídeo da Fila em lote / de prompts gera as próprias ilustrações (quantidade, estilo e fonte escolhidos ali). As imagens são pedidas na janela principal (os temporizadores da cópia de render são virtuais).
+- A marca d'água mostra o cartão central de encerramento só quando "Selo final" está desligado (com selo ligado, o selo já fecha o vídeo).
+- Arquivos: index.html e sw.js.
+
+=== v22z4 · Senha do dono ===
+ADMIN_KEY (Vercel, mín. 12 caracteres): botão "Sou o dono (senha)" no ecrã de entrada; sem Google e sem limite. Ver GUIA-FIREBASE.txt.

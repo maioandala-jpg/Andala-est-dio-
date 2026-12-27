@@ -483,7 +483,6 @@ body{background:#101619}
 </section>
 <section class="panel" aria-label="Painel do estúdio">
  <div class="row" id="liteRow" style="justify-content:space-between;align-items:center;margin:0 0 6px"><small id="liteTx" style="opacity:.8"></small><button id="liteBtn" class="alt" type="button" style="padding:6px 10px;font-size:12px"></button></div>
- <div class="row" id="marcaRow" style="justify-content:space-between;align-items:center;margin:0 0 6px;gap:8px"><label style="display:flex;align-items:center;gap:6px;font-size:12px;opacity:.85"><input type="checkbox" id="marcaOn"> Marca d'água</label><input id="marcaTx" type="text" maxlength="28" style="flex:1;min-width:0;padding:6px 8px;font-size:12px" placeholder="Andala Estúdio"></div>
  <div id="tabs" role="tablist" aria-label="Painel">
   <button role="tab" id="t6" aria-controls="p6" aria-label="Prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg><span>Prompt</span></button><button role="tab" id="t0" aria-controls="p0" aria-label="Roteiro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6M9 8h2"/></svg><span>Roteiro</span></button><button role="tab" id="t1" aria-controls="p1" aria-label="Canal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>Canal</span></button><button role="tab" id="t2" aria-controls="p2" aria-label="Cena"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span>Cena</span></button><button role="tab" id="t3" aria-controls="p3" aria-label="Voz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg><span>Voz</span></button><button role="tab" id="t4" aria-controls="p4" aria-label="Venda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.3"/></svg><span>Venda</span></button><button role="tab" id="t5" aria-controls="p5" aria-label="Exportar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>Exportar</span></button><button role="tab" id="t7" aria-controls="p7" aria-label="Vídeo ilustrado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/><path d="M7 3v2M12 3v2M17 3v2"/></svg><span>Ilustrado</span></button><button role="tab" id="t8" aria-controls="p8" aria-label="Assistir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l5 3-5 3z"/><path d="M8 20h8"/></svg><span>Assistir</span></button>
 </div>
@@ -774,6 +773,7 @@ body{background:#101619}
    <div id="smBox" class="f" hidden style="flex-direction:column;align-items:stretch"><small>A IA escolhe os momentos de explicação, desenha as ilustrações e o vídeo alterna: avatar, imagem, avatar. Substitui as mídias carregadas.</small>
     <div class="f"><select id="smN" aria-label="Quantidade de ilustrações"><option value="3">3 ilustrações</option><option value="4">4 ilustrações</option><option value="5">5 ilustrações</option><option value="6" selected>6 ilustrações</option><option value="8">8 ilustrações</option><option value="10">10 ilustrações</option><option value="12">12 ilustrações</option><option value="14">14 ilustrações</option></select><select id="smSt" aria-label="Estilo das ilustrações"><option value="c">Cartoon plano</option><option value="p">Pixel art</option><option value="a">Anime simples</option></select></div>
     <div class="f"><label><input id="smFx" type="checkbox" checked> 🖼 Imagens IA (FLUX)</label><select class="imgsrc" aria-label="Fonte das imagens"><option value="auto">Fonte: automática</option><option value="cloudflare">Fonte: Cloudflare (rápida)</option><option value="pollinations">Fonte: Pollinations (lenta)</option></select><select id="smIs" aria-label="Estilo das imagens IA"><option value="foto">Foto realista</option><option value="3d">3D animado</option><option value="anime">Anime</option><option value="pintura">Pintura digital</option><option value="cartoon">Cartoon</option><option value="noir">Dramático (noir)</option></select></div>
+    <label class="f"><input id="smAuto" type="checkbox"><small>Automático: gerar as ilustrações sozinho em cada vídeo da Fila em lote e dos prompts (usa a quantidade e o estilo acima)</small></label>
     <button id="smGo" type="button">✨ Gerar ilustrações com IA</button><small id="smMsg" role="status" aria-live="polite"></small></div>
    <div id="bgBox" class="f" style="flex-direction:column;align-items:stretch"><small>🖼 Fundo do cenário com IA: gera uma imagem de fundo (sem pessoas) e o avatar fica à frente, como num estúdio real.</small>
     <div class="f"><input id="bgTx" type="text" placeholder="Descreva o lugar (vazio = usa o tema do roteiro)" aria-label="Descrição do fundo"><select id="bgIs" aria-label="Estilo do fundo"><option value="foto">Foto realista</option><option value="3d">3D animado</option><option value="anime">Anime</option><option value="pintura">Pintura digital</option><option value="cartoon">Cartoon</option><option value="noir">Dramático (noir)</option></select></div>
@@ -1600,7 +1600,7 @@ function frame(t){
  else if(k>=0){const fs=ST[k]*dur,fe=(k+1<S.length?ST[k+1]:1)*dur;drawScene(k,T,fs,t,pl&&!hold,dur);caption(T,fs,fe-fs,k);drawCard(k,T,fs);overlays(k,T,T-fs,fe,fs,t,pl,dur)}
  else{try{CXCUR=(CXK[0]>=0&&CENX[CXK[0]])?CXK[0]:-1}catch(e){}narr(t,false,0,60);if(mcEffective()==='legacy'){if(SALE())drawBook(0,60,t,false);g.fillStyle='rgba(0,0,0,.3)';g.fillRect(0,0,W,H);g.shadowColor='rgba(0,0,0,.9)';g.shadowBlur=16;g.fillStyle='#f4efe6';g.font='800 40px Montserrat,sans-serif';g.textAlign='center';g.fillText('ESTÚDIO ANDALA',W/2,200);g.font='600 26px Montserrat,sans-serif';g.fillText(CH.idle,W/2,246,W-80);g.shadowBlur=0}}
  if(hold)impact();
- fx(t);if(CHID==='noticias')newsOverlay(k,T);g.restore();try{window.AndalaMarca&&AndalaMarca(g,pl?T:t/1000,(tts||(!demo&&au.src))&&!pre?dur:0)}catch(e){}
+ fx(t);if(CHID==='noticias')newsOverlay(k,T);g.restore();try{window.AndalaMarca&&AndalaMarca(g,pl?T:t/1000,(pl&&!pre&&!demo&&$('selo')&&!$('selo').checked)?dur:0)}catch(e){}
  if(rec)$('st').textContent='Gravando '+Math.round(T/dur*100)+'% — mantenha esta tela aberta';
  requestAnimationFrame(frame)}
 
@@ -4473,7 +4473,7 @@ window.__RENDER_RUN=async function(job,HK){
  AUTO=!!snap.AUTO;TARGET=snap.TARGET|0;CURSC=snap.CURSC|0;$('sfix').disabled=AUTO;
  if(snap.kit)kitApply(snap.kit,true);
  if(snap.cam&&snap.cam.length)try{camLoad(snap.cam)}catch(e){}
-  if(snap.med&&snap.med.length){const L=await Promise.all(snap.med.map(m=>m.v?loadVid(m.src):loadImg(m.src)));MED=L.filter(Boolean)}
+  if(snap.med&&snap.med.length){const L=await Promise.all(snap.med.map(m=>m.v?loadVid(m.src):loadImg(m.src)));MED=L.filter(Boolean);SMT.clear();if(L.every(Boolean))(snap.smt||[]).forEach(e=>SMT.set(e[0],e[1]))}
  if(snap.cover){const c=await loadImg(snap.cover);if(c){COVER=c;covCustom=true}}
  if(iaVoz){const f0=$('fonte');if(f0)f0.value='auto'}
  if(job.prompt){const res=applyPrompt(job.prompt),er=res.R.find(x=>x.t==='er');if(er)throw new Error(er.m)}
@@ -4481,6 +4481,22 @@ window.__RENDER_RUN=async function(job,HK){
  setMV(false);
  if(!S.length)throw new Error('O roteiro está vazio.');
  if(HK.cancelled())throw HK.abort();
+ /* ilustrações automáticas: cada vídeo da fila gera as próprias imagens (as da tela pertencem a outro vídeo).
+    Os temporizadores desta cópia são virtuais, por isso as imagens são pedidas na janela principal (como a voz com IA). */
+ if(snap.vals&&snap.vals.smAuto){
+  MED=[];SMT.clear();const PP=window.parent;
+  if(PP&&PP!==window&&typeof PP.__smFrom==='function'){
+   stage('Ilustrações','A IA cria as imagens do vídeo');
+   try{
+    const its=await PP.__smFrom(S.slice(),+snap.vals.smN||6,!!snap.vals.smFx,snap.vals.smIs||'foto',snap.vals.smSt||'c');
+    const L=await Promise.all(its.map(x=>loadImg(x.src)));
+    its.forEach((x,k)=>{if(L[k]){SMT.set(x.text,MED.length);MED.push(L[k])}});
+    if(MED.length)$('mm').value='smart';
+   }catch(e){HK.log('sem ilustrações neste vídeo: '+((e&&e.message)||e))}
+  }
+  if(!MED.length)$('mm').value='full';
+  if(HK.cancelled())throw HK.abort();
+ }
  const PW=window.parent;
  if(iaVoz&&$('fonte').value!=='legendas'){
   if(!(PW&&PW!==window&&typeof PW.__vozIAFrom==='function'))throw Object.assign(new Error('Não consegui chamar a voz com IA. O vídeo não foi gerado para não usar um áudio errado.'),{kind:'temp'});
@@ -4665,7 +4681,8 @@ const STATS=(function(){
 const SHELL=String(window.__SHELL||'').replace(/<script id="shellcap">[\s\S]*?<\/script>/,'');
 const APP=String(window.__APP_SRC||''),WARP=q('__warp').textContent,CTRL=q('__ctrl').textContent,MUX=q('__mux').textContent;
 function docHTML(){
- const inj='<script>'+WARP+'<\/script><script>'+APP+'<\/script><script>'+MUX+'<\/script><script>'+CTRL+'<\/script></body></html>';
+ const mk=(q('js_marca')||{}).textContent||'';/* a marca d'água também tem de sair nos vídeos feitos na cópia de render */
+ const inj='<script>'+WARP+'<\/script><script>'+APP+'<\/script><script>'+mk+'<\/script><script>'+MUX+'<\/script><script>'+CTRL+'<\/script></body></html>';
  return '<!DOCTYPE html>'+SHELL.replace(/<\/body>\s*(<\/html>)?\s*$/i,()=>inj);
 }
 // descobre se o navegador consegue codificar H.264 (e áudio) sem ajuda de programas externos
@@ -4698,7 +4715,7 @@ function snapshot(){
   vals[e.id]=(e.type==='checkbox'||e.type==='radio')?e.checked:e.value;
  });
  return{ch:CHID,style:estAtual(),vals,AUTO:AUTO,TARGET:TARGET,CURSC:CURSC,kit:kitAtual(),au:au.src||'',mu:mu.src||'',
-  med:MED.filter(m=>m&&m.e).map(m=>({v:m.e.tagName==='VIDEO'?1:0,src:m.e.currentSrc||m.e.src})),
+  med:MED.filter(m=>m&&m.e).map(m=>({v:m.e.tagName==='VIDEO'?1:0,src:m.e.currentSrc||m.e.src})),smt:Array.from(SMT.entries()),
   cover:(covCustom&&COVER&&COVER.e)?COVER.e.src:'',cam:CAMF.slice()};
 }
 
@@ -5827,6 +5844,21 @@ function fluxItems(idx,lines){var ls=idx.map(function(li){return lines[li].repla
  return AndalaImg.prompts(ls,{tema:$('pt')?$('pt').value.slice(0,200):'',estilo:$('smIs').value}).then(function(j){
   return Promise.all(idx.map(function(li,k){return AndalaImg.gen(j.prompts[k],{w:720,h:1280}).then(function(r){return loadImg(URL.createObjectURL(r.blob)).then(function(o){if(!o)throw new Error('Falha ao carregar a imagem.');items[k]={text:lines[li],key:r.key,img:o};st('Imagem IA '+(++feitas)+' de '+idx.length+'…')})})
    .catch(function(e){if(AndalaImg.fatal(e))throw e;items[k]=null})}))}).then(function(){var ok=items.filter(Boolean);if(!ok.length)throw new Error('Nenhuma imagem foi gerada.');return ok})}
+/* usada pela cópia de render (fila em lote): devolve as ilustrações de um roteiro dado, sem mexer na tela */
+function heurL(L,n){var c=[],i;for(i=2;i<L.length-2;i++)c.push({i:i,s:L[i].replace(/\*/g,'').length});var pick=[],gap=Math.max(2,Math.floor(L.length/(n+1)));
+ c.sort(function(a,b){return b.s-a.s});c.forEach(function(x){if(pick.length<n&&pick.every(function(p){return Math.abs(p-x.i)>=gap}))pick.push(x.i)});return pick.sort(function(a,b){return a-b})}
+window.__smFrom=function(lines,n,fx,estilo,svgSt){
+ return api({modo:'momentos',linhas:lines,n:n},60000).then(function(j){return j.indices},function(){return heurL(lines,n)}).then(function(idx){
+  if(!idx||!idx.length)throw new Error('Sem momentos para ilustrar.');
+  var svgs=function(){var items=[],i=0;return(function next(){if(i>=idx.length)return Promise.resolve(items);var k=i++,li=idx[k];
+   return retry(function(){return api({modo:'cena',semPersonagem:true,linha:lines[li].replace(/\*/g,''),indice:k,total:idx.length,estilo:svgSt||'c',paleta:($('viPal')&&$('viPal').value)||'',tema:'',anterior:li?lines[li-1].replace(/\*/g,''):''},85000)},'Ilustração '+(k+1))
+   .then(function(j){return toImg(j.svg).then(function(img){items.push({text:lines[li],img:img})})}).then(next)})()};
+  if(!fx||!window.AndalaImg)return svgs();
+  var ls=idx.map(function(li){return lines[li].replace(/\*/g,'')}),items=new Array(idx.length);
+  return AndalaImg.prompts(ls,{tema:'',estilo:estilo||'foto'}).then(function(j){
+   return Promise.all(idx.map(function(li,k){return AndalaImg.gen(j.prompts[k],{w:720,h:1280}).then(function(r){return loadImg(URL.createObjectURL(r.blob)).then(function(o){if(!o)throw new Error('x');items[k]={text:lines[li],img:o}})}).catch(function(e){if(AndalaImg.fatal(e))throw e;items[k]=null})}))})
+  .then(function(){var ok=items.filter(Boolean);if(!ok.length)throw new Error('Nenhuma imagem foi gerada.');return ok},function(){return svgs()})
+ }).then(function(items){return items.map(function(x){return{text:x.text,src:x.img.e.src}})})};
 $('smGo').onclick=function(){if(busy)return;
  if(!S.length||S.length<6){st('Aplique um roteiro com pelo menos 6 frases primeiro.');return}
  if(!navigator.onLine){st('Sem internet. Use as suas imagens no modo "Tela cheia com transições".');return}
@@ -6337,12 +6369,10 @@ on=true;mount();setInterval(sync,300);
  a.addEventListener('change',function(){set(a.value)});b.addEventListener('change',function(){set(b.value)});
 })();
 </script>
-<script>
+<script id="js_marca">
 /* Marca d'água discreta: canto inferior direito + cartão de encerramento no centro nos últimos segundos. Vale para o preview e para o vídeo exportado. */
 (function(){
- var K='andala.marca.v1',DEF={on:true,tx:'Andala Estúdio'};
- function ld(){try{var o=JSON.parse(localStorage.getItem(K)||'null');return o&&typeof o==='object'?{on:o.on!==false,tx:String(o.tx||DEF.tx).slice(0,28)}:{on:DEF.on,tx:DEF.tx}}catch(e){return{on:DEF.on,tx:DEF.tx}}}
- var C=ld();function sv(){try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}}
+ var C={on:true,tx:'Andala Estúdio'};/* obrigatória: sem opção de desligar nem de mudar o texto */
  var END=2.4;/* segundos finais com o cartão de encerramento no centro */
  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
  function setup(g,t){g.font='700 '+t+'px Montserrat,system-ui,sans-serif';try{g.letterSpacing=(t>30?'9px':'3px')}catch(e){}}
@@ -6358,11 +6388,87 @@ on=true;mount();setInterval(sync,300);
    g.shadowBlur=0;g.fillStyle=GOLDM();g.globalAlpha=.9*eu;g.fillRect(W/2-34,y+34,68,3)}
   try{g.letterSpacing='0px'}catch(e){}g.restore()};
  function GOLDM(){try{return typeof GOLD==='string'?GOLD:'#f2a93b'}catch(e){return'#f2a93b'}}
- function init(){var o=document.getElementById('marcaOn'),t=document.getElementById('marcaTx');if(!o||!t)return;
-  o.checked=C.on;t.value=C.tx;
-  o.onchange=function(){C.on=o.checked;sv()};
-  t.oninput=function(){C.tx=t.value.trim().slice(0,28)||DEF.tx;sv()}}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+})();
+</script>
+<script>
+/* Contas (Firebase): login com Google, limite de vídeos por dia e bilhete de vídeo.
+   Só liga se o servidor tiver as contas ativas (/api/conta devolve ativa:true). Sem isso, tudo funciona como antes. */
+(function(){
+ var FB='https://www.gstatic.com/firebasejs/10.12.5/',TKK='andala.tk.v1',DKK='andala.dono.v1';
+ var inFrame=false;try{inFrame=window.parent!==window&&!!window.parent.AndalaConta}catch(e){}
+ var _f=window.fetch.bind(window);
+ var A={ativa:false,user:null,usados:null,limite:null,admin:false,pronto:null};
+ function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
+ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function post(b,h){return _f('/api/conta',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},h||{}),body:JSON.stringify(b)})}
+ function load(src){return new Promise(function(ok,no){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){no(new Error('Não consegui carregar o login do Google. Verifique a internet.'))};document.head.appendChild(s)})}
+ /* ---- interface ---- */
+ var gate=null,chip=null;
+ function ui(){
+  if(!gate){gate=el('<div id="contaGate" style="position:fixed;inset:0;z-index:99999;background:#0b1220;color:#f4efe6;display:none;align-items:center;justify-content:center;padding:24px;font-family:Montserrat,system-ui,sans-serif"><div style="max-width:340px;text-align:center"><div style="font-size:12px;letter-spacing:4px;opacity:.7">ANDALA ESTÚDIO</div><h2 style="margin:14px 0 8px;font-size:22px">Entre para criar vídeos</h2><p id="contaTx" style="opacity:.8;font-size:14px;line-height:1.5;margin:0 0 18px"></p><button id="contaBtn" type="button" style="width:100%;padding:14px;border:0;border-radius:12px;background:#f4efe6;color:#111;font-weight:700;font-size:15px">Entrar com Google</button><p id="contaEr" style="color:#ff9b8a;font-size:13px;min-height:18px;margin:12px 0 0"></p><div id="contaDn" hidden style="margin-top:10px"><button id="contaDl" type="button" style="border:0;background:none;color:#9ec5ff;font:inherit;font-size:13px">Sou o dono (senha)</button><div id="contaDf" hidden style="margin-top:8px"><input id="contaDk" type="password" autocomplete="off" placeholder="Senha do dono" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #345;background:#111a2b;color:#f4efe6"><button id="contaDo" type="button" style="width:100%;margin-top:8px;padding:12px;border:0;border-radius:10px;background:#f2a93b;color:#111;font-weight:700">Entrar como dono</button></div></div></div></div>');document.body.appendChild(gate);document.getElementById('contaBtn').onclick=entrar;
+   document.getElementById('contaDl').onclick=function(){document.getElementById('contaDf').hidden=false;document.getElementById('contaDk').focus()};
+   document.getElementById('contaDo').onclick=function(){var k=document.getElementById('contaDk').value.trim();if(!k)return;erro('');
+    post({acao:'dono',chave:k}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.erro||'Senha incorreta.');try{localStorage.setItem(DKK,k)}catch(e){}A.dono=k;A.admin=true;pinta()})}).catch(function(e){erro(e.message)})}}
+  if(!chip){chip=el('<div id="contaChip" style="position:fixed;top:6px;right:6px;z-index:9000;display:none;gap:8px;align-items:center;background:rgba(11,18,32,.82);color:#f4efe6;border-radius:999px;padding:4px 10px;font:600 11px Montserrat,system-ui,sans-serif"><span id="contaNm"></span><button id="contaOut" type="button" style="border:0;background:none;color:#9ec5ff;font:inherit;padding:0">Sair</button></div>');document.body.appendChild(chip);document.getElementById('contaOut').onclick=function(){try{firebase.auth().signOut()}catch(e){}try{localStorage.removeItem(TKK);localStorage.removeItem(DKK)}catch(e){}A.dono=null;A.admin=false;pinta()}}
+ }
+ function msgGate(){return 'Cada pessoa pode criar até '+(A.limite||'alguns')+' vídeos por dia. Os vídeos saem com a marca Andala Estúdio.'}
+ function pinta(){ui();var u=A.user;gate.style.display=(A.ativa&&!u&&!A.dono)?'flex':'none';document.getElementById('contaDn').hidden=!A.temDono;document.getElementById('contaTx').textContent=msgGate();
+  chip.style.display=(A.ativa&&(u||A.dono))?'flex':'none';
+  if(u||A.dono)document.getElementById('contaNm').textContent=(A.dono||A.admin?'Dono · sem limite':(A.usados==null?'':A.usados+'/'+A.limite+' vídeos hoje'))}
+ function erro(m){ui();var e=document.getElementById('contaEr');if(e)e.textContent=m||''}
+ function entrar(){erro('');var a=firebase.auth(),p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+  a.signInWithPopup(p).catch(function(e){var c=e&&e.code||'';
+   if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'||c==='auth/web-storage-unsupported'){a.signInWithRedirect(p).catch(function(x){erro(x.message)});return}
+   if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;
+   if(c==='auth/unauthorized-domain')return erro('Este endereço ainda não está autorizado no Firebase (Authentication > Settings > Domínios autorizados).');
+   erro('Não consegui entrar: '+(e&&e.message||c))})}
+ /* ---- bilhete ---- */
+ function lerTk(){try{var o=JSON.parse(localStorage.getItem(TKK)||'null');return o&&o.uid===A.user.uid&&o.exp>Date.now()/1000+30?o:null}catch(e){return null}}
+ function guardaTk(o){try{localStorage.setItem(TKK,JSON.stringify(o))}catch(e){}}
+ var pend=null;
+ function bilhete(){var t=lerTk();if(t)return Promise.resolve(t.tk);if(pend)return pend;
+  pend=A.user.getIdToken().then(function(id){return post({acao:'video'},{Authorization:'Bearer '+id})}).then(function(r){return r.json().then(function(j){
+   if(!r.ok){var e=new Error(j.erro||'Não foi possível iniciar o vídeo.');e.conta=j.conta;if(j.usados!=null){A.usados=j.usados;pinta()}throw e}
+   A.usados=j.usados;A.limite=j.limite||A.limite;A.admin=!!j.admin;pinta();guardaTk({tk:j.tk,exp:j.exp,uid:A.user.uid});return j.tk})}).then(function(x){pend=null;return x},function(e){pend=null;throw e});
+  return pend}
+ function hdrs(){
+  if(inFrame)return window.parent.AndalaConta.hdrs();
+  if(!A.ativa)return Promise.resolve({});
+  return A.pronto.then(function(){
+   if(A.dono)return{'X-Andala-Dono':A.dono};
+   if(!A.user){pinta();throw new Error('Faça login com Google para usar a IA.')}
+   return Promise.all([A.user.getIdToken(),bilhete()]).then(function(v){return{Authorization:'Bearer '+v[0],'X-Andala-Tk':v[1]}})})}
+ function esquecer(){try{localStorage.removeItem(TKK)}catch(e){}}
+ /* ---- fetch das rotas de IA ---- */
+ var ROTA=/^\/api\/(tts|cenas|direct|imagem)(\?|$)/;
+ function com(u,o,n){return hdrs().then(function(h){var p=Object.assign({},o||{});p.headers=Object.assign({},p.headers||{},h);return _f(u,p)}).then(function(r){
+  if(n||(r.status!==401&&r.status!==402))return r;
+  return r.clone().json().then(function(j){
+   if(j&&j.conta==='bilhete'){(inFrame?window.parent.AndalaConta:A).esquecer();return com(u,o,1)}
+   if(j&&j.conta==='login'&&!inFrame&&A.dono){A.dono=null;try{localStorage.removeItem(DKK)}catch(e){}pinta();return r}
+   if(j&&j.conta==='login'){var U=(inFrame?window.parent.AndalaConta:A).user;return(U?U.getIdToken(true):Promise.resolve()).then(function(){return com(u,o,1)})}
+   return r},function(){return r})})}
+ window.fetch=function(u,o){var s=typeof u==='string'?u:(u&&u.url)||'';
+  if(!ROTA.test(s)||(!A.ativa&&!inFrame))return _f(u,o);
+  return com(s,o,0)};
+ window.AndalaConta=A;A.hdrs=hdrs;A.esquecer=esquecer;
+ /* ---- arranque ---- */
+ if(inFrame){A.ativa=true;A.pronto=Promise.resolve();return}
+ A.pronto=_f('/api/conta',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"acao":"config"}'}).then(function(r){return r.json()}).then(function(j){
+  if(!j||!j.ativa)return;A.ativa=true;A.limite=j.limite;A.temDono=!!j.dono;
+  try{var dk=localStorage.getItem(DKK);if(dk&&j.dono)A.dono=dk}catch(e){}
+  var go=function(){pinta();
+   return load(FB+'firebase-app-compat.js').then(function(){return load(FB+'firebase-auth-compat.js')}).then(function(){
+    firebase.initializeApp(j.config);
+    return new Promise(function(ok){var first=true;firebase.auth().onAuthStateChanged(function(u){
+     A.user=u||null;A.usados=null;
+     if(!u){pinta();if(first){first=false;ok()}return}
+     u.getIdToken().then(function(id){return post({acao:'estado'},{Authorization:'Bearer '+id})}).then(function(r){return r.json()}).then(function(s){
+      if(s&&s.ativa){A.usados=s.usados;A.limite=s.limite||A.limite;A.admin=!!s.admin}
+     }).catch(function(){}).then(function(){pinta();if(first){first=false;ok()}})})})})};
+  if(document.body)return go();return new Promise(function(ok){document.addEventListener('DOMContentLoaded',function(){ok(go())})})
+ }).catch(function(e){A.ativa=false;try{console.warn('contas:',e&&e.message)}catch(x){}});
+})();
 </script>
 <style id="liteCss">body.lite details.adv,body.lite details.more{display:none}body.lite.liteMore details.adv,body.lite.liteMore details.more{display:block}</style>
 <script>

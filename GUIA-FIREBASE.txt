@@ -1,0 +1,50 @@
+ESTÚDIO ANDALA · CONTAS COM FIREBASE (v22z)
+===========================================
+O que faz
+- Para usar a IA (voz, roteiro, imagens) a pessoa entra com Google.
+- Cada pessoa tem um limite de vídeos por dia (padrão 5). Você (ADMIN_EMAILS) não tem limite.
+- Há também um limite de todos juntos por dia (padrão 150) para proteger a sua cota.
+- A marca d'água "Andala Estúdio" é obrigatória nos vídeos (sem opção de desligar).
+- Se as variáveis abaixo não existirem, tudo funciona como antes (sem login). Pode ligar quando quiser.
+
+Como o limite é aplicado (e o que ele NÃO impede)
+- As chaves do Gemini e da Cloudflare ficam na Vercel. Sem login + bilhete, o servidor recusa voz, roteiro e imagens. Isso não dá para contornar pelo navegador.
+- "1 vídeo" = 1 bilhete de sessão: vale 45 minutos e até 150 chamadas de IA. Ao pedir um bilhete, gasta 1 do dia.
+- A marca d'água é desenhada no navegador. Quem sabe programar pode copiar o código e tirá-la, mas aí teria de pôr as suas próprias chaves de IA: não consegue usar as suas. Para proteger a marca com mais força seria preciso gerar o vídeo no servidor (trabalho maior, mais caro).
+
+PASSO A PASSO (no telemóvel ou computador)
+1. console.firebase.google.com > Adicionar projeto. Nome: andala-estudio. Pode desligar o Google Analytics.
+2. Build > Authentication > Começar > Método de login > Google > Ativar > e-mail de suporte (o seu) > Salvar.
+3. Authentication > Configurações > Domínios autorizados > Adicionar o endereço do seu site na Vercel (ex.: seu-projeto.vercel.app e o domínio próprio, se tiver).
+4. Build > Firestore Database > Criar banco de dados > modo produção > região europe-west (ou a mais próxima) > Ativar.
+   Depois, na aba Regras, cole isto e publique (o servidor tem acesso próprio; o navegador não pode ler nem gravar nada):
+     rules_version = '2';
+     service cloud.firestore { match /databases/{d}/documents { match /{x=**} { allow read, write: if false; } } }
+5. Engrenagem (Configurações do projeto) > Geral > Seus apps > ícone Web (</>) > registrar app. Copie o objeto firebaseConfig. Ele vira o valor FIREBASE_WEB_CONFIG, em JSON:
+     {"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}
+   (Essa configuração é pública por natureza, mas mantenha-a só na Vercel, como as outras chaves.)
+6. Configurações do projeto > Contas de serviço > Gerar nova chave privada. Baixa um arquivo .json. Abra-o e copie TODO o texto para a variável FIREBASE_SERVICE_ACCOUNT. ESSE ARQUIVO É SECRETO: nunca no GitHub, nunca no chat.
+7. Vercel > Settings > Environment Variables (Production), crie:
+     FIREBASE_PROJECT_ID       o projectId (ex.: andala-estudio-1a2b3)
+     FIREBASE_WEB_CONFIG       o JSON do passo 5
+     FIREBASE_SERVICE_ACCOUNT  o JSON do passo 6
+     ADMIN_EMAILS              o seu e-mail Google (vários: separe por vírgula)
+   ADMIN_KEY                 (opcional) senha do dono, mínimo 12 caracteres. Veja "Senha do dono" abaixo.
+   Opcionais: VIDEOS_POR_DIA (5), VIDEOS_POR_DIA_TOTAL (150), CHAMADAS_POR_VIDEO (150), BILHETE_MIN (45), FUSO_HORAS (2 = Maputo)
+8. Deployments > Redeploy. Abra o site: deve aparecer "Entrar com Google".
+9. Teste: entre com o seu e-mail (aparece "Dono · sem limite"), gere uma voz. Depois entre com outro Google e confirme o contador "1/5 vídeos hoje".
+
+Se algo falhar
+- "Este endereço ainda não está autorizado": falta o domínio no passo 3.
+- "O serviço de contas não está configurado": o JSON do passo 6 está incompleto ou a Firestore não foi criada.
+- Vê o login mas a IA diz "Falta FIREBASE_WEB_CONFIG": confira o passo 5.
+- Quer desligar as contas: apague FIREBASE_PROJECT_ID e faça Redeploy.
+
+Arquivos novos/alterados no GitHub (v22z): index.html, sw.js, .vercelignore, api/_conta.js (novo), api/conta.js (novo), api/tts.js, api/cenas.js, api/direct.js, api/imagem.js.
+
+SENHA DO DONO (ADMIN_KEY)
+- Em vez de listar e-mails, crie na Vercel a variável ADMIN_KEY com uma frase longa que só você sabe (mínimo 12 caracteres). Redeploy.
+- No ecrã de entrada aparece "Sou o dono (senha)". Digite a senha e entra, sem Google, sem limite, em qualquer aparelho.
+- A senha fica guardada naquele aparelho até tocar em "Sair". Se mudar a senha na Vercel, o aparelho pede de novo.
+- Vale também para quem ficou sem Google: a senha funciona sozinha. Não dê a senha a ninguém. Quem a tiver é dono.
+- ADMIN_EMAILS continua a funcionar (pode usar os dois, ou nenhum dos dois só com ADMIN_KEY).
