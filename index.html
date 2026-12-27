@@ -6437,7 +6437,7 @@ on=true;mount();setInterval(sync,300);
     post({acao:'dono',chave:k}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.erro||'Senha incorreta.');try{localStorage.setItem(DKK,k)}catch(e){}A.dono=k;A.admin=true;pinta()})}).catch(function(e){erro(e.message)})}}
   if(!chip){chip=el('<div id="contaChip" style="position:fixed;top:6px;right:6px;z-index:9000;display:none;gap:8px;align-items:center;background:rgba(11,18,32,.82);color:#f4efe6;border-radius:999px;padding:4px 10px;font:600 11px Montserrat,system-ui,sans-serif"><span id="contaNm"></span><button id="contaOut" type="button" style="border:0;background:none;color:#9ec5ff;font:inherit;padding:0">Sair</button></div>');document.body.appendChild(chip);document.getElementById('contaOut').onclick=function(){try{firebase.auth().signOut()}catch(e){}try{localStorage.removeItem(TKK);localStorage.removeItem(DKK)}catch(e){}A.dono=null;A.admin=false;pinta()}}
  }
- function msgGate(){return 'Primeira vez? É só tocar no botão: a conta é criada na hora, grátis. Cada pessoa pode criar até '+(A.limite||'alguns')+' vídeos por dia. Os vídeos saem com a marca Andala Estúdio.'}
+ function msgGate(){return A.soLogin?'Toque no botão para entrar. A conta é criada na hora, grátis.':'Primeira vez? É só tocar no botão: a conta é criada na hora, grátis. Cada pessoa pode criar até '+(A.limite||'alguns')+' vídeos por dia. Os vídeos saem com a marca Andala Estúdio.'}
  function pinta(){ui();var u=A.user;gate.style.display=(A.ativa&&!u&&!A.dono)?'flex':'none';document.getElementById('contaDn').hidden=!A.temDono;document.getElementById('contaTx').textContent=msgGate();
   chip.style.display=(A.ativa&&(u||A.dono))?'flex':'none';
   if(u||A.dono)document.getElementById('contaNm').textContent=(A.dono||A.admin?'Dono · sem limite':(A.usados==null?'':A.usados+'/'+A.limite+' vídeos hoje'))}
@@ -6459,7 +6459,7 @@ on=true;mount();setInterval(sync,300);
   return pend}
  function hdrs(){
   if(inFrame)return window.parent.AndalaConta.hdrs();
-  if(!A.ativa)return Promise.resolve({});
+  if(!A.ativa||A.soLogin)return Promise.resolve({});
   return A.pronto.then(function(){
    if(A.dono)return{'X-Andala-Dono':A.dono};
    if(!A.user){pinta();throw new Error('Faça login com Google para usar a IA.')}
@@ -6481,6 +6481,8 @@ on=true;mount();setInterval(sync,300);
  /* ---- arranque ---- */
  if(inFrame){A.ativa=true;A.pronto=Promise.resolve();return}
  A.pronto=_f('/api/conta',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"acao":"config"}'}).then(function(r){return r.json()}).then(function(j){
+  if(!j||!j.ativa)j={ativa:true,soLogin:true,config:{apiKey:'AIzaSyAui7YZlFWarAQvlvU2xQ-VHCkx1qFjvGA',authDomain:'andala-e7a70.firebaseapp.com',projectId:'andala-e7a70',appId:'1:747355062672:web:b73ae89e611f675a263315'}};
+  A.soLogin=!!j.soLogin;
   if(j&&j.problema){var bn=document.createElement('div');bn.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99998;background:#b3261e;color:#fff;font:600 12px system-ui;padding:8px 12px';bn.textContent=j.problema;(document.body||document.documentElement).appendChild(bn)}
   if(!j||!j.ativa)return;A.ativa=true;A.limite=j.limite;A.temDono=!!j.dono;
   try{var dk=localStorage.getItem(DKK);if(dk&&j.dono)A.dono=dk}catch(e){}
