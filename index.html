@@ -6455,6 +6455,7 @@ on=true;mount();setInterval(sync,300);
  /* ---- arranque ---- */
  if(inFrame){A.ativa=true;A.pronto=Promise.resolve();return}
  A.pronto=_f('/api/conta',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"acao":"config"}'}).then(function(r){return r.json()}).then(function(j){
+  if(j&&j.problema){var bn=document.createElement('div');bn.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99998;background:#b3261e;color:#fff;font:600 12px system-ui;padding:8px 12px';bn.textContent=j.problema;(document.body||document.documentElement).appendChild(bn)}
   if(!j||!j.ativa)return;A.ativa=true;A.limite=j.limite;A.temDono=!!j.dono;
   try{var dk=localStorage.getItem(DKK);if(dk&&j.dono)A.dono=dk}catch(e){}
   var go=function(){pinta();
