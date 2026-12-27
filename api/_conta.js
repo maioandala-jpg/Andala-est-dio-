@@ -177,6 +177,11 @@ async function exigir(req, res) {
 
 /* Rota /api/conta */
 async function rota(req, res) {
+  if (req.method === 'GET') { // diagnóstico: só diz sim/não, nunca mostra valores
+    let cfg = false; try { const c = JSON.parse(process.env.FIREBASE_WEB_CONFIG || 'null'); cfg = !!(c && c.apiKey); } catch (e) { /* inválida */ }
+    const sa = conta();
+    return responder(res, 200, { diagnostico: true, contas_ativas: ativa(), FIREBASE_PROJECT_ID: !!PID(), FIREBASE_SERVICE_ACCOUNT_valida: !!sa, FIREBASE_WEB_CONFIG_valida: cfg, ADMIN_KEY_ok: chaveDono().length >= 12, ADMIN_EMAILS: admins().length, nota: 'Se contas_ativas for false, o site funciona sem login.' });
+  }
   if (req.method !== 'POST') return responder(res, 405, { erro: 'Método não permitido.' });
   let b = req.body;
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = null; } }
