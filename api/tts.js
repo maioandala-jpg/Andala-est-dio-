@@ -4,6 +4,7 @@
               GEMINI_TTS_MODEL (opcional, padrão gemini-2.5-flash-preview-tts) */
 const crypto = require('crypto');
 const { chamar, chaves, textoErro } = require('./_gemini.js');
+const conta = require('./_conta.js');
 
 const VOZES = new Set(['Zephyr','Puck','Charon','Kore','Fenrir','Leda','Orus','Aoede','Callirrhoe','Autonoe',
   'Enceladus','Iapetus','Umbriel','Algieba','Despina','Erinome','Algenib','Rasalgethi','Laomedeia','Achernar',
@@ -31,12 +32,6 @@ function wavDePcm(pcm, rate) {
 const txt = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
 
 module.exports = async (req, res) => {
-  // CORS: permite o app (APK/WebView) chamar esta API
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
-
   if (req.method !== 'POST') return erro(res, 405, 'Método não permitido.');
   const CODE = process.env.ACCESS_CODE;
   if (!chaves().length) return erro(res, 500, 'O servidor ainda não tem chave do Gemini: crie GEMINI_API_KEY na Vercel e faça Redeploy.');
@@ -45,6 +40,7 @@ module.exports = async (req, res) => {
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = null; } }
   if (!b || typeof b !== 'object') return erro(res, 400, 'Pedido inválido.');
   if (CODE && !igual(b.code || '', CODE)) return erro(res, 401, 'Código de acesso incorreto.'); // ACCESS_CODE é opcional
+  if (!(await conta.exigir(req, res))) return; // login + bilhete de vídeo (só se as contas estiverem ativas)
 
   const style = txt(b.style).slice(0, 120);
   let texto, speechConfig, total = 0;

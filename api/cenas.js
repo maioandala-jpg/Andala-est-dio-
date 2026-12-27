@@ -6,6 +6,7 @@
    O desenho é feito em SVG (código): não usa modelo de imagens, por isso não tem custo extra.
    Variáveis: GEMINI_API_KEY(_2,_3), ACCESS_CODE (opcional), GEMINI_TEXT_MODEL (opcional). */
 const crypto = require('crypto');
+const conta = require('./_conta.js');
 const { chamar, chaves, textoErro, modeloTexto } = require('./_gemini.js');
 const { biblioteca } = require('./_pecas.js');
 const CAT = require('./_catalogo.js');
@@ -261,6 +262,7 @@ async function tratar(req, res) {
   if (!b || typeof b !== 'object') return erro(res, 400, 'Pedido inválido.');
   const CODE = process.env.ACCESS_CODE;
   if (CODE && !igual(b.code || '', CODE)) return erro(res, 401, 'Código de acesso incorreto.');
+  if (!(await conta.exigir(req, res))) return; // login + bilhete de vídeo (só se as contas estiverem ativas)
   if (b.modo === 'roteiro') return roteiro(b, res);
   if (b.modo === 'cena') return cena(b, res);
   if (b.modo === 'momentos') return momentos(b, res);

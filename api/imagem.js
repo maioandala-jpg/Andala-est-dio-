@@ -8,6 +8,7 @@
    Pedido:  POST { code, prompt, w, h, seed }  ->  bytes da imagem (image/jpeg ou image/png)
    Estado:  GET  -> { ok, modelo, metodo }  (não mostra a chave) */
 const crypto = require('crypto');
+const conta = require('./_conta.js');
 const token = () => String(process.env.HF_TOKEN || process.env.HUGGINGFACE_API_KEY || process.env.HF_API_KEY || process.env.HUGGING_FACE_HUB_TOKEN || '').replace(/^["']|["']$/g, '').trim();
 const modelo = () => String(process.env.HF_IMG_MODEL || 'black-forest-labs/FLUX.1-schnell').trim();
 const cfId = () => { const v = String(process.env.CLOUDFLARE_ACCOUNT_ID || process.env.CF_ACCOUNT_ID || '').trim(); const m = v.match(/[0-9a-f]{32}/i); return m ? m[0] : v; }; // aceita também texto colado por engano: usa só os 32 caracteres do Account ID
@@ -127,6 +128,7 @@ module.exports = async (req, res) => {
     if (!b || typeof b !== 'object') return json(res, 400, { erro: 'Pedido inválido.' });
     const CODE = process.env.ACCESS_CODE;
     if (CODE && !igual(b.code || '', CODE)) return json(res, 401, { erro: 'Código de acesso incorreto.' });
+    if (!(await conta.exigir(req, res))) return; // login + bilhete de vídeo (só se as contas estiverem ativas)
     const prompt = String(b.prompt || '').replace(/\u0000/g, '').trim().slice(0, 900);
     if (prompt.length < 3) return json(res, 400, { erro: 'Falta a descrição da imagem.' });
     const w = snap(b.w || 720), h = snap(b.h || 1280), seed = Math.abs(parseInt(b.seed, 10) || 0) % 2147483647 || Math.floor(Math.random() * 2147483647);

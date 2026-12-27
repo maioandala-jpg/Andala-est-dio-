@@ -4,6 +4,7 @@
    Variáveis: GEMINI_API_KEY, ACCESS_CODE (opcional), GEMINI_TEXT_MODEL (opcional, padrão gemini-2.5-flash-lite) */
 const crypto = require('crypto');
 const MANUAL = require('./_manual.js');
+const conta = require('./_conta.js');
 const { chamar, chaves, textoErro, modeloTexto } = require('./_gemini.js');
 
 function erro(res, status, msg) {
@@ -25,6 +26,7 @@ async function tratar(req, res) {
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = null; } }
   if (!b || typeof b !== 'object') return erro(res, 400, 'Pedido inválido.');
   if (CODE && !igual(b.code || '', CODE)) return erro(res, 401, 'Código de acesso incorreto.'); // ACCESS_CODE é opcional
+  if (!(await conta.exigir(req, res))) return; // login + bilhete de vídeo (só se as contas estiverem ativas)
 
   const pedido = String(b.pedido == null ? '' : b.pedido).trim();
   if (pedido.length < 3) return erro(res, 400, 'Escreva o que você quer no vídeo.');
@@ -59,12 +61,6 @@ async function tratar(req, res) {
 
 /* qualquer exceção vira uma mensagem legível (e fica nos logs da Vercel) */
 module.exports = async (req, res) => {
-  // CORS: permite o app (APK/WebView) chamar esta API
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
-
   try { await tratar(req, res); }
   catch (e) {
     console.error('direct.js falhou:', e);
