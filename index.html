@@ -6519,4 +6519,22 @@ on=true;mount();setInterval(sync,300);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 </script>
 <script>(function(){function f(){var e=document.getElementById('semNet');if(navigator.onLine){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='semNet';e.setAttribute('role','status');e.textContent='Sem internet · a IA está em pausa';document.body.appendChild(e)}}addEventListener('online',f);addEventListener('offline',f);f()})();</script>
+<script>(function(){
+var q=function(i){return document.getElementById(i)},K='andala.autoimg',on=true;try{on=localStorage.getItem(K)!=='0'}catch(e){}
+var b=q('avExp'),ini=null,visto='',desde=0,feito='';
+if(b){var l=document.createElement('label');l.className='f';l.innerHTML='<input type="checkbox" id="autoImg"><small>Criar imagens automaticamente em cada roteiro novo</small>';b.after(l);
+ var c=q('autoImg');c.checked=on;q('smAuto').checked=on;c.onchange=function(){on=c.checked;q('smAuto').checked=on;try{localStorage.setItem(K,on?'1':'0')}catch(e){}}}
+setInterval(function(){
+ var t=S.join('\n');if(ini===null){ini=feito=visto=t;return}
+ if(t!==visto){visto=t;desde=Date.now();return}
+ if(!on||t===feito||Date.now()-desde<4000||S.length<6||!navigator.onLine||q('smGo').disabled||q('sale').checked)return;
+ var A=window.AndalaConta;if(A&&A.ativa&&!A.user&&!A.dono)return;
+ if(MED.length&&q('mm').value!=='smart')return;
+ feito=t;q('mm').value='smart';q('smBox').hidden=false;q('smGo').click()},1000);
+/* conta dentro do menu de 3 pontos */
+var m=setInterval(function(){var h=q('contaChip');if(!h)return;clearInterval(m);
+ var p=document.createElement('button');p.type='button';p.textContent='⋮';p.setAttribute('aria-label','Menu da conta');p.setAttribute('aria-expanded','false');
+ h.prepend(p);h.classList.add('fechado');p.onclick=function(){p.setAttribute('aria-expanded',String(!h.classList.toggle('fechado')))}},500);
+})();</script>
+<style>#contaChip>button[aria-label="Menu da conta"]{min-width:36px;min-height:36px;border:0;background:none;color:#fff;font-size:22px}#contaChip.fechado>span,#contaChip.fechado>#contaOut{display:none}</style>
 </body></html>
